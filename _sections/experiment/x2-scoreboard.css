@@ -51,6 +51,9 @@
   white-space: nowrap;
 }
 .xc__tag--pace { transform: translate(-100%, -100%); padding: 0 var(--s-3) var(--s-2) 0; color: var(--ink-3); }
+/* The three-year line is the shallower one: label it under the line, to its right. */
+.xc__tag--pace.xc__tag--below { transform: none; padding: var(--s-2) 0 0 var(--s-3); }
+.xc__pace--slow { stroke-dasharray: 12 4 2 4; }
 .xc__tag--now { transform: translate(var(--s-3), -150%); color: var(--ink); font-weight: 500; }
 .xc__tag--now.xc__tag--left { transform: translate(calc(-100% - var(--s-3)), -150%); }
 
@@ -77,6 +80,9 @@
 .xc__sw { flex: none; width: 26px; height: 0; align-self: center; border-top: 2px solid var(--ink); }
 .xc__sw--pace { border-top: 1.5px dashed var(--ink-3); }
 .xc__sw--floor { border-top: 1.5px dotted var(--ink-2); }
+/* Two swatches stacked: the one-year (dashed) and three-year (dash-dot) paces. */
+.xc__sws { flex: none; display: grid; gap: 6px; align-self: center; }
+.xc__sw--slow { border-top: 0; height: 1.5px; background: repeating-linear-gradient(90deg, var(--ink-3) 0 8px, transparent 8px 11px, var(--ink-3) 11px 13px, transparent 13px 16px); }
 .xc__scale { flex-basis: 100%; }
 .xc__read {
   margin-top: var(--s-5);

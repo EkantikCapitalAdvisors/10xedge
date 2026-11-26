@@ -243,6 +243,19 @@
   .xr { grid-template-columns: repeat(6, auto); justify-content: space-between; }
 }
 
+/* The time caveat sits directly under the lede, at the same measure, so it is read
+   with the claim rather than found later. */
+.x1__caveat {
+  margin-top: var(--s-5);
+  max-width: 33em;
+  padding-left: var(--s-4);
+  border-left: 1px solid var(--line);
+  font-size: var(--t-body);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.x1__caveat strong { color: var(--ink); }
+
 /* ===== x10-footer.css ================================================ */
 /* ---------- X10 · DISCLOSURES ------------------------------------------- */
 .x10__row + .x10__row { margin-top: var(--s-7); padding-top: var(--s-7); border-top: 1px solid var(--line); }
@@ -335,6 +348,9 @@
   white-space: nowrap;
 }
 .xc__tag--pace { transform: translate(-100%, -100%); padding: 0 var(--s-3) var(--s-2) 0; color: var(--ink-3); }
+/* The three-year line is the shallower one: label it under the line, to its right. */
+.xc__tag--pace.xc__tag--below { transform: none; padding: var(--s-2) 0 0 var(--s-3); }
+.xc__pace--slow { stroke-dasharray: 12 4 2 4; }
 .xc__tag--now { transform: translate(var(--s-3), -150%); color: var(--ink); font-weight: 500; }
 .xc__tag--now.xc__tag--left { transform: translate(calc(-100% - var(--s-3)), -150%); }
 
@@ -361,6 +377,9 @@
 .xc__sw { flex: none; width: 26px; height: 0; align-self: center; border-top: 2px solid var(--ink); }
 .xc__sw--pace { border-top: 1.5px dashed var(--ink-3); }
 .xc__sw--floor { border-top: 1.5px dotted var(--ink-2); }
+/* Two swatches stacked: the one-year (dashed) and three-year (dash-dot) paces. */
+.xc__sws { flex: none; display: grid; gap: 6px; align-self: center; }
+.xc__sw--slow { border-top: 0; height: 1.5px; background: repeating-linear-gradient(90deg, var(--ink-3) 0 8px, transparent 8px 11px, var(--ink-3) 11px 13px, transparent 13px 16px); }
 .xc__scale { flex-basis: 100%; }
 .xc__read {
   margin-top: var(--s-5);
@@ -623,7 +642,10 @@
 }
 
 /* ===== x8-follow.css ================================================= */
-/* ---------- X8 · FOLLOW IT ---------------------------------------------- */
+/* ---------- X8 · FOLLOW IT ----------------------------------------------
+   No sign-up. One card holds the one action — the Discord invite — with the
+   direct channel link beneath it for people already in the server.
+   ------------------------------------------------------------------------ */
 .x8__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -634,77 +656,16 @@
   background: var(--bg-raise);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
+  min-width: 0;
 }
-.xf__title { margin-bottom: var(--s-5); }
-.xf__row { margin-top: var(--s-4); }
-.xf__l {
-  display: block;
-  font-size: var(--t-sm); font-weight: 500;
-  color: var(--ink);
-  margin-bottom: var(--s-2);
-}
-.xf__in {
-  display: block; width: 100%;
-  min-height: 3rem;
-  padding: .75rem 1rem;
-  font: inherit;
-  font-size: 1rem;              /* 16px: iOS does not zoom the page on focus */
-  color: var(--ink);
-  background: rgba(19, 31, 56, .38);
-  border: 1px solid var(--ink-4);
-  border-radius: var(--radius);
-  transition: border-color .2s var(--ease-io);
-}
-.xf__in:hover { border-color: var(--ink-3); }
-.xf__in:focus-visible { border-color: var(--ink); }
-
-/* Honeypot: off-screen for people, present for bots. */
-.xf__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-
-.xf__consent {
-  margin-top: var(--s-5);
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: var(--s-3);
-  align-items: start;
-}
-.xf__cb {
-  width: 1.375rem; height: 1.375rem;
-  margin: .75rem 0 0;
-  accent-color: var(--gold);
-}
-.xf__cl {
-  display: block;
-  padding-block: .625rem;      /* the label is the tap target: >= 44px */
-  font-size: var(--t-sm); line-height: 1.55;
-  color: var(--ink-2);
-  cursor: pointer;
-}
-.xf__go { margin-top: var(--s-5); width: 100%; min-height: 3.25rem; font-family: inherit; }
-.xf__go:disabled { opacity: .6; cursor: progress; transform: none; }
-.xf__status { margin-top: var(--s-3); min-height: 1.5em; }
-.xf__status.is-bad { color: var(--ink); }
-.xf__priv { margin-top: var(--s-4); }
-.xf__a {
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-decoration-color: var(--ink-4);
-  text-underline-offset: .22em;
-  padding-block: .875rem;
-}
-.xf__done-p { max-width: 44ch; }
-.xf__open { margin-top: var(--s-6); width: 100%; min-height: 3.25rem; }
-.xf__done:focus { outline: none; }
-
-/* Without JavaScript the form cannot return the invite, so it is replaced by the
-   email fallback in <noscript>. */
-.no-js .xf { display: none; }
+.x8__title { margin-top: var(--s-3); overflow-wrap: anywhere; }
+.x8__p { margin-top: var(--s-3); max-width: 46ch; }
+.x8__p strong { color: var(--ink); }
+.x8__open { margin-top: var(--s-6); width: 100%; min-height: 3.25rem; }
+.x8__member { margin-top: var(--s-6); }
 
 .x8__side { display: grid; gap: var(--s-6); align-content: start; }
 .x8__what { border-top: 1px solid var(--line); padding-top: var(--s-4); }
-.x8__p { margin-top: var(--s-3); max-width: 46ch; }
-.x8__p strong { color: var(--ink); }
 .x8__links { margin-top: var(--s-5); display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-6); }
 
 @media (min-width: 60em) {

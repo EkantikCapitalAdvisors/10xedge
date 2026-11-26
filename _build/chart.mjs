@@ -54,8 +54,10 @@ export async function charts(root) {
   /* The axis is in multiples of the start — the charter's target is a multiple. Dollars
      ride inside the plot as the secondary reading. */
   const grid = [1, 2, 4, 8, C.multiple].map(m => ({ m, v: C.startUsd * m }));
-  const quarters = [0, 91, 182, 273, 365];
+  /* The window is up to three years. Year marks sit on the anniversaries of the start. */
+  const years = [0, 365, 731, C.days];
   const fy = ly(P.floorUsd);
+  const y1 = 365;                                                       // the 1-year pace reaches 10x here
 
   let eqPath = '', endDot = '', endTag = '';
   if (live) {
@@ -67,37 +69,47 @@ export async function charts(root) {
     endDot = `<span class="xc__dot xc__dot--now" style="--x:${pc(ex)};--y:${pc(ey)}" aria-hidden="true"></span>`;
     endTag = `<span class="xc__tag xc__tag--now${ex > 60 ? ' xc__tag--left' : ''}" style="--x:${pc(ex)};--y:${pc(ey)}"><span class="mono">${f2(mult(R.balanceUsd))}&times;</span> &middot; day <span class="mono">${R.day}</span></span>`;
   }
-  const paceMidX = 64, paceMidY = ly(C.startUsd * Math.pow(C.multiple, paceMidX / 100));
-  const gap = live ? R.balanceUsd - R.paceUsd : 0;
+  /* Label each pace line part-way along it, in the band where it is alone. */
+  const paceAt = (d, span) => ly(C.startUsd * Math.pow(C.multiple, Math.min(1, d / span)));
+  const p1x = 0.55 * y1, p3x = 0.62 * C.days;
+  const rel = (bal, pace) => {
+    const g = bal - pace;
+    return `<span class="mono">${usd(Math.abs(g))}</span> ${g >= 0 ? 'ahead of' : 'behind'}`;
+  };
   const readout = !live
-    ? `The clock starts on ${dayLong(C.startDate)}. On day <span class="num--rule">0</span> the account and the pace line are the same point: <span class="num--rule">1&times;</span>, or <span class="num--rule">${usd(C.startUsd)}</span>.`
-    : `As of ${day(R.asOf)}, day <span class="mono">${R.day}</span>: equity <span class="mono">${usd(R.balanceUsd)}</span>, or <span class="mono">${f2(mult(R.balanceUsd))}&times;</span>, against a ceiling pace of <span class="num--rule">${f2(mult(R.paceUsd))}&times;</span> &mdash; <strong><span class="mono">${usd(Math.abs(gap))}</span> ${gap >= 0 ? 'ahead of' : 'behind'} it</strong>, and <span class="mono">${usd(R.toFloorUsd)}</span> above the floor.`;
+    ? `The clock starts on ${dayLong(C.startDate)}. On day <span class="num--rule">0</span> the account and both pace lines are the same point: <span class="num--rule">1&times;</span>, or <span class="num--rule">${usd(C.startUsd)}</span>.`
+    : R.reachedTarget
+      ? `As of ${day(R.asOf)}, day <span class="mono">${R.day}</span>: the account closed at or above <span class="num--rule">${C.multiple}&times;</span>. The experiment has ended.`
+      : `As of ${day(R.asOf)}, day <span class="mono">${R.day}</span>: equity <span class="mono">${usd(R.balanceUsd)}</span>, or <span class="mono">${f2(mult(R.balanceUsd))}&times;</span> &mdash; <strong>${rel(R.balanceUsd, R.pace[1])} the one-year pace</strong> and ${rel(R.balanceUsd, R.pace[3])} the three-year pace, <span class="mono">${usd(R.toFloorUsd)}</span> above the floor.`;
 
   const scoreboard = `<figure class="xc" role="group" aria-labelledby="xc-cap">
   <div class="xc__frame">
     <div class="xc__plot">
       <svg class="xc__svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-${quarters.slice(1, -1).map(q => `        <line class="xc__vgrid" x1="${P10(lx(q))}" x2="${P10(lx(q))}" y1="0" y2="1000"/>`).join('\n')}
+${years.slice(1, -1).map(q => `        <line class="xc__vgrid" x1="${P10(lx(q))}" x2="${P10(lx(q))}" y1="0" y2="1000"/>`).join('\n')}
 ${grid.map(g => `        <line class="xc__grid${g.m === C.multiple ? ' xc__grid--target' : ''}" x1="0" x2="1000" y1="${P10(ly(g.v))}" y2="${P10(ly(g.v))}"/>`).join('\n')}
         <line class="xc__floor" x1="0" x2="1000" y1="${P10(fy)}" y2="${P10(fy)}"/>
-        <path class="xc__pace" d="M0,${P10(ly(C.startUsd))} L1000,${P10(ly(C.targetUsd))}"/>
+        <path class="xc__pace" d="M0,${P10(ly(C.startUsd))} L${P10(lx(y1))},${P10(ly(C.targetUsd))}"/>
+        <path class="xc__pace xc__pace--slow" d="M0,${P10(ly(C.startUsd))} L1000,${P10(ly(C.targetUsd))}"/>
         ${eqPath}
       </svg>
 ${grid.map(g => `      <span class="xc__y num--rule" style="--y:${pc(ly(g.v))}">${multLabel(g.m)}</span>`).join('\n')}
 ${grid.filter(g => g.m > 1).map(g => `      <span class="xc__band num--rule" style="--y:${pc(ly(g.v))}">${usd(g.v)}${g.m === C.multiple ? ' &middot; the ceiling' : ''}</span>`).join('\n')}
       <span class="xc__band xc__band--floor num--rule" style="--y:${pc(fy)}">Floor &middot; ${usd(P.floorUsd)}</span>
-      <span class="xc__tag xc__tag--pace" style="--x:${pc(paceMidX)};--y:${pc(paceMidY)}">Pace to <span class="num--rule">${C.multiple}&times;</span></span>
+      <span class="xc__tag xc__tag--pace" style="--x:${pc(lx(p1x))};--y:${pc(paceAt(p1x, y1))}"><span class="num--rule">${C.multiple}&times;</span> in one year</span>
+      <span class="xc__tag xc__tag--pace xc__tag--below" style="--x:${pc(lx(p3x))};--y:${pc(paceAt(p3x, C.days))}"><span class="num--rule">${C.multiple}&times;</span> in three years</span>
       <span class="xc__dot" style="--x:0%;--y:${pc(ly(C.startUsd))}" aria-hidden="true"></span>
+      <span class="xc__dot xc__dot--target" style="--x:${pc(lx(y1))};--y:${pc(ly(C.targetUsd))}" aria-hidden="true"></span>
       <span class="xc__dot xc__dot--target" style="--x:100%;--y:${pc(ly(C.targetUsd))}" aria-hidden="true"></span>
       ${endDot}
       ${endTag}
     </div>
     <div class="xc__x" aria-hidden="true">
-${quarters.map((q, i) => `      <span class="xc__xl num--rule" style="--x:${pc(lx(q))}">${i === 0 ? 'Day 0' : i === quarters.length - 1 ? `Day ${C.days}` : q}</span>`).join('\n')}
+${years.map((q, i) => `      <span class="xc__xl num--rule" style="--x:${pc(lx(q))}">${i === 0 ? 'Start' : `Year ${i}`}</span>`).join('\n')}
     </div>
   </div>
   <figcaption class="xc__cap" id="xc-cap">
-    <span class="xc__key"><span class="xc__sw xc__sw--pace" aria-hidden="true"></span><span>Pace line &mdash; the constant rate that would take the account from <span class="num--rule">1&times;</span> to <span class="num--rule">${C.multiple}&times;</span> in <span class="num--rule">${C.days}</span> days. It is arithmetic, not a forecast.</span></span>
+    <span class="xc__key"><span class="xc__sws" aria-hidden="true"><span class="xc__sw xc__sw--pace"></span><span class="xc__sw xc__sw--slow"></span></span><span>Pace lines &mdash; the constant rates that would take the account from <span class="num--rule">1&times;</span> to <span class="num--rule">${C.multiple}&times;</span> in one year, and in three. They are arithmetic, not a forecast.</span></span>
     <span class="xc__key"><span class="xc__sw xc__sw--eq" aria-hidden="true"></span><span>Account equity &mdash; ${live ? 'steps on each closed trade.' : 'drawn here from the first closed trade.'}</span></span>
     <span class="xc__key"><span class="xc__sw xc__sw--floor" aria-hidden="true"></span><span>Floor &mdash; equity closing at or below <span class="num--rule">${usd(P.floorUsd)}</span> ends the experiment.</span></span>
     <span class="xc__scale">Log scale: every doubling is the same height. Dollar figures are multiples of the <span class="num--rule">${usd(C.startUsd)}</span> start.</span>
@@ -108,19 +120,19 @@ ${quarters.map((q, i) => `      <span class="xc__xl num--rule" style="--x:${pc(l
   /* ===================== X2 · tiles / X1 · rail ===================== */
   const bal = live ? R.balanceUsd : C.startUsd;
   const cls = live ? 'mono' : 'num--rule';
-  const daysLeft = C.days - (live ? R.day : 0);
+  const dayN = live ? R.day : 0;
   const contracts = live ? R.contracts : Math.max(1, Math.floor(C.startUsd / P.contractPerUsd));
   const tiles = `<dl class="xt">
   <div class="xt__i"><dt class="xt__k">Equity</dt><dd class="xt__v ${cls}">${usd(bal)}</dd><dd class="xt__s">started at <span class="num--rule">${usd(C.startUsd)}</span></dd></div>
   <div class="xt__i"><dt class="xt__k">Multiple</dt><dd class="xt__v ${cls}">${f2(mult(bal))}&times;</dd><dd class="xt__s">ceiling <span class="num--rule">${C.multiple}&times;</span></dd></div>
   <div class="xt__i"><dt class="xt__k">Contracts in play</dt><dd class="xt__v ${cls}">${contracts}</dd><dd class="xt__s">one per <span class="num--rule">${usd(P.contractPerUsd)}</span> of equity</dd></div>
-  <div class="xt__i"><dt class="xt__k">Days left</dt><dd class="xt__v ${cls}">${daysLeft}</dd><dd class="xt__s">of <span class="num--rule">${C.days}</span></dd></div>
+  <div class="xt__i"><dt class="xt__k">Day</dt><dd class="xt__v ${cls}">${dayN.toLocaleString('en-US')}</dd><dd class="xt__s">of <span class="num--rule">${C.days.toLocaleString('en-US')}</span> at most</dd></div>
 </dl>`;
 
-  const status = !live ? 'Pre-launch' : R.floorBreached ? 'Stopped at the floor' : R.ended ? 'Ended' : 'Live';
+  const status = !live ? 'Pre-launch' : R.floorBreached ? 'Stopped at the floor' : R.reachedTarget ? 'Reached 10×' : R.ended ? 'Ended' : 'Live';
   const rail = `<dl class="xr">
   <div class="xr__i"><dt>Status</dt><dd>${status}</dd></div>
-  <div class="xr__i"><dt>Day</dt><dd><span class="${cls}">${live ? R.day : 0}</span> of <span class="num--rule">${C.days}</span></dd></div>
+  <div class="xr__i"><dt>Day</dt><dd><span class="${cls}">${dayN.toLocaleString('en-US')}</span> of <span class="num--rule">${C.days.toLocaleString('en-US')}</span></dd></div>
   <div class="xr__i"><dt>Equity</dt><dd><span class="${cls}">${usd(bal)}</span></dd></div>
   <div class="xr__i"><dt>Multiple</dt><dd><span class="${cls}">${f2(mult(bal))}&times;</span></dd></div>
   <div class="xr__i"><dt>Contracts</dt><dd><span class="${cls}">${contracts}</span></dd></div>
@@ -224,9 +236,12 @@ ${marks.map(s => `    <span class="xk__al num--rule" style="--x:${pc((s.n - 0.5)
     'history.index': String(H.index),
     'history.singleStock': String(H.singleStock),
     'history.Trades': Word(H.trades),
-    'status.badge': live ? `${status} &middot; day ${R.day} of ${C.days}` : `Pre-launch &middot; starts ${dayLong(C.startDate)}`,
-    'signup.action': X.signup.endpoint || '',
+    'status.badge': live ? `${status} &middot; day ${R.day.toLocaleString('en-US')}` : `Pre-launch &middot; starts ${dayLong(C.startDate)}`,
     'dashboard.url': X.dashboard,
+    'discord.invite': X.discord.invite,
+    'discord.channel': X.discord.channelUrl,
+    'discord.channelName': X.discord.channelName,
+    'discord.server': X.discord.server,
     'start.date': dayLong(C.startDate),
     'end.date': dayLong(C.endDate),
     'start.usd': usd(C.startUsd),

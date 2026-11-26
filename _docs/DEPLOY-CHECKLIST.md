@@ -217,9 +217,9 @@ credibility rests on that one sentence.
 
 ---
 
-# Deploy checklist — EKANTIK ASCENT, the 10× Experiment (`/`)
+# Deploy checklist — EKANTIK ASCENT, 10× as fast as possible (`/`)
 
-Added 10 November 2026; rewritten 11 November 2026 for the charter dated 9 November 2026.
+Added 10 November 2026; rewritten 11 November 2026 for the charter dated 9 November 2026; updated 26 November 2026 (as fast as possible, 1–3 years, start 1 January 2027, no sign-up).
 
 The site builds two pages. `/program/` is the Structural Edge page above, moved intact
 and not linked from the root. `/` is Ekantik Ascent. Everything above still applies to
@@ -236,8 +236,9 @@ and not linked from the root. `/` is Ekantik Ascent. Everything above still appl
 | Manish countersigns the charter as independent witness | ❌ open — the page says the countersignature is pending |
 | Attorney reviews the public wording, especially "10×" and any scaling example | ❌ open — also "financial publisher, not a registered investment adviser" and the contracts-by-equity strip |
 | Demo data is labelled as demo everywhere it appears | ✅ enforced by the linter |
-| Charter is published before the first trade on 1 December 2026 | ❌ open — this page is that publication; it deploys only on the operator's go-ahead |
-| Sign-up link is live and tested | ❌ open — the operator chose the on-page form over the Alpha portal; deploy `_build/signup-apps-script.gs` and set `experiment.signup.endpoint` (`_docs/SIGNUP-SETUP.md`) |
+| Rules published before the first trade on 1 January 2027 | ❌ open — this page is that publication; it deploys only on the operator's go-ahead |
+| **Charter amendment** — the charter still says 1 Dec 2026 to 30 Nov 2027, twelve months; re-date it to 1 Jan 2027, as fast as possible, up to 31 Dec 2029, and have the witness countersign that version | ❌ open |
+| Sign-up link is live and tested | ✅ not applicable — no sign-up (operator, 26 Nov 2026). The gold buttons open `discord.gg/GawjC6ef7t`; the linter checks every gold button points there |
 
 ## Also open
 
@@ -252,7 +253,7 @@ and not linked from the root. `/` is Ekantik Ascent. Everything above still appl
 - [ ] Operator has reviewed the private preview and said go
 - [ ] `node _build/build.mjs && node _build/lint.mjs` exits 0 (no `--preview`)
 - [ ] `node _build/audit.mjs` passes at 390 / 768 / 1440 for both pages
-- [ ] Sign-up tested end to end against a **test** Sheet (see `_docs/SIGNUP-SETUP.md`)
+- [ ] The Discord invite still resolves to #the-convexity-experiment, and has not expired
 - [ ] `/program/` opens, and an old deep link such as `/#capacity` lands on `/program/#capacity`
 - [ ] `/_build/`, `/_docs/`, `/_sections/` still return 404 (never add `.nojekyll`)
 
@@ -265,6 +266,6 @@ node _build/build.mjs && node _build/lint.mjs
 ```
 
 Human-initiated. The page states a dated snapshot; the scoreboard counts only alerts
-dated on or after 1 December 2026. If equity closes at or below the floor the hero
+dated on or after 1 January 2027. If equity closes at or below the floor the hero
 status reads "Stopped at the floor" on the next refresh; the charter's final report is
 due within 7 days of that close.

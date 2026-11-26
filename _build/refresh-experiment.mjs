@@ -170,8 +170,14 @@ if (start && today >= start) {
     multiple: +(bal / ch.startUsd).toFixed(2),
     contracts: contractsAt(bal), toFloorUsd: bal - pr.floorUsd,
     floorBreached: fills.some(f => f.bal <= pr.floorUsd),
+    reachedTarget: fills.some(f => f.bal >= ch.targetUsd),
     day, asOf: iso(today), trades: s.trades, wins: s.wins, losses: s.losses, netUsd: s.netUsd,
-    paceUsd: Math.round(ch.startUsd * Math.pow(ch.targetUsd / ch.startUsd, day / ch.days)),
+    /* One pace per horizon: the constant rate that reaches 10x in one year, and in
+       three (the whole window). A pace stops at the ceiling once it gets there. */
+    pace: Object.fromEntries((ch.paceYears || [1]).map(y => {
+      const span = y === 3 ? ch.days : 365 * y;
+      return [y, Math.round(ch.startUsd * Math.pow(ch.targetUsd / ch.startUsd, Math.min(1, day / span)))];
+    })),
   };
 }
 
@@ -185,7 +191,7 @@ console.log(`  dated ${history.firstDated} → ${history.lastDated} · gross che
 console.log(`  defects     : duplicated ${duplicated.join(', ') || 'none'} · undated ${undated.join(', ') || 'none'} · no risk ${riskless.join(', ') || 'none'} · import-dated ${importDated.join(', ') || 'none'}`);
 console.log(`  rule fit    : ${overLimit} of ${withRisk.length} alerts with a logged risk exceed $${limitUsd} (${pr.riskPerTradePct}% of $${ch.startUsd})`);
 console.log(run.started
-  ? `Experiment run — from ${run.startDate}, as of ${run.asOf}: ${run.trades} fills · equity $${run.balanceUsd} · ${run.multiple}× · ${run.contracts} contract(s) · day ${run.day} of ${ch.days} · pace $${run.paceUsd}`
+  ? `Experiment run — from ${run.startDate}, as of ${run.asOf}: ${run.trades} fills · equity $${run.balanceUsd} · ${run.multiple}× · ${run.contracts} contract(s) · day ${run.day} of ${ch.days} · pace ${Object.entries(run.pace).map(([y, v]) => `${y}y $${v}`).join(', ')}`
   : `Experiment run — starts ${run.startDate || '(no date set)'}: the page renders its pre-launch state`);
 console.log(bar);
 

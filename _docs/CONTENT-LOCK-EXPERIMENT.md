@@ -1,4 +1,4 @@
-# Content lock — Ekantik Ascent, the 10× Experiment (`/`)
+# Content lock — Ekantik Ascent, 10× as fast as possible (`/`)
 
 **Source of truth:** the *Ekantik Ascent — 10x Experiment Charter*, dated 9 November 2026,
 plus the operator's answers of 11 November 2026 to its SET items. Both are recorded in
@@ -10,11 +10,29 @@ between the two pages, and the root page carries no reference to the futures edg
 (operator, 10 November 2026). `/program/` is still built and old deep links such as
 `/#capacity` still forward to it.
 
+## Changes of 26 November 2026 (operator)
+
+| Change | On the page |
+|---|---|
+| Label: **10× as fast as possible** | Title, nav mark, H1 "Ekantik Ascent: 10× as fast as possible." |
+| Caveat: **it can take one to three years** | Directly under the hero lede: "It could take one to three years, and it may not happen at all", with the stop date. Repeated in Honest odds and the disclosures. The linter fails the page if "as fast as possible" appears in the hero without it |
+| Start **1 January 2027**; hard stop **31 December 2029** (operator's choice when asked) | Rules ("End: when the account reaches 10×, or 31 December 2029 at the latest"), kill criteria, badge, rail (day N of 1,096) |
+| **No sign-up** | The form, `signup.js`, the Apps Script and the setup note are removed. The gold buttons open the invite `discord.gg/GawjC6ef7t`; the channel link the operator sent (`discord.com/channels/1292090291360104499/1509633961981378710`) sits beside it for existing members, because a channel link alone shows non-members an error. Both open #the-convexity-experiment; checked against the Discord invite API on 26 Nov 2026 |
+| The options dashboard is the **historical data for reference** | Record section titled "The reference point", eyebrow "Historical data · demo account". Tiles keep the "Demo ·" prefix; the operator chose to keep the charter's demo label |
+
+The scoreboard now runs to 31 December 2029 with Year 1 / Year 2 / Year 3 marks and
+**two pace lines**: 10× in one year (dashed) and 10× in three years (dash-dot). Both are
+labelled arithmetic, not a forecast.
+
+**The charter is now out of date.** It still says 1 December 2026 to 30 November 2027,
+twelve months. The page no longer cites it by date, and the linter fails the page if it
+does. `CHARTER` is a launch gate until the charter is re-dated and countersigned.
+
 ## The charter, as the page states it
 
 | Charter | On the page |
 |---|---|
-| One live account, $3,000 of the founder's own money, 12 months | Hero, rules table |
+| One live account, $3,000 of the founder's own money (the charter's 12 months is superseded, see above) | Hero, rules table |
 | "Can the Ascent design compound an account toward 10x its starting capital without breaking its own risk rules? The result is published in full, whatever it is." | Hero lede |
 | "The target is a multiple, not a dollar figure." | Headline leads with 10×; scoreboard axis is in multiples; rules section says it in words |
 | "10x is the design ceiling, not the expectation. We consider reaching it unlikely." | Hero status line, Honest odds, disclosures |
@@ -38,8 +56,9 @@ between the two pages, and the root page carries no reference to the futures edg
 ## Decisions that differ from the charter's wording
 
 - **Sign-up.** The charter says every post links to "the free Alpha portal signup". The
-  operator chose to keep the on-page form (name + email → Google Sheet → Discord). The
-  Alpha portal is not mentioned on the page; the linter fails the page if it appears.
+  operator chose no sign-up at all (26 Nov 2026): the page links straight to Discord. The
+  Alpha portal is not mentioned; the linter fails the page if it, a form or an email
+  field appears.
 - **"$30,000".** The dollar value of 10× appears only where it is read off a scale: the
   scoreboard and the contracts-by-equity strip. It is never stated as the goal. The
   linter fails the page if it appears in the headline, the title or any other section.
@@ -74,7 +93,7 @@ node _build/refresh-experiment.mjs --apply    # accept it
 node _build/build.mjs && node _build/lint.mjs
 ```
 
-Until 1 December 2026 the page renders its pre-launch state, whatever the journal
+Until 1 January 2027 the page renders its pre-launch state, whatever the journal
 holds. From that date the scoreboard counts only alerts **dated on or after the start**;
 an undated journal row can never appear on it.
 

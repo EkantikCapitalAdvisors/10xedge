@@ -2,8 +2,8 @@
 /* Produces a single self-contained HTML file for one page (CSS + JS + fonts inlined
    as data URIs) for private preview. Not the deploy artifact.
      node _build/inline.mjs --page=name [outPath] [--body-only]
-   In a preview the sign-up form is pointed at a stub, so reviewing a preview can
-   never write a row to the real sign-up sheet. */
+   Relative links are pointed at the live site, since a single file has nowhere
+   else to send them. */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -38,11 +38,6 @@ body = body.replace(/<script src="((?:\.\.\/)?[a-z0-9-]+\.js)"[^>]*><\/script>\n
   if (existsSync(f)) scripts.push(readFileSync(f, 'utf8'));
   return '';
 });
-/* A preview never posts anywhere. The form is detached from its endpoint and marked
-   with a stub, which signup.js answers locally: a reviewer can walk the whole flow and
-   nothing is written to the sign-up sheet. The invite shown is the public one. */
-body = body.replace(/<form\b([^>]*)\bdata-signup\b([^>]*)>/g, (m, pre, post) =>
-  `<form${pre}data-signup data-preview-stub="https://discord.gg/GawjC6ef7t"${post}>`.replace(/\saction="[^"]*"/, ' action=""'));
 /* Relative links have nowhere to go inside a single-file preview. */
 const site = 'https://10xedge.ekantikcapital.com/';
 body = body.replace(/href="program\/"/g, `href="${site}" target="_blank" rel="noopener"`)

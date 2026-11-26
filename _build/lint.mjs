@@ -400,7 +400,8 @@ function experiment(ctx) {
     /* The other page's engine. None of its figures or venues belong here. */
     [/62\.4\s?%|\$\s?1\.69\b|\b149\s+(live\s+)?trades|\$5\s?M\b|\$5,000,000|\b166\s+fit/i, 'a figure from the ES-futures record'],
     [/Interactive Brokers|Tradovate/i, 'a brokerage named — the charter names none'],
-    [/Cash[- ]Flow Engine|Compounding Engine|Never Lose Money|Convexity/i, 'a label from the superseded protocol'],
+    /* "#the-convexity-experiment" is the real channel's name and may be shown as such. */
+    [/Cash[- ]Flow Engine|Compounding Engine|Never Lose Money|(?<!the-)Convexity/i, 'a label from the superseded protocol'],
     /* Superseded by the charter's rules. */
     [/earned[- ]doubling|six uncorrelated|weekly (loss )?cap|Expression Gate|Fidelity Gate/i, 'a rule from the superseded protocol — the charter has three kill criteria and one sizing rule'],
   ];
@@ -429,8 +430,10 @@ function experiment(ctx) {
     [/We consider reaching it unlikely/i, 'honest odds: "we consider reaching it unlikely"'],
     [/The only failed experiment is one where a rule is broken/i, 'honest odds: the only failed experiment'],
     [/No additions, no withdrawals/i, 'rule: no additions, no withdrawals'],
-    [/1 December 2026/, 'rule: the start date'],
-    [/30 November 2027/, 'rule: the end date'],
+    [/1 January 2027/, 'rule: the start date'],
+    [/31 December 2029/, 'rule: the three-year hard stop'],
+    [/as fast as possible/i, '"as fast as possible" (operator, 2026-11-26)'],
+    [/one to three years/i, 'the time caveat: one to three years'],
     [/One contract per \$3,000 of account equity/i, 'rule: position sizing'],
     [/Any amendment is published and countersigned before it takes effect/i, 'rule: rule changes'],
     [/the target is a multiple, not a dollar figure/i, 'the target is a multiple, not a dollar figure'],
@@ -478,7 +481,20 @@ function experiment(ctx) {
     if (!/consider reaching it unlikely/i.test(section(id)))
       F('MISSING-REQUIRED', `"we consider reaching it unlikely" is missing from #${id}`);
 
-  /* Status sentence above the fold and at the sign-up. */
+  /* "10x as fast as possible" never appears without its time caveat beside it: the
+     hero states both, and says where it stops. */
+  const top = section('top');
+  if (!/10× as fast as possible/i.test(top)) F('MISSING-REQUIRED', 'the hero does not say "10× as fast as possible"');
+  if (!/one to three years/i.test(top)) F('MISSING-REQUIRED', 'the hero states "as fast as possible" without the one-to-three-years caveat');
+  if (!/may not happen at all/i.test(top)) F('MISSING-REQUIRED', 'the hero does not say it may not happen at all');
+  if (!/31 December 2029/.test(top)) F('MISSING-REQUIRED', 'the hero does not say where the experiment stops (31 December 2029)');
+  /* Superseded on 2026-11-26. */
+  if (/1 December 2026|30 November 2027|twelve months|12 months/i.test(allCopy))
+    F('FIGURE-DRIFT', 'a superseded date or length is on the page (1 December 2026, 30 November 2027, twelve months) — it starts 1 January 2027 and runs up to 31 December 2029');
+  if (/charter dated/i.test(allCopy))
+    F('CHARTER', 'the page cites the charter by date, but that charter still says 1 December 2026 to 30 November 2027');
+
+  /* Status sentence above the fold and beside the Discord link. */
   for (const id of ['top', 'follow'])
     if (!/no outside money is managed, and no investment is offered or solicited/i.test(section(id)))
       F('MISSING-REQUIRED', `the status sentence ("No outside money is managed…") is missing from #${id}`);
@@ -514,51 +530,39 @@ function experiment(ctx) {
   /* Operator, 2026-11-10: no reference to the futures edge on this page for now. */
   if (/href="program\/|Structural Edge|ES futures|futures (record|edge|engine)|Commodity Trading Advisor|Series 3/i.test(body))
     F('SCOPE', 'the page refers to the futures edge or links to /program/ — removed at the operator\'s instruction');
-  /* Operator, 2026-11-11: the on-page form is the sign-up; the Alpha portal is not mentioned. */
-  if (/Alpha portal/i.test(allCopy)) F('SCOPE', 'the Alpha portal is mentioned — the operator chose the on-page form');
+  /* Operator, 2026-11-26: no sign-up of any kind. */
+  if (/Alpha portal/i.test(allCopy)) F('SCOPE', 'the Alpha portal is mentioned — following needs no sign-up');
 
   /* ---------- 4. The dashboard reference ---------------------------------- */
   const dash = (X.dashboard || '').replace(/^https?:\/\//, '');
   const dashLinks = [...stripped.matchAll(new RegExp(`<a\\b[^>]*href="[^"]*${dash.replace(/[.]/g, '\\.')}"[^>]*>`, 'gi'))];
-  if (dashLinks.length < 3) F('DASHBOARD', `the Ascent dashboard is linked ${dashLinks.length}× — it is the page's reference point (hero rail, scoreboard, record card, footer)`);
+  if (dashLinks.length < 3) F('DASHBOARD', `the options dashboard is linked ${dashLinks.length}× — it is the page's historical reference (hero rail, scoreboard, record card, footer)`);
   for (const a of dashLinks) {
-    if (/class="[^"]*\bbtn\b/.test(a[0])) F('DASHBOARD', `dashboard linked as a button — it must never compete with the sign-up: ${a[0].slice(0, 90)}`);
+    if (/class="[^"]*\bbtn\b/.test(a[0])) F('DASHBOARD', `dashboard linked as a button — it must never compete with the Discord button: ${a[0].slice(0, 90)}`);
     if (!/rel="[^"]*noopener/.test(a[0])) F('DASHBOARD', `dashboard link missing rel="noopener": ${a[0].slice(0, 80)}`);
   }
   if (!/<aside class="x7__ref"/.test(stripped)) F('DASHBOARD', 'the reference card is missing from the record section');
   if (!/keeps counting/i.test(section('record'))) F('DASHBOARD', 'the reference card lacks the snapshot framing (page = dated snapshot, dashboard = live)');
   if (/accelerator\.ekantikcapital\.com\/experiment\.html/.test(stripped)) F('DASHBOARD', 'the ES-futures dashboard is linked from this page');
 
-  /* ---------- 5. One action: sign up -------------------------------------- */
-  /* The Discord invite is returned by the sign-up endpoint after the row is written.
-     If it is anywhere in what the browser downloads, the gate is decorative. */
-  const served = htmlRaw + readFileSync(join(root, 'signup.js'), 'utf8');
-  if (/discord\.gg\/\w+|discord\.com\/invite\/\w+/i.test(served)) F('CTA', 'a Discord invite is written into the page or signup.js — it must come only from the sign-up endpoint');
+  /* ---------- 5. One action: open the Discord channel --------------------- */
+  /* Operator, 2026-11-26: no sign-up is required. Gold means the Discord invite and
+     nothing else; the direct channel link (members only) sits beside it as a quiet link. */
+  const DC = X.discord || {};
   const goldLinks = [...stripped.matchAll(/<a\b[^>]*class="[^"]*btn--gold[^"]*"[^>]*>/gi)];
+  if (!goldLinks.length) F('CTA', 'no gold button on the page');
   for (const b of goldLinks) {
-    const href = (b[0].match(/href="([^"]*)"/) || [, null])[1];
-    if (href === null && /id="signup-open"/.test(b[0])) continue;      // filled in after a recorded sign-up
-    if (href !== '#follow') F('CTA', `a gold button points at "${href}" — on this page gold means the sign-up, and only that`);
+    const href = (b[0].match(/href="([^"]*)"/) || [, ''])[1];
+    if (href !== DC.invite) F('CTA', `a gold button points at "${href}" — on this page gold means the Discord invite (${DC.invite}), and only that`);
+    if (!/rel="[^"]*noopener/.test(b[0])) F('CTA', 'a gold button opens a new tab without rel="noopener"');
   }
-  if (!goldLinks.some(b => /href="#follow"/.test(b[0]))) F('CTA', 'no gold "Follow the experiment" button points at #follow');
-
-  const form = (stripped.match(/<form\b[^>]*data-signup[^>]*>[\s\S]*?<\/form>/i) || [''])[0];
-  if (!form) F('SIGNUP', 'the sign-up form is missing');
-  else {
-    for (const [re, why] of [
-      [/name="name"[^>]*required|required[^>]*name="name"/, 'a required name field'],
-      [/type="email"[^>]*required|required[^>]*type="email"/, 'a required email field'],
-      [/name="consent"[^>]*type="checkbox"[^>]*required|type="checkbox"[^>]*required/, 'a required consent checkbox'],
-      [/name="website"/, 'the honeypot field'],
-      [/type="submit"/, 'a submit button'],
-    ]) if (!re.test(form)) F('SIGNUP', `the form lacks ${why}`);
-    if (!/to be removed, email/i.test(form.replace(/<[^>]+>/g, ' '))) F('SIGNUP', 'the form has no privacy line saying how to be removed');
-    if (!/<noscript>/i.test(htmlRaw)) F('SIGNUP', 'no <noscript> fallback for the form');
-    if (!/id="signup-status"[^>]*aria-live/.test(stripped)) F('SIGNUP', 'the form status is not an aria-live region');
-    const action = (form.match(/action="([^"]*)"/) || [, ''])[1];
-    if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(action))
-      G('SIGN-UP LIVE AND TESTED', `the form is not connected — action is "${action}". Deploy _build/signup-apps-script.gs and put the /exec URL in figures.json → experiment.signup.endpoint. Until then nobody's name is collected.`);
-  }
+  if (!new RegExp(`href="${(DC.channelUrl || '#').replace(/[.]/g, '\\.')}"`).test(stripped))
+    F('CTA', 'the direct channel link for existing members is missing');
+  for (const a of stripped.matchAll(/<a\b[^>]*href="(https:\/\/discord\.(?:gg|com)\/[^"]*)"/gi))
+    if (a[1] !== DC.invite && a[1] !== DC.channelUrl) F('CTA', `an unexpected Discord link: ${a[1]}`);
+  if (!/no sign-up is required/i.test(section('follow'))) F('CTA', 'the follow section does not say no sign-up is required');
+  if (/<form\b/i.test(stripped)) F('CTA', 'the page contains a form — following needs no sign-up');
+  if (/signup\.js|name="email"|type="email"/i.test(htmlRaw)) F('CTA', 'sign-up remnants on the page (signup.js or an email field)');
 
   /* ---------- 6. The charter's launch gates ------------------------------- */
   /* "Nothing goes public until every box is ticked." */
@@ -574,7 +578,9 @@ function experiment(ctx) {
   } else if (/still pending/i.test(section('kill')))
     F('UNVERIFIED-CLAIM', 'figures.json says the charter is countersigned, but the page still says pending');
   G('ATTORNEY', 'the public wording has not been reviewed by an attorney — especially "10×", the sizing strip, and "financial publisher, not a registered investment adviser".');
-  G('PUBLISH', `the charter must be published before the first trade on ${ch.startDate}. This page is that publication; it goes live only on the operator's go-ahead.`);
+  G('PUBLISH', `the rules must be published before the first trade on ${ch.startDate}. This page is that publication; it goes live only on the operator's go-ahead.`);
+  if (!(X.charterAmendment || {}).done)
+    G('CHARTER', 'the charter dated 2026-11-09 still says 1 December 2026 to 30 November 2027, twelve months. The page says 1 January 2027, as fast as possible, up to 31 December 2029. Re-date the charter to match, and have the witness countersign that version.');
   if ((d.duplicated || []).length)
     G('JOURNAL', `the demo journal repeats ${d.duplicated.join(', ')}, so the dashboard shows ${H.dashboardCounts.trades} fills where this page states ${H.trades}. The page explains the difference; the fix is to remove the duplicate rows at source.`);
   if ((d.undated || []).length || (d.riskless || []).length)

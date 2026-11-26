@@ -11,12 +11,14 @@
     </div>
 
     <div class="x1__lead">
-      <h1 class="display x1__title" id="hero-title">Ekantik Ascent: one live account, twelve months, a <em class="accent-em x1__nb">10&times;</em> ceiling.</h1>
+      <h1 class="display x1__title" id="hero-title">Ekantik Ascent: <em class="accent-em x1__nb">10&times;</em> as fast as possible.</h1>
 
       <p class="lede x1__lede">Ascent trades one live account, starting at <span class="num--rule">{{start.usd}}</span> of the founder&rsquo;s own money, under fixed rules published before the first trade. The experiment tests one question: can the design compound an account toward <span class="num--rule">{{multiple}}&times;</span> its starting capital without breaking its own risk rules? The result is published in full, whatever it is.</p>
 
+      <p class="x1__caveat"><strong>It could take one to three years, and it may not happen at all.</strong> If the account has not reached <span class="num--rule">{{multiple}}&times;</span> by {{end.date}}, the experiment stops there.</p>
+
       <div class="x1__actions">
-        <a class="btn btn--gold x1__cta" href="#follow">Follow the experiment</a>
+        <a class="btn btn--gold x1__cta" href="{{discord.invite}}" target="_blank" rel="noopener">Follow it in Discord<span class="sr-only"> (opens in a new tab)</span></a>
         <a class="x1__quiet" href="#rules">
           <span class="x1__quiet-t">Read the rules</span>
           <span class="x1__quiet-a" aria-hidden="true">&rarr;</span>
@@ -31,7 +33,7 @@
       <!--#chart rail-->
       <div class="x1__foot">
         <p class="xs x1__stamp"><!--#chart rail-stamp--></p>
-        <a class="verify-link x1__hist" href="{{dashboard.url}}" target="_blank" rel="noopener"><span>The Ascent dashboard</span><span class="sr-only">(opens in a new tab)</span><span class="arw" aria-hidden="true">&rarr;</span></a>
+        <a class="verify-link x1__hist" href="{{dashboard.url}}" target="_blank" rel="noopener"><span>Historical data: the options dashboard</span><span class="sr-only">(opens in a new tab)</span><span class="arw" aria-hidden="true">&rarr;</span></a>
       </div>
       <p class="sm x1__status">The account holds only the founder&rsquo;s own capital. <strong>No outside money is managed, and no investment is offered or solicited.</strong> <span class="num--rule">{{multiple}}&times;</span> is a test target: we consider reaching it unlikely, and no result is promised or implied. Nothing here is a recommendation to trade.</p>
     </div>

@@ -23,8 +23,8 @@
             <td data-k="Value">{{start.date}}</td>
           </tr>
           <tr>
-            <th scope="row">End date</th>
-            <td data-k="Value">{{end.date}}</td>
+            <th scope="row">End</th>
+            <td data-k="Value">When the account reaches <span class="num--rule">{{multiple}}&times;</span>, or {{end.date}} at the latest</td>
           </tr>
           <tr>
             <th scope="row">Instruments</th>
@@ -56,7 +56,7 @@
       <p class="note x5__sum">Position size steps up by one contract for every <span class="num--rule">{{rule.per}}</span> of account equity, and steps back down the same way. The account trades one contract until equity reaches <span class="num--rule">{{rule.second}}</span>. Because size follows equity, the target is a multiple, not a dollar figure: the same rules run at any account size from the minimum.</p>
     </div>
 
-    <p class="note x5__draft" data-reveal><strong>Charter dated {{charter.date}}.</strong> These rules are published here before the first trade on {{start.date}}.</p>
+    <p class="note x5__draft" data-reveal><strong>Published before the first trade.</strong> These rules appear here before the first trade on {{start.date}}, and they hold for the whole window, however long it runs.</p>
 
   </div>
 </section>

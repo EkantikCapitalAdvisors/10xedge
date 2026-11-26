@@ -6,7 +6,7 @@
     <div class="x10__row x10__colophon" data-reveal>
       <a class="x10__mark" href="#top">
         <span class="x10__mark-n">Ekantik Ascent</span>
-        <span class="eyebrow x10__mark-s">The 10&times; Experiment</span>
+        <span class="eyebrow x10__mark-s">10&times; as fast as possible</span>
       </a>
       <div class="x10__field">
         <nav aria-label="Footer">
@@ -16,7 +16,7 @@
             <li><a href="#rules">Rules</a></li>
             <li><a href="#kill">Kill criteria</a></li>
             <li><a href="#log">Public log</a></li>
-            <li><a href="#record">Demo data</a></li>
+            <li><a href="#record">Historical data</a></li>
             <li><a href="#follow">Follow</a></li>
           </ul>
         </nav>
@@ -29,7 +29,7 @@
     </div>
 
     <div class="x10__row x10__verify" data-reveal style="--d:80ms">
-      <a class="verify-link" href="{{dashboard.url}}" target="_blank" rel="noopener"><span>Open the Ascent dashboard</span><span class="sr-only">(opens in a new tab)</span><span class="arw" aria-hidden="true">&rarr;</span></a>
+      <a class="verify-link" href="{{dashboard.url}}" target="_blank" rel="noopener"><span>Open the options dashboard</span><span class="sr-only">(opens in a new tab)</span><span class="arw" aria-hidden="true">&rarr;</span></a>
       <p class="xs x10__snap">The figures on this page are a dated snapshot. The dashboard is live and keeps counting.</p>
     </div>
 
@@ -38,23 +38,21 @@
       <div class="x10__cols">
         <p class="x10__p"><strong>Not advice.</strong> Ekantik Capital Advisors LLC is a financial publisher, not a registered investment adviser. This page and the Discord channel are general, educational publications. Nothing here is a recommendation to trade, nothing is tailored to any person&rsquo;s circumstances, and nothing is an offer or solicitation to buy or sell any security or investment product.</p>
 
-        <p class="x10__p"><strong>The experiment.</strong> One live account, holding only the founder&rsquo;s own capital, traded from {{start.date}} to {{end.date}} under the rules on this page. No outside money is managed, and no investment is offered or solicited. It is not a fund, not an account anyone else can join, and not a managed product.</p>
+        <p class="x10__p"><strong>The experiment.</strong> One live account, holding only the founder&rsquo;s own capital, traded from {{start.date}} under the rules on this page until it reaches <span class="num--rule">{{multiple}}&times;</span>, stops at the floor, or reaches {{end.date}}, whichever comes first. No outside money is managed, and no investment is offered or solicited. It is not a fund, not an account anyone else can join, and not a managed product.</p>
 
-        <p class="x10__p"><strong>Not a promise.</strong> <span class="num--rule">{{multiple}}&times;</span> is a test target and the ceiling of the design. We consider reaching it unlikely. No result is promised or implied, and this charter sets no goal for any reader&rsquo;s money.</p>
+        <p class="x10__p"><strong>Not a promise.</strong> <span class="num--rule">{{multiple}}&times;</span> is a test target and the ceiling of the design. &ldquo;As fast as possible&rdquo; is a description of the attempt, not a timetable: it could take one to three years, and we consider reaching it unlikely. No result is promised or implied, and nothing here sets a goal for any reader&rsquo;s money.</p>
 
-        <p class="x10__p"><strong>What is arithmetic.</strong> The pace line, the dollar value of each multiple and the contracts-by-equity strip are arithmetic from the rules. They are hypothetical, they are not a forecast, and they do not reflect any trading.</p>
+        <p class="x10__p"><strong>What is arithmetic.</strong> The pace lines, the dollar value of each multiple and the contracts-by-equity strip are arithmetic from the rules. They are hypothetical, they are not a forecast, and they do not reflect any trading.</p>
 
-        <p class="x10__p"><strong>Demo data.</strong> There is no live track record yet. The design data counts <span class="mono">{{history.trades}}</span> closed option alerts from a demo account, logged through {{history.asOf}}, each counted once, at the size alerted and before commissions and fees, which would reduce them. There is no backtest. Demo results do not predict live results, and past performance is not indicative of future results. The demo data is not an audited or broker-reconciled statement.</p>
+        <p class="x10__p"><strong>Historical data (demo account).</strong> There is no live track record yet. The historical data counts <span class="mono">{{history.trades}}</span> closed option alerts from a demo account, logged through {{history.asOf}}, each counted once, at the size alerted and before commissions and fees, which would reduce them. There is no backtest. Demo results do not predict live results, and past performance is not indicative of future results. The demo data is not an audited or broker-reconciled statement.</p>
 
         <p class="x10__p"><strong>Risk.</strong> Ascent is rated Aggressive. This account can lose most or all of its value. Buying options involves a substantial risk of loss and is not suitable for every investor: a long option can expire worthless, and the whole premium paid can be lost &mdash; for a same-day-expiry contract, within hours. Before trading options, read <cite>Characteristics and Risks of Standardized Options</cite>, published by The Options Clearing Corporation.</p>
-
-        <p class="x10__p"><strong>Your sign-up details.</strong> If you sign up, your name and email address are stored in a spreadsheet controlled by Ekantik Capital Advisors and used only to contact you about this experiment. They are not sold or shared. Email <a href="mailto:hd@ekantikcapital.com">hd@ekantikcapital.com</a> to be removed.</p>
 
         <p class="x10__p"><strong>Your own decisions.</strong> You can lose money trading. Do not follow any alert without understanding the instrument and deciding for yourself, and use only risk capital.</p>
       </div>
     </div>
 
-    <p class="x10__copy" data-reveal style="--d:240ms">&copy; 2026 Ekantik Capital Advisors LLC. Charter dated {{charter.date}}.</p>
+    <p class="x10__copy" data-reveal style="--d:240ms">&copy; 2026 Ekantik Capital Advisors LLC.</p>
 
   </div>
 </footer>

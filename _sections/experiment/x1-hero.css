@@ -113,3 +113,16 @@
 @media (min-width: 64em) {
   .xr { grid-template-columns: repeat(6, auto); justify-content: space-between; }
 }
+
+/* The time caveat sits directly under the lede, at the same measure, so it is read
+   with the claim rather than found later. */
+.x1__caveat {
+  margin-top: var(--s-5);
+  max-width: 33em;
+  padding-left: var(--s-4);
+  border-left: 1px solid var(--line);
+  font-size: var(--t-body);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.x1__caveat strong { color: var(--ink); }
