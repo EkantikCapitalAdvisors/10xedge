@@ -578,9 +578,10 @@ function experiment(ctx) {
   } else if (/still pending/i.test(section('kill')))
     F('UNVERIFIED-CLAIM', 'figures.json says the charter is countersigned, but the page still says pending');
   G('ATTORNEY', 'the public wording has not been reviewed by an attorney — especially "10×", the sizing strip, and "financial publisher, not a registered investment adviser".');
-  G('PUBLISH', `the rules must be published before the first trade on ${ch.startDate}. This page is that publication; it goes live only on the operator's go-ahead.`);
+  if (!(X.published || {}).on)
+    G('PUBLISH', `the rules must be published before the first trade on ${ch.startDate}. This page is that publication; it goes live only on the operator's go-ahead.`);
   if (!(X.charterAmendment || {}).done)
-    G('CHARTER', 'the charter dated 2026-11-09 still says 1 December 2026 to 30 November 2027, twelve months. The page says 1 January 2027, as fast as possible, up to 31 December 2029. Re-date the charter to match, and have the witness countersign that version.');
+    G('CHARTER', X.charterAmendment._gate);
   if ((d.duplicated || []).length)
     G('JOURNAL', `the demo journal repeats ${d.duplicated.join(', ')}, so the dashboard shows ${H.dashboardCounts.trades} fills where this page states ${H.trades}. The page explains the difference; the fix is to remove the duplicate rows at source.`);
   if ((d.undated || []).length || (d.riskless || []).length)

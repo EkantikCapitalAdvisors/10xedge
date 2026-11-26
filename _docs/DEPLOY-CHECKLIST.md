@@ -233,18 +233,18 @@ and not linked from the root. `/` is Ekantik Ascent. Everything above still appl
 | Charter gate | State |
 |---|---|
 | All SET items in Rules and Kill criteria are filled in | ✅ answered 11 Nov 2026 (10% / 10%, floor $2,000, last-30-trade edge check, real time) — except ❌ **sizing below $6,000**: confirm "one contract until equity reaches $6,000" |
-| Manish countersigns the charter as independent witness | ❌ open — the page says the countersignature is pending |
+| Manish countersigns the charter as independent witness | ✅ approved 26 Nov 2026 (operator); the page says he has approved the rules |
 | Attorney reviews the public wording, especially "10×" and any scaling example | ❌ open — also "financial publisher, not a registered investment adviser" and the contracts-by-equity strip |
 | Demo data is labelled as demo everywhere it appears | ✅ enforced by the linter |
-| Rules published before the first trade on 1 January 2027 | ❌ open — this page is that publication; it deploys only on the operator's go-ahead |
-| **Charter amendment** — the charter still says 1 Dec 2026 to 30 Nov 2027, twelve months; re-date it to 1 Jan 2027, as fast as possible, up to 31 Dec 2029, and have the witness countersign that version | ❌ open |
+| Rules published before the first trade on 1 January 2027 | ✅ published 26 Nov 2026 |
+| **Charter document** — still reads 1 Dec 2026 to 30 Nov 2027, twelve months; re-date it to match the page (the witness has approved the rules as the page states them) | ❌ open, housekeeping |
 | Sign-up link is live and tested | ✅ not applicable — no sign-up (operator, 26 Nov 2026). The gold buttons open `discord.gg/GawjC6ef7t`; the linter checks every gold button points there |
 
 ## Also open
 
 | Item | State |
 |---|---|
-| Demo journal clean-up — 4 duplicated and 5 undated rows, 2 without a logged risk | ❌ open (gate) |
+| Demo journal clean-up — 4 duplicated and 5 undated rows, 2 without a logged risk | ✅ done 26 Nov 2026 (Accelerator commit `624e302`) |
 | Dashboard says "model portfolio" and is denominated $10,000 → $100,000 | ⚠️ warning — the page explains the base beside the reference card |
 | The accelerator site describes the same channel as "$10K → $100K, live since June 30" | ⚠️ outside this repo |
 

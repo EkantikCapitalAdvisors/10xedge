@@ -113,7 +113,25 @@ None of it is in the charter and none of it is on the page; the linter fails the
 if those terms return. The "$3,000 to $30,000 in one year" headline and every "model
 portfolio" description of the experiment are gone for the same reason.
 
-## Known defects in the demo journal (found 10 November 2026)
+## Demo journal clean-up (26 November 2026)
+
+Done at the operator's decision, in the Accelerator repo (commit `624e302`); the
+removed rows are kept in `data/archive/options_trades_removed_2026-11-26.json`.
+
+- The undated copies of O20, O21 and O22 were deleted; the dated rows stay.
+- O19: the complete row was kept (risk $640, exit $10.40); the 16 July copy (risk $340) was deleted.
+- O34–O38 were deleted: they had no trade date and could not be placed in time.
+- O33's risk was set to the full premium, $420.
+
+The journal is now 34 unique, dated alerts (23 wins, 67.6%, net +$4,989, profit
+factor 3.40, average +0.53R), and the dashboard and this page count the same rows.
+The page's "listed twice" and "no date" notes disappeared on the next refresh, as
+designed.
+
+Still true of the journal: O2–O10 carry their import date (3 April 2026), not their
+trade date. The page says so.
+
+## Defects found 10 November 2026 (history)
 
 - `options_trades.json` repeats O19, O20, O21, O22.
 - O34–O38 have no date; O33 and O34 have no logged risk (average R uses n = 37).

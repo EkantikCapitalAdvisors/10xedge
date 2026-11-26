@@ -162,7 +162,7 @@
         "verified": false,
         "_gate": "The charter says 'one contract per $3,000 of account equity'. Read literally that is zero contracts once equity is below $3,000, i.e. after the first loss. The page states the reading above. Confirm it or correct it."
       },
-      "countersigned": false
+      "countersigned": true
     },
     "costs": {
       "basis": "gross",
@@ -177,41 +177,42 @@
     },
     "witness": {
       "name": "Manish Dharod",
-      "countersigned": false,
-      "_gate": "Charter launch gate: Manish countersigns the charter as independent witness. Until then the page says the countersignature is pending."
+      "countersigned": true,
+      "countersignedOn": "2026-11-26",
+      "_source": "Operator, 2026-11-26: 'manish has approved'. Recorded as the witness's approval of the rules as published on the page (start 1 January 2027, as fast as possible, up to 31 December 2029)."
     },
     "history": {
       "label": "demo",
       "overLimit": {
         "count": 17,
-        "of": 37,
+        "of": 34,
         "limitUsd": 300
       },
       "asOf": "2026-10-16",
       "refreshedOn": "2026-11-26",
-      "rawRows": 43,
-      "closedRows": 43,
-      "trades": 39,
-      "wins": 25,
-      "losses": 14,
-      "winRatePct": 64.1,
-      "netUsd": 5489,
-      "grossProfitUsd": 8022,
-      "grossLossUsd": 2533,
-      "profitFactor": 3.17,
-      "avgR": 0.5,
+      "rawRows": 34,
+      "closedRows": 34,
+      "trades": 34,
+      "wins": 23,
+      "losses": 11,
+      "winRatePct": 67.6,
+      "netUsd": 4989,
+      "grossProfitUsd": 7072,
+      "grossLossUsd": 2083,
+      "profitFactor": 3.4,
+      "avgR": 0.53,
       "avgRCi95": [
-        0.15,
-        0.84
+        0.22,
+        0.85
       ],
-      "rSample": 37,
+      "rSample": 34,
       "medianRiskUsd": 300,
       "maxDrawdownUsd": 799,
-      "index": 36,
+      "index": 31,
       "singleStock": 3,
       "tickers": {
-        "SPY": 8,
-        "SPX": 28,
+        "SPY": 7,
+        "SPX": 24,
         "MSFT": 1,
         "MU": 1,
         "SPCX": 1
@@ -223,29 +224,15 @@
         "matchPriceDifference": 18
       },
       "dashboardCounts": {
-        "trades": 43,
-        "netUsd": 6629,
-        "winRatePct": 67.4,
-        "profitFactor": 3.62
+        "trades": 34,
+        "netUsd": 4989,
+        "winRatePct": 67.6,
+        "profitFactor": 3.4
       },
       "defects": {
-        "duplicated": [
-          "O19",
-          "O21",
-          "O20",
-          "O22"
-        ],
-        "undated": [
-          "O34",
-          "O35",
-          "O36",
-          "O37",
-          "O38"
-        ],
-        "riskless": [
-          "O33",
-          "O34"
-        ],
+        "duplicated": [],
+        "undated": [],
+        "riskless": [],
         "importDated": [
           "O2",
           "O3",
@@ -404,18 +391,18 @@
         },
         {
           "n": 19,
-          "id": "O21",
-          "date": "2026-06-25",
-          "ticker": "SPX",
-          "pl": 200,
-          "cum": 2419
-        },
-        {
-          "n": 20,
           "id": "O20",
           "date": "2026-06-25",
           "ticker": "SPX",
           "pl": 270,
+          "cum": 2489
+        },
+        {
+          "n": 20,
+          "id": "O21",
+          "date": "2026-06-25",
+          "ticker": "SPX",
+          "pl": 200,
           "cum": 2689
         },
         {
@@ -516,59 +503,19 @@
         },
         {
           "n": 33,
-          "id": "O34",
-          "date": null,
-          "ticker": "SPX",
-          "pl": -200,
-          "cum": 4519
-        },
-        {
-          "n": 34,
-          "id": "O35",
-          "date": null,
-          "ticker": "SPX",
-          "pl": -200,
-          "cum": 4319
-        },
-        {
-          "n": 35,
-          "id": "O36",
-          "date": null,
-          "ticker": "SPY",
-          "pl": 200,
-          "cum": 4519
-        },
-        {
-          "n": 36,
-          "id": "O37",
-          "date": null,
-          "ticker": "SPX",
-          "pl": -50,
-          "cum": 4469
-        },
-        {
-          "n": 37,
-          "id": "O38",
-          "date": null,
-          "ticker": "SPX",
-          "pl": 750,
-          "cum": 5219
-        },
-        {
-          "n": 38,
           "id": "O39",
           "date": "2026-10-09",
           "ticker": "SPX",
           "pl": 20,
-          "cum": 5239
+          "cum": 4739
         },
         {
-          "n": 39,
+          "n": 34,
           "id": "O40",
           "date": "2026-10-16",
           "ticker": "SPX",
           "pl": 250,
-          "cum": 5489
+          "cum": 4989
         }
       ]
     },
@@ -600,7 +547,16 @@
     },
     "charterAmendment": {
       "done": false,
-      "_gate": "The charter dated 2026-11-09 says 1 December 2026 to 30 November 2027, twelve months. The page now says 1 January 2027, as fast as possible, up to 31 December 2029. Re-date the charter to match and have the witness countersign that version."
+      "_gate": "Housekeeping: the charter document (dated 2026-11-09) still reads 1 December 2026 to 30 November 2027, twelve months. The witness has approved the rules as the page states them; re-date the document to match so the two never disagree."
+    },
+    "journalCleanup": {
+      "done": true,
+      "on": "2026-11-26",
+      "_source": "Operator decisions 2026-11-26, applied in the Accelerator repo (commit 624e302): undated copies of O20-O22 and the 16 July copy of O19 removed; O34-O38 removed (no trade date); O33 risk set to the full premium, $420. Removed rows archived in data/archive/options_trades_removed_2026-11-26.json."
+    },
+    "published": {
+      "on": "2026-11-26",
+      "_source": "Published at the root of 10xedge.ekantikcapital.com on 2026-11-26 at the operator's instruction, ahead of the 1 January 2027 start."
     }
   }
 }

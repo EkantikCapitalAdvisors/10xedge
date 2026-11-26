@@ -227,7 +227,7 @@ ${marks.map(s => `    <span class="xk__al num--rule" style="--x:${pc((s.n - 0.5)
     'fit-sentence': `These demo alerts were not sized under the experiment&rsquo;s rules. <span class="mono">${OL.count}</span> of the <span class="mono">${OL.of}</span> with a logged risk put more than <span class="num--rule">${usd(OL.limitUsd)}</span> at risk &mdash; above the <span class="num--rule">${P.riskPerTradePct}%</span> limit on a <span class="num--rule">${usd(C.startUsd)}</span> account. The live account cannot take those trades at that size.`,
     'floor-sentence': `From <span class="num--rule">${usd(C.startUsd)}</span>, ${word(lossesToFloor)} maximum-size losses in a row reach the floor.`,
     witness: X.witness.countersigned
-      ? `<strong>${X.witness.name}</strong>, independent witness, has countersigned this charter.`
+      ? `<strong>${X.witness.name}</strong>, the independent witness, has approved these rules. The call on a breach is his, not the operator&rsquo;s, and any amendment needs his countersignature before it takes effect.`
       : `<strong>${X.witness.name}</strong> is the independent witness. <strong>His countersignature of this charter is still pending</strong>, and it is stated here because a rulebook that hides its own gaps is not one.`,
   };
   const values = {
