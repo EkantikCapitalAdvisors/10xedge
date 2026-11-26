@@ -232,12 +232,12 @@ and not linked from the root. `/` is Ekantik Ascent. Everything above still appl
 
 | Charter gate | State |
 |---|---|
-| All SET items in Rules and Kill criteria are filled in | ✅ answered 11 Nov 2026 (10% / 10%, floor $2,000, last-30-trade edge check, real time) — except ❌ **sizing below $6,000**: confirm "one contract until equity reaches $6,000" |
+| All SET items in Rules and Kill criteria are filled in | ✅ answered 11 Nov 2026 (10% / 10%, floor $2,000, last-30-trade edge check, real time); sizing below $6,000 confirmed 26 Nov 2026 |
 | Manish countersigns the charter as independent witness | ✅ approved 26 Nov 2026 (operator); the page says he has approved the rules |
-| Attorney reviews the public wording, especially "10×" and any scaling example | ❌ open — also "financial publisher, not a registered investment adviser" and the contracts-by-equity strip |
+| Attorney reviews the public wording, especially "10×" and any scaling example | ✅ done 26 Nov 2026 (operator) |
 | Demo data is labelled as demo everywhere it appears | ✅ enforced by the linter |
 | Rules published before the first trade on 1 January 2027 | ✅ published 26 Nov 2026 |
-| **Charter document** — still reads 1 Dec 2026 to 30 Nov 2027, twelve months; re-date it to match the page (the witness has approved the rules as the page states them) | ❌ open, housekeeping |
+| **Charter document** — still reads 1 Dec 2026 to 30 Nov 2027, twelve months; re-date it to match the page (the witness has approved the rules as the page states them) | ✅ re-dated 26 Nov 2026 — `_docs/ASCENT-CHARTER.md` |
 | Sign-up link is live and tested | ✅ not applicable — no sign-up (operator, 26 Nov 2026). The gold buttons open `discord.gg/GawjC6ef7t`; the linter checks every gold button points there |
 
 ## Also open
@@ -279,3 +279,5 @@ pre-launch state until then. Published with these gates still open, as a deliber
 decision: charter re-dating, sizing below $6,000, the witness countersignature, attorney
 review, and the demo journal clean-up. `node _build/lint.mjs` (without `--preview`)
 reports them until each is closed.
+
+All charter launch gates closed on 26 November 2026. `node _build/lint.mjs` (without `--preview`) passes.

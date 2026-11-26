@@ -577,7 +577,8 @@ function experiment(ctx) {
       F('UNVERIFIED-CLAIM', 'the charter is not countersigned, but the page does not say the countersignature is pending');
   } else if (/still pending/i.test(section('kill')))
     F('UNVERIFIED-CLAIM', 'figures.json says the charter is countersigned, but the page still says pending');
-  G('ATTORNEY', 'the public wording has not been reviewed by an attorney — especially "10×", the sizing strip, and "financial publisher, not a registered investment adviser".');
+  if (!(X.attorneyReview || {}).done)
+    G('ATTORNEY', 'the public wording has not been reviewed by an attorney — especially "10×", the sizing strip, and "financial publisher, not a registered investment adviser".');
   if (!(X.published || {}).on)
     G('PUBLISH', `the rules must be published before the first trade on ${ch.startDate}. This page is that publication; it goes live only on the operator's go-ahead.`);
   if (!(X.charterAmendment || {}).done)

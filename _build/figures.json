@@ -159,8 +159,9 @@
       "_source": "Charter rules table; SET items answered by the operator 2026-11-11: 10% per trade, 10% total open, floor $2,000, edge check = expectancy over the last 30 trades negative, trades posted in real time.",
       "sizingBelowStart": {
         "reading": "one contract until equity reaches twice the starting capital, then one more for each further $3,000",
-        "verified": false,
-        "_gate": "The charter says 'one contract per $3,000 of account equity'. Read literally that is zero contracts once equity is below $3,000, i.e. after the first loss. The page states the reading above. Confirm it or correct it."
+        "verified": true,
+        "verifiedOn": "2026-11-26",
+        "_source": "Operator confirmed 2026-11-26: one contract until equity reaches $6,000, then one more for each further $3,000."
       },
       "countersigned": true
     },
@@ -534,8 +535,10 @@
     },
     "charter": {
       "name": "Ekantik Ascent — 10x Experiment Charter",
-      "dated": "2026-11-09",
-      "author": "Hiren Desai"
+      "dated": "2026-11-26",
+      "supersedes": "2026-11-09",
+      "author": "Hiren Desai",
+      "document": "_docs/ASCENT-CHARTER.md"
     },
     "historyLabel": "demo",
     "discord": {
@@ -546,8 +549,10 @@
       "_verified": "2026-11-26: the Discord invite API resolves GawjC6ef7t to guild 1292090291360104499 (Ekantik Trading Alerts), channel 1509633961981378710 (the-convexity-experiment), no expiry. The channel URL opens only for existing server members, so the gold button uses the invite (operator's choice) and the channel URL sits beside it."
     },
     "charterAmendment": {
-      "done": false,
-      "_gate": "Housekeeping: the charter document (dated 2026-11-09) still reads 1 December 2026 to 30 November 2027, twelve months. The witness has approved the rules as the page states them; re-date the document to match so the two never disagree."
+      "done": true,
+      "on": "2026-11-26",
+      "document": "_docs/ASCENT-CHARTER.md",
+      "_source": "Charter re-dated 26 November 2026 to match the published page; it supersedes the version dated 9 November 2026. Text in _docs/ASCENT-CHARTER.md."
     },
     "journalCleanup": {
       "done": true,
@@ -557,6 +562,11 @@
     "published": {
       "on": "2026-11-26",
       "_source": "Published at the root of 10xedge.ekantikcapital.com on 2026-11-26 at the operator's instruction, ahead of the 1 January 2027 start."
+    },
+    "attorneyReview": {
+      "done": true,
+      "on": "2026-11-26",
+      "_source": "Operator, 2026-11-26: attorney review 'done'."
     }
   }
 }
