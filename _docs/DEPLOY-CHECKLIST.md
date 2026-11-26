@@ -269,3 +269,13 @@ Human-initiated. The page states a dated snapshot; the scoreboard counts only al
 dated on or after 1 January 2027. If equity closes at or below the floor the hero
 status reads "Stopped at the floor" on the next refresh; the charter's final report is
 due within 7 days of that close.
+
+## Decision record — published 26 November 2026
+
+The operator instructed publication of the Ekantik Ascent page at the root on
+26 November 2026, before the experiment starts on 1 January 2027, so that people can
+look at it and follow the Discord channel ahead of the first trade. The page shows its
+pre-launch state until then. Published with these gates still open, as a deliberate
+decision: charter re-dating, sizing below $6,000, the witness countersignature, attorney
+review, and the demo journal clean-up. `node _build/lint.mjs` (without `--preview`)
+reports them until each is closed.
