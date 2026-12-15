@@ -1,0 +1,29 @@
+/* ---------- X8 · FOLLOW IT ----------------------------------------------
+   No sign-up. One card holds the one action — the Discord invite — with the
+   direct channel link beneath it for people already in the server.
+   ------------------------------------------------------------------------ */
+.x8__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-8);
+}
+.x8__card {
+  padding: clamp(var(--s-5), 3vw, var(--s-8));
+  background: var(--bg-raise);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  min-width: 0;
+}
+.x8__title { margin-top: var(--s-3); overflow-wrap: anywhere; }
+.x8__p { margin-top: var(--s-3); max-width: 46ch; }
+.x8__p strong { color: var(--ink); }
+.x8__open { margin-top: var(--s-6); width: 100%; min-height: 3.25rem; }
+.x8__member { margin-top: var(--s-6); }
+
+.x8__side { display: grid; gap: var(--s-6); align-content: start; }
+.x8__what { border-top: 1px solid var(--line); padding-top: var(--s-4); }
+.x8__links { margin-top: var(--s-5); display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-6); }
+
+@media (min-width: 60em) {
+  .x8__grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--s-10); align-items: start; }
+}

@@ -1,0 +1,572 @@
+{
+  "_comment": "Engine-derived figures for the landing page. `locked` is what the page currently states and what counsel reviewed. `refresh.mjs` recomputes `live` from the public trade journal and reports drift; it only rewrites the page when run with --apply, and any rewrite re-opens the CEG gate.",
+  "source": "https://accelerator.ekantikcapital.com/data/tenx_trades.json",
+  "costModel": {
+    "plan": "Tradovate Free",
+    "commissionPerSide": {
+      "ES": 1.29
+    },
+    "exchangeClearingPerSide": {
+      "ES": 1.33
+    },
+    "nfaPerSide": 0.01,
+    "blendedRoundTurnUsd": 5.26,
+    "totalCostUsd": 784,
+    "_comment": "Tradovate Free plan, confirmed by the operator 2026-08-11. The Discord-only record is 149 ES trades at 1 contract each, so the all-in round turn is a flat 2 x ($1.29 commission + $1.33 exchange/clearing + $0.01 NFA) = $5.26. Total cost $784. Exchange/clearing are published non-member Globex rates and should be reconciled against an actual Tradovate statement before ship.",
+    "_supersedes": "The earlier inferred $1.50/trade was wrong by roughly 3.5x. It was reverse-engineered to reproduce the deck's stated 1.49 profit factor, which is itself the figure that turned out to be optimistic.",
+    "verified": true,
+    "verifiedBy": "Hiren Desai (operator)",
+    "verifiedOn": "2026-08-11"
+  },
+  "locked": {
+    "trades": 149,
+    "winRatePct": 62.4,
+    "winRateHeadlinePct": 62,
+    "profitFactorNet": 1.69,
+    "profitFactorGross": 1.77,
+    "windowLabel": "Feb&ndash;Aug 2026",
+    "tradesPerYear": 291,
+    "edgePerTradeR": 0.27,
+    "casinoMultiple": 5,
+    "returnPct": 41,
+    "maxDrawdownPct": 5.8,
+    "windowDays": 187,
+    "windowStart": "Feb 4",
+    "windowEnd": "Aug 10",
+    "worstWeekUsd": 571,
+    "worstMonthUsd": 155,
+    "tradesAboveCeiling": 10,
+    "maxRiskPctOfEquity": 5,
+    "avgRiskUsd": 261
+  },
+  "tolerance": {
+    "_comment": "Drift beyond these thresholds is reported as MATERIAL and requires counsel re-review before the page is republished.",
+    "winRatePctAbs": 0.5,
+    "profitFactorAbs": 0.03,
+    "tradesPctRel": 0.1,
+    "returnPctAbs": 1,
+    "maxDrawdownPctAbs": 0.5
+  },
+  "tradedEquity": {
+    "usd": 20000,
+    "display": "$20,000",
+    "_comment": "Confirmed by the operator on 2026-08-11: the 149-trade record was traded on a $20,000 portfolio. THIS IS NOT THE MINIMUM ALLOCATION, which is $30,000 — it is the measured balance the record happened to run on, and it must never be changed to track the minimum. The same realised P&L would be a different percentage on a different balance.",
+    "_conflict": "PARTIALLY RESOLVED. Balance confirmed. Remaining note: 10 of the 246 trades risked more than 2.5% of $20,000 (largest $1,000 = 5.0%). The deck's ruin figure is simulated AT a 2.5% per-trade ceiling, so that simulation is more disciplined than the record it draws from. The page must not imply every historical trade sat inside 2.5%. Average risk was $232 = 1.2%, consistent with the deck.",
+    "verified": true,
+    "verifiedBy": "Hiren Desai (operator)",
+    "verifiedOn": "2026-08-11"
+  },
+  "riskControls": {
+    "weeklyLossCapUsd": 1000,
+    "monthlyLossCapUsd": 2000,
+    "_comment": "Tightened rules reported by the operator 2026-08-11: no more than $1,000 of drawdown in any week and $2,000 in any month, on the $20,000 portfolio (5% weekly, 10% monthly). The 246-trade record ALREADY CONFORMS: worst losing week -$938, worst losing month -$132, zero breaches of either cap. So these formalise observed behaviour rather than contradict it.",
+    "_supersedes": "The deck's appendix stated $1,000 weekly and $2,500 monthly. The monthly cap is tightened from $2,500 to $2,000.",
+    "brokerEnforced": true,
+    "_brokerEnforcedNote": "Confirmed by the operator 2026-08-11: the weekly and monthly drawdown caps are broker-enforced, i.e. a mechanism rather than a rule the operator must remember to honour. The page may describe them as enforced.",
+    "countersigned": true,
+    "_countersignNote": "Operator confirmed 2026-08-11 that the rule change is countersigned. NOTE: this covers the RULE CHANGE only. The separate page-level blocker - Manish countersigning the sentence that names him and the authority it describes - remains open in the deploy checklist.",
+    "verified": true,
+    "countersignedBy": "Manish Dharod",
+    "countersignedOn": "2026-08-11",
+    "_recomputed": "On the 149-trade Discord-only record, net of costs: worst week -$571, worst month -$155. Both still comfortably inside the $1,000 / $2,000 caps."
+  },
+  "_correction": {
+    "on": "2026-08-11",
+    "what": "Two restatements in sequence. (1) Every net-of-costs figure was restated downward once the real Tradovate cost was established. (2) The record was then narrowed to Discord-called trades only, which moved most figures back up.",
+    "from246to149": {
+      "trades": "246 -> 149",
+      "winRatePct": "58.9 -> 62.4",
+      "profitFactorNet": "1.44 -> 1.69",
+      "returnPctOn20k": "42.3 -> 41.0",
+      "maxDrawdownPct": "11.3 -> 5.8",
+      "edgePerTradeR": "0.21 -> 0.27",
+      "tradesPerYear": "491 -> 291",
+      "casinoMultiple": "4.5x -> 5x",
+      "windowDays": "182 -> 187",
+      "windowEnd": "Aug 5 -> Aug 10"
+    },
+    "why": "Narrowing to Discord-only makes the page's central attribution literally true of every trade counted. It also removes the broker-sourced trades, which were the weaker half, so most figures rise. The return falls slightly (42.3 -> 41.0) because the excluded trades were still net positive in dollars. This direction of movement must be disclosed on the page."
+  },
+  "scope": {
+    "basis": "Discord-called trades only",
+    "trades": 149,
+    "_comment": "2026-08-11: the record was narrowed to Discord-called trades only, so the page's central attribution ('called in real time in our Discord channel') is literally true of every trade counted. The dashboard was re-published on the same basis. The feed carries 151 rows; the dashboard reports 149 closed trades, excluding trade_num F8 (a $450 win, 2/11) and F38 (a -$50 loss, 4/13). Reconciled: on that 149 basis every dashboard KPI matches to within $1.",
+    "_selectionNote": "MATERIAL AND MUST BE DISCLOSED. The excluded broker-sourced trades were the WEAKER half of the prior record (net R/trade +0.123 vs +0.264; net profit factor 1.16 vs 1.64). Narrowing to Discord-only therefore RAISES every headline figure. The rationale is sound - it makes the attribution literally true and removes an unverifiable claim - but the effect is favourable, and a skeptical reader who saw the earlier 246-trade record will notice. The page must disclose the narrowing and its direction."
+  },
+  "capacity": {
+    "ceilingUsd": 5000000,
+    "ceilingDisplay": "$5M",
+    "minimumAllocationUsd": 30000,
+    "minimumAllocationDisplay": "$30,000",
+    "slotsAtMinimum": 166,
+    "_comment": "Revised by the operator 2026-08-11. Capacity is a single $5,000,000 ceiling; the earlier '$3M at launch stretching toward ~$5M' framing is retired. Minimum allocation raised $20,000 -> $30,000. $5,000,000 / $30,000 = 166.67, so 166 full allocations fit — the page states 166.",
+    "maximumAllocation": null,
+    "_maximumNote": "THE PAGE STATES NO MAXIMUM. The $300,000 per-account cap published earlier on 2026-08-11 was retired at the operator's instruction: 'we are saying minimum is 30k and not talking about maximum.' Note this is NOT a claim that no maximum exists — the page is silent on the question. The retired claim 'there is no per-account limit' therefore remains forbidden, and lint fails on both it and on any reappearance of $300,000.",
+    "_medallionRatio": "$10B / $5M = 2,000x, so the '≈ 2,000× smaller than Medallion' figure is correct on the new ceiling (it was computed against $5M all along).",
+    "verified": true,
+    "verifiedBy": "Hiren Desai (operator)",
+    "verifiedOn": "2026-08-11"
+  },
+  "executionVenue": {
+    "forward": "Interactive Brokers",
+    "_comment": "Confirmed by the operator 2026-08-11: members open their own Interactive Brokers account, and execution runs there — either a managed account (trade authorization granted at the broker) or copy trading. The page names Interactive Brokers wherever it describes the FORWARD execution vehicle.",
+    "historical": "Tradovate",
+    "_historicalNote": "DO NOT RELABEL. The 149-trade record was traded on the operator's own Tradovate account, and every net figure on the page ($1.69 profit factor, +41.0%, -5.8%) is net of the Tradovate Free-plan schedule actually paid. Restating those figures against Interactive Brokers rates would model costs the record never incurred. 'Tradovate' must never appear in page copy — it is the operator's own broker, not a member's — but it stays here as the true cost basis.",
+    "_clientCostNote": "Interactive Brokers ES is roughly $0.85/contract commission plus about $1.60 exchange/clearing, i.e. ~$4.90 round turn against Tradovate Free's $5.26 — slightly cheaper, and immaterial to the published figures either way. A member's actual costs are their own broker schedule, plus any future Ekantik fee (none exists yet; schedule TBD). The footer says so.",
+    "verified": true,
+    "verifiedBy": "Hiren Desai (operator)",
+    "verifiedOn": "2026-08-11"
+  },
+  "experiment": {
+    "_comment": "The ROOT page: Ekantik Ascent, 10x as fast as possible. Sources: the charter dated 2026-11-09, the operator's SET answers of 2026-11-11, and the operator's changes of 2026-11-26 (as fast as possible, 1-3 years, start 2027-01-01, no sign-up). history and run are written by refresh-experiment.mjs; everything else here is an operator input.",
+    "source": "https://accelerator.ekantikcapital.com/data/options_trades.json",
+    "dashboard": "https://accelerator.ekantikcapital.com/options-dashboard.html",
+    "instruments": "SPX 0DTE options and single-stock options with 7-10 days to expiry (operator, 2026-11-10)",
+    "challenge": {
+      "startUsd": 3000,
+      "multiple": 10,
+      "targetUsd": 30000,
+      "days": 1096,
+      "startDate": "2027-01-01",
+      "endDate": "2029-12-31",
+      "verified": true,
+      "_source": "Operator 2026-11-26: '10x as fast as possible', caveated that it can take 1 to 3 years; starts January 1, 2027. Hard stop chosen by the operator: the experiment ends at 10x, at the floor, on a rule breach, or on 2029-12-31, whichever comes first. days = 365 + 366 + 365 (2028 is a leap year). targetUsd exists only so the scoreboard can draw where 10x of $3,000 is.",
+      "paceYears": [
+        1,
+        3
+      ]
+    },
+    "account": {
+      "kind": "live",
+      "capital": "the founder's own money",
+      "outsideMoney": false,
+      "broker": null,
+      "verified": true,
+      "_source": "Charter: 'one live account, starting at $3,000 of the founder's own money'; 'The account holds only the founder's own capital.' No broker is named; the charter promises a monthly broker statement."
+    },
+    "protocol": {
+      "instruments": "SPX options expiring the same day (0DTE) and single-stock options 7-10 days from expiry",
+      "riskPerTradePct": 10,
+      "openRiskPct": 10,
+      "contractPerUsd": 3000,
+      "floorUsd": 2000,
+      "floorReportDays": 7,
+      "edgeWindowTrades": 30,
+      "posting": "real time",
+      "verified": true,
+      "verifiedBy": "Hiren Desai (operator)",
+      "verifiedOn": "2026-11-11",
+      "_source": "Charter rules table; SET items answered by the operator 2026-11-11: 10% per trade, 10% total open, floor $2,000, edge check = expectancy over the last 30 trades negative, trades posted in real time.",
+      "sizingBelowStart": {
+        "reading": "one contract until equity reaches twice the starting capital, then one more for each further $3,000",
+        "verified": true,
+        "verifiedOn": "2026-11-26",
+        "_source": "Operator confirmed 2026-11-26: one contract until equity reaches $6,000, then one more for each further $3,000."
+      },
+      "countersigned": true
+    },
+    "costs": {
+      "basis": "gross",
+      "verified": true,
+      "_evidence": "Every journal row that logs an exit price has dollar_pl equal to (exit - entry) x 100 on one contract, so the record is before commissions and fees. The page says so."
+    },
+    "dashboardBase": {
+      "startUsd": 10000,
+      "targetUsd": 100000,
+      "aligned": false,
+      "_gate": "The options dashboard is hard-coded to a $10,000 start and $100,000 target and calls the record a model portfolio; the charter calls it demo data. The page says, beside the reference card, that the dashboard plots the same alerts on a $10,000 base."
+    },
+    "witness": {
+      "name": "Manish Dharod",
+      "countersigned": true,
+      "countersignedOn": "2026-11-26",
+      "_source": "Operator, 2026-11-26: 'manish has approved'. Recorded as the witness's approval of the rules as published on the page (start 1 January 2027, as fast as possible, up to 31 December 2029)."
+    },
+    "history": {
+      "label": "demo",
+      "overLimit": {
+        "count": 17,
+        "of": 34,
+        "limitUsd": 300
+      },
+      "asOf": "2026-10-16",
+      "refreshedOn": "2026-11-26",
+      "rawRows": 34,
+      "closedRows": 34,
+      "trades": 34,
+      "wins": 23,
+      "losses": 11,
+      "winRatePct": 67.6,
+      "netUsd": 4989,
+      "grossProfitUsd": 7072,
+      "grossLossUsd": 2083,
+      "profitFactor": 3.4,
+      "avgR": 0.53,
+      "avgRCi95": [
+        0.22,
+        0.85
+      ],
+      "rSample": 34,
+      "medianRiskUsd": 300,
+      "maxDrawdownUsd": 799,
+      "index": 31,
+      "singleStock": 3,
+      "tickers": {
+        "SPY": 7,
+        "SPX": 24,
+        "MSFT": 1,
+        "MU": 1,
+        "SPCX": 1
+      },
+      "lastDated": "2026-10-16",
+      "firstDated": "2026-04-03",
+      "grossOfCosts": {
+        "pricedRows": 18,
+        "matchPriceDifference": 18
+      },
+      "dashboardCounts": {
+        "trades": 34,
+        "netUsd": 4989,
+        "winRatePct": 67.6,
+        "profitFactor": 3.4
+      },
+      "defects": {
+        "duplicated": [],
+        "undated": [],
+        "riskless": [],
+        "importDated": [
+          "O2",
+          "O3",
+          "O4",
+          "O5",
+          "O6",
+          "O7",
+          "O9",
+          "O10"
+        ]
+      },
+      "series": [
+        {
+          "n": 1,
+          "id": "O2",
+          "date": "2026-04-03",
+          "ticker": "SPY",
+          "pl": 120,
+          "cum": 120
+        },
+        {
+          "n": 2,
+          "id": "O3",
+          "date": "2026-04-03",
+          "ticker": "SPY",
+          "pl": -100,
+          "cum": 20
+        },
+        {
+          "n": 3,
+          "id": "O4",
+          "date": "2026-04-03",
+          "ticker": "SPY",
+          "pl": 122,
+          "cum": 142
+        },
+        {
+          "n": 4,
+          "id": "O5",
+          "date": "2026-04-03",
+          "ticker": "SPX",
+          "pl": 300,
+          "cum": 442
+        },
+        {
+          "n": 5,
+          "id": "O6",
+          "date": "2026-04-03",
+          "ticker": "SPX",
+          "pl": 400,
+          "cum": 842
+        },
+        {
+          "n": 6,
+          "id": "O7",
+          "date": "2026-04-03",
+          "ticker": "MSFT",
+          "pl": 50,
+          "cum": 892
+        },
+        {
+          "n": 7,
+          "id": "O8",
+          "date": "2026-04-03",
+          "ticker": "SPX",
+          "pl": 200,
+          "cum": 1092
+        },
+        {
+          "n": 8,
+          "id": "O9",
+          "date": "2026-04-03",
+          "ticker": "SPY",
+          "pl": -4,
+          "cum": 1088
+        },
+        {
+          "n": 9,
+          "id": "O10",
+          "date": "2026-04-03",
+          "ticker": "SPY",
+          "pl": 300,
+          "cum": 1388
+        },
+        {
+          "n": 10,
+          "id": "O11",
+          "date": "2026-04-08",
+          "ticker": "SPY",
+          "pl": 150,
+          "cum": 1538
+        },
+        {
+          "n": 11,
+          "id": "O12",
+          "date": "2026-05-21",
+          "ticker": "SPY",
+          "pl": -349,
+          "cum": 1189
+        },
+        {
+          "n": 12,
+          "id": "O13",
+          "date": "2026-06-01",
+          "ticker": "MU",
+          "pl": -200,
+          "cum": 989
+        },
+        {
+          "n": 13,
+          "id": "O14",
+          "date": "2026-06-16",
+          "ticker": "SPCX",
+          "pl": -250,
+          "cum": 739
+        },
+        {
+          "n": 14,
+          "id": "O15",
+          "date": "2026-06-18",
+          "ticker": "SPX",
+          "pl": 300,
+          "cum": 1039
+        },
+        {
+          "n": 15,
+          "id": "O16",
+          "date": "2026-06-18",
+          "ticker": "SPX",
+          "pl": 500,
+          "cum": 1539
+        },
+        {
+          "n": 16,
+          "id": "O17",
+          "date": "2026-06-24",
+          "ticker": "SPX",
+          "pl": 600,
+          "cum": 2139
+        },
+        {
+          "n": 17,
+          "id": "O18",
+          "date": "2026-06-24",
+          "ticker": "SPX",
+          "pl": -320,
+          "cum": 1819
+        },
+        {
+          "n": 18,
+          "id": "O19",
+          "date": "2026-06-25",
+          "ticker": "SPX",
+          "pl": 400,
+          "cum": 2219
+        },
+        {
+          "n": 19,
+          "id": "O20",
+          "date": "2026-06-25",
+          "ticker": "SPX",
+          "pl": 270,
+          "cum": 2489
+        },
+        {
+          "n": 20,
+          "id": "O21",
+          "date": "2026-06-25",
+          "ticker": "SPX",
+          "pl": 200,
+          "cum": 2689
+        },
+        {
+          "n": 21,
+          "id": "O22",
+          "date": "2026-06-25",
+          "ticker": "SPX",
+          "pl": 270,
+          "cum": 2959
+        },
+        {
+          "n": 22,
+          "id": "O23",
+          "date": "2026-06-26",
+          "ticker": "SPX",
+          "pl": -165,
+          "cum": 2794
+        },
+        {
+          "n": 23,
+          "id": "O24",
+          "date": "2026-06-26",
+          "ticker": "SPX",
+          "pl": -135,
+          "cum": 2659
+        },
+        {
+          "n": 24,
+          "id": "O25",
+          "date": "2026-06-29",
+          "ticker": "SPX",
+          "pl": -140,
+          "cum": 2519
+        },
+        {
+          "n": 25,
+          "id": "O26",
+          "date": "2026-07-15",
+          "ticker": "SPX",
+          "pl": 600,
+          "cum": 3119
+        },
+        {
+          "n": 26,
+          "id": "O27",
+          "date": "2026-07-16",
+          "ticker": "SPX",
+          "pl": 400,
+          "cum": 3519
+        },
+        {
+          "n": 27,
+          "id": "O28",
+          "date": "2026-07-17",
+          "ticker": "SPX",
+          "pl": 320,
+          "cum": 3839
+        },
+        {
+          "n": 28,
+          "id": "O29",
+          "date": "2026-07-17",
+          "ticker": "SPX",
+          "pl": 420,
+          "cum": 4259
+        },
+        {
+          "n": 29,
+          "id": "O30",
+          "date": "2026-07-21",
+          "ticker": "SPX",
+          "pl": -120,
+          "cum": 4139
+        },
+        {
+          "n": 30,
+          "id": "O31",
+          "date": "2026-07-23",
+          "ticker": "SPX",
+          "pl": -300,
+          "cum": 3839
+        },
+        {
+          "n": 31,
+          "id": "O32",
+          "date": "2026-07-24",
+          "ticker": "SPX",
+          "pl": 500,
+          "cum": 4339
+        },
+        {
+          "n": 32,
+          "id": "O33",
+          "date": "2026-07-27",
+          "ticker": "SPX",
+          "pl": 380,
+          "cum": 4719
+        },
+        {
+          "n": 33,
+          "id": "O39",
+          "date": "2026-10-09",
+          "ticker": "SPX",
+          "pl": 20,
+          "cum": 4739
+        },
+        {
+          "n": 34,
+          "id": "O40",
+          "date": "2026-10-16",
+          "ticker": "SPX",
+          "pl": 250,
+          "cum": 4989
+        }
+      ]
+    },
+    "run": {
+      "started": false,
+      "startDate": "2027-01-01",
+      "endDate": "2029-12-31",
+      "fills": [],
+      "balanceUsd": 3000,
+      "multiple": 1,
+      "contracts": 1,
+      "toFloorUsd": 1000,
+      "day": 0,
+      "trades": 0,
+      "asOf": null
+    },
+    "charter": {
+      "name": "Ekantik Ascent — 10x Experiment Charter",
+      "dated": "2026-11-26",
+      "supersedes": "2026-11-09",
+      "author": "Hiren Desai",
+      "document": "_docs/ASCENT-CHARTER.md"
+    },
+    "historyLabel": "demo",
+    "discord": {
+      "invite": "https://discord.gg/GawjC6ef7t",
+      "channelUrl": "https://discord.com/channels/1292090291360104499/1509633961981378710",
+      "channelName": "the-convexity-experiment",
+      "server": "Ekantik Trading Alerts",
+      "_verified": "2026-11-26: the Discord invite API resolves GawjC6ef7t to guild 1292090291360104499 (Ekantik Trading Alerts), channel 1509633961981378710 (the-convexity-experiment), no expiry. The channel URL opens only for existing server members, so the gold button uses the invite (operator's choice) and the channel URL sits beside it."
+    },
+    "charterAmendment": {
+      "done": true,
+      "on": "2026-11-26",
+      "document": "_docs/ASCENT-CHARTER.md",
+      "_source": "Charter re-dated 26 November 2026 to match the published page; it supersedes the version dated 9 November 2026. Text in _docs/ASCENT-CHARTER.md."
+    },
+    "journalCleanup": {
+      "done": true,
+      "on": "2026-11-26",
+      "_source": "Operator decisions 2026-11-26, applied in the Accelerator repo (commit 624e302): undated copies of O20-O22 and the 16 July copy of O19 removed; O34-O38 removed (no trade date); O33 risk set to the full premium, $420. Removed rows archived in data/archive/options_trades_removed_2026-11-26.json."
+    },
+    "published": {
+      "on": "2026-11-26",
+      "_source": "Published at the root of 10xedge.ekantikcapital.com on 2026-11-26 at the operator's instruction, ahead of the 1 January 2027 start."
+    },
+    "attorneyReview": {
+      "done": true,
+      "on": "2026-11-26",
+      "_source": "Operator, 2026-11-26: attorney review 'done'."
+    }
+  }
+}
