@@ -1,644 +1,285 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ekantik Ascent — 10× as fast as possible</title>
-<meta name="description" content="One live account, the founder's own $3,000, from 1 January 2027: 10× as fast as the rules allow. It could take one to three years and may not happen at all. Every trade is public in Discord. Not advice; no result is promised.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10x Speculative Cash — a leveraged, all-in futures play · Ekantik Capital</title>
+<meta name="description" content="A high-risk, leveraged, copy-traded futures strategy with hard loss caps. Read the risks first.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#1B2A4A">
-<meta name="color-scheme" content="light">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Ekantik Ascent — 10× as fast as possible">
-<meta property="og:description" content="Can the Ascent design compound an account toward 10× its starting capital without breaking its own risk rules? The result is published in full, whatever it is.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231B2A4A'/%3E%3Cpath d='M9 22.5 L16 8 L23 22.5' fill='none' stroke='%23C8A951' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="canonical" href="https://10xedge.ekantikcapital.com/">
-<link rel="preload" href="fonts/cormorant-garamond-300-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/dm-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/jetbrains-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="experiment.css">
-<script>
-document.documentElement.classList.remove('no-js');
-/* The managed-program page used to live at this address. Its deep links still work. */
-(function () {
-  var moved = { proof: 1, house: 1, shape: 1, ruin: 1, tripwires: 1, capacity: 1, expressions: 1, road: 1, watch: 1 };
-  var h = window.location.hash.slice(1);
-  if (moved[h]) window.location.replace('program/#' + h);
-}());
-</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="landing.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
 
-<header class="nav" id="nav">
-  <div class="nav__in">
-    <a class="nav__mark" href="#top">Ekantik Ascent<span class="sub">10&times; as fast as possible</span></a>
-    <nav class="nav__links" aria-label="Sections of this page">
-      <a href="#scoreboard">Scoreboard</a>
-      <a href="#rules">Rules</a>
-      <a href="#kill">Kill criteria</a>
-      <a href="#log">Public log</a>
-    </nav>
-    <a class="nav__cta" href="#follow" aria-label="Follow it in Discord">Follow<span class="nav__cta-x"> in Discord</span> &rarr;</a>
+<!-- ===================== RISK RIBBON ===================== -->
+<div class="ribbon ribbon--risk">
+  <div class="container"><b>High risk.</b> 10x Speculative Cash is a leveraged futures strategy. You can lose your
+    entire account, and in fast markets losses can exceed it. Only use money you can afford to lose completely.
+    Nothing here is an offer to sell or a solicitation to buy any security or futures contract.</div>
+</div>
+
+<!-- ===================== STATUS BAR ===================== -->
+<header class="statusbar">
+  <div class="container">
+    <div class="brand"><b>10x</b> Speculative Cash <span class="chip chip--risk">High risk · leveraged</span></div>
+    <a href="#results" class="nav-link">Live results →</a>
   </div>
 </header>
 
-<main id="main">
-<section class="band band--dark x1" id="top" aria-labelledby="hero-title">
-
-  <div class="x1__atmos" aria-hidden="true"></div>
-
-  <div class="wrap x1__body">
-
-    <div class="x1__top">
-      <span class="badge x1__badge"><span class="dot" aria-hidden="true"></span>Pre-launch &middot; starts 1 January 2027</span>
-      <span class="x1__rule" aria-hidden="true"></span>
-      <span class="eyebrow x1__top-k">A ceiling, not an expectation</span>
+<!-- ===================== HERO ===================== -->
+<section class="sec hero">
+  <div class="container">
+    <span class="tagline">Radical transparency, starting with the risk</span>
+    <h1 style="margin-top:14px">A leveraged, all-in futures play.<br><em>Said plainly, before anything else.</em></h1>
+    <p class="lead">10x Speculative Cash puts a small account — <b>$5,000 minimum</b> — fully to work in S&amp;P 500
+      futures, copy-traded from our master account, under hard loss caps. It is built for speed, not safety. Most
+      firms bury that sentence in a footnote. We are leading with it.</p>
+    <div class="chips">
+      <div class="pill"><b>Max loss / day:</b> $500</div>
+      <div class="pill"><b>Max loss / week:</b> $1,000</div>
+      <div class="pill"><b>Max loss / month:</b> $2,000</div>
     </div>
-
-    <div class="x1__lead">
-      <h1 class="display x1__title" id="hero-title">Ekantik Ascent: <em class="accent-em x1__nb">10&times;</em> as fast as possible.</h1>
-
-      <p class="lede x1__lede">Ascent trades one live account, starting at <span class="num--rule">$3,000</span> of the founder&rsquo;s own money, under fixed rules published before the first trade. The experiment tests one question: can the design compound an account toward <span class="num--rule">10&times;</span> its starting capital without breaking its own risk rules? The result is published in full, whatever it is.</p>
-
-      <p class="x1__caveat"><strong>It could take one to three years, and it may not happen at all.</strong> If the account has not reached <span class="num--rule">10&times;</span> by 31 December 2029, the experiment stops there.</p>
-
-      <div class="x1__actions">
-        <a class="btn btn--gold x1__cta" href="https://discord.gg/GawjC6ef7t" target="_blank" rel="noopener">Follow it in Discord<span class="sr-only"> (opens in a new tab)</span></a>
-        <a class="x1__quiet" href="#rules">
-          <span class="x1__quiet-t">Read the rules</span>
-          <span class="x1__quiet-a" aria-hidden="true">&rarr;</span>
-        </a>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="x1__rail">
-    <div class="wrap x1__rail-in">
-<dl class="xr">
-  <div class="xr__i"><dt>Status</dt><dd>Pre-launch</dd></div>
-  <div class="xr__i"><dt>Day</dt><dd><span class="num--rule">0</span> of <span class="num--rule">1,096</span></dd></div>
-  <div class="xr__i"><dt>Equity</dt><dd><span class="num--rule">$3,000</span></dd></div>
-  <div class="xr__i"><dt>Multiple</dt><dd><span class="num--rule">1.00&times;</span></dd></div>
-  <div class="xr__i"><dt>Contracts</dt><dd><span class="num--rule">1</span></dd></div>
-  <div class="xr__i"><dt>Trades</dt><dd><span class="num--rule">0</span></dd></div>
-</dl>
-      <div class="x1__foot">
-        <p class="xs x1__stamp">The first trade is on 1 January 2027. These are the opening values.</p>
-        <a class="verify-link x1__hist" href="https://accelerator.ekantikcapital.com/options-dashboard.html" target="_blank" rel="noopener"><span>Historical data: the options dashboard</span><span class="sr-only">(opens in a new tab)</span><span class="arw" aria-hidden="true">&rarr;</span></a>
-      </div>
-      <p class="sm x1__status">The account holds only the founder&rsquo;s own capital. <strong>No outside money is managed, and no investment is offered or solicited.</strong> <span class="num--rule">10&times;</span> is a test target: we consider reaching it unlikely, and no result is promised or implied. Nothing here is a recommendation to trade.</p>
-    </div>
-  </div>
-
-</section>
-<section class="band x2" id="scoreboard" aria-labelledby="scoreboard-title">
-  <div class="wrap">
-
-    <header class="sec-head">
-      <p class="eyebrow" data-reveal>THE SCOREBOARD</p>
-      <h2 class="sec-title" id="scoreboard-title" data-reveal style="--d:80ms">One account. Two paces above it, a floor below.</h2>
-      <p class="lede" data-reveal style="--d:160ms">The steeper dashed line reaches <span class="num--rule">10&times;</span> in one year, the shallower one in three. The dotted line is the floor, where the experiment stops. The solid line is the account.</p>
-    </header>
-
-    <div class="x2__chart" data-reveal>
-<figure class="xc" role="group" aria-labelledby="xc-cap">
-  <div class="xc__frame">
-    <div class="xc__plot">
-      <svg class="xc__svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <line class="xc__vgrid" x1="333" x2="333" y1="0" y2="1000"/>
-        <line class="xc__vgrid" x1="667" x2="667" y1="0" y2="1000"/>
-        <line class="xc__grid" x1="0" x2="1000" y1="794.1" y2="794.1"/>
-        <line class="xc__grid" x1="0" x2="1000" y1="567.1" y2="567.1"/>
-        <line class="xc__grid" x1="0" x2="1000" y1="340.1" y2="340.1"/>
-        <line class="xc__grid" x1="0" x2="1000" y1="113.1" y2="113.1"/>
-        <line class="xc__grid xc__grid--target" x1="0" x2="1000" y1="40" y2="40"/>
-        <line class="xc__floor" x1="0" x2="1000" y1="926.9" y2="926.9"/>
-        <path class="xc__pace" d="M0,794.1 L333,40"/>
-        <path class="xc__pace xc__pace--slow" d="M0,794.1 L1000,40"/>
-        
-      </svg>
-      <span class="xc__y num--rule" style="--y:79.41%">1&times;</span>
-      <span class="xc__y num--rule" style="--y:56.71%">2&times;</span>
-      <span class="xc__y num--rule" style="--y:34.01%">4&times;</span>
-      <span class="xc__y num--rule" style="--y:11.31%">8&times;</span>
-      <span class="xc__y num--rule" style="--y:4%">10&times;</span>
-      <span class="xc__band num--rule" style="--y:56.71%">$6,000</span>
-      <span class="xc__band num--rule" style="--y:34.01%">$12,000</span>
-      <span class="xc__band num--rule" style="--y:11.31%">$24,000</span>
-      <span class="xc__band num--rule" style="--y:4%">$30,000 &middot; the ceiling</span>
-      <span class="xc__band xc__band--floor num--rule" style="--y:92.69%">Floor &middot; $2,000</span>
-      <span class="xc__tag xc__tag--pace" style="--x:18.32%;--y:37.94%"><span class="num--rule">10&times;</span> in one year</span>
-      <span class="xc__tag xc__tag--pace xc__tag--below" style="--x:62%;--y:32.66%"><span class="num--rule">10&times;</span> in three years</span>
-      <span class="xc__dot" style="--x:0%;--y:79.41%" aria-hidden="true"></span>
-      <span class="xc__dot xc__dot--target" style="--x:33.3%;--y:4%" aria-hidden="true"></span>
-      <span class="xc__dot xc__dot--target" style="--x:100%;--y:4%" aria-hidden="true"></span>
-      
-      
-    </div>
-    <div class="xc__x" aria-hidden="true">
-      <span class="xc__xl num--rule" style="--x:0%">Start</span>
-      <span class="xc__xl num--rule" style="--x:33.3%">Year 1</span>
-      <span class="xc__xl num--rule" style="--x:66.7%">Year 2</span>
-      <span class="xc__xl num--rule" style="--x:100%">Year 3</span>
-    </div>
-  </div>
-  <figcaption class="xc__cap" id="xc-cap">
-    <span class="xc__key"><span class="xc__sws" aria-hidden="true"><span class="xc__sw xc__sw--pace"></span><span class="xc__sw xc__sw--slow"></span></span><span>Pace lines &mdash; the constant rates that would take the account from <span class="num--rule">1&times;</span> to <span class="num--rule">10&times;</span> in one year, and in three. They are arithmetic, not a forecast.</span></span>
-    <span class="xc__key"><span class="xc__sw xc__sw--eq" aria-hidden="true"></span><span>Account equity &mdash; drawn here from the first closed trade.</span></span>
-    <span class="xc__key"><span class="xc__sw xc__sw--floor" aria-hidden="true"></span><span>Floor &mdash; equity closing at or below <span class="num--rule">$2,000</span> ends the experiment.</span></span>
-    <span class="xc__scale">Log scale: every doubling is the same height. Dollar figures are multiples of the <span class="num--rule">$3,000</span> start.</span>
-  </figcaption>
-  <p class="xc__read">The clock starts on 1 January 2027. On day <span class="num--rule">0</span> the account and both pace lines are the same point: <span class="num--rule">1&times;</span>, or <span class="num--rule">$3,000</span>.</p>
-</figure>
-    </div>
-
-    <div class="x2__tiles" data-reveal>
-<dl class="xt">
-  <div class="xt__i"><dt class="xt__k">Equity</dt><dd class="xt__v num--rule">$3,000</dd><dd class="xt__s">started at <span class="num--rule">$3,000</span></dd></div>
-  <div class="xt__i"><dt class="xt__k">Multiple</dt><dd class="xt__v num--rule">1.00&times;</dd><dd class="xt__s">ceiling <span class="num--rule">10&times;</span></dd></div>
-  <div class="xt__i"><dt class="xt__k">Contracts in play</dt><dd class="xt__v num--rule">1</dd><dd class="xt__s">one per <span class="num--rule">$3,000</span> of equity</dd></div>
-  <div class="xt__i"><dt class="xt__k">Day</dt><dd class="xt__v num--rule">0</dd><dd class="xt__s">of <span class="num--rule">1,096</span> at most</dd></div>
-</dl>
-    </div>
-
-    <div class="x2__verify" data-reveal>
-      <a class="verify-link" href="https://accelerator.ekantikcapital.com/options-dashboard.html" target="_blank" rel="noopener"><span>Historical data for reference is on the options dashboard</span><span class="sr-only">(opens in a new tab)</span><span class="arw" aria-hidden="true">&rarr;</span></a>
-      <p class="xs x2__snap">This page is a dated snapshot, rebuilt by hand. The dashboard is live and keeps counting.</p>
-    </div>
-
+    <p class="small muted" style="margin-top:16px">Status: <b>not currently offered.</b> See §08 for the regulatory path.</p>
   </div>
 </section>
-<section class="band x3" id="odds" aria-labelledby="odds-title">
-  <div class="wrap">
 
-    <header class="sec-head">
-      <p class="eyebrow" data-reveal>HONEST ODDS</p>
-      <h2 class="sec-title" id="odds-title" data-reveal style="--d:80ms"><span class="num--rule">10&times;</span> is the design ceiling, not the expectation.</h2>
-      <p class="lede" data-reveal style="--d:160ms">We consider reaching it unlikely, and we say so before we start. &ldquo;As fast as possible&rdquo; means as fast as the rules allow &mdash; one to three years if it happens at all. Each of the three possible endings shows something.</p>
-    </header>
-
-    <div class="xtbl-wrap" data-reveal>
-      <table class="xtbl x3__tbl">
-        <caption class="sr-only">The three ways the experiment can end, and what each one shows.</caption>
-        <thead>
-          <tr><th scope="col">Outcome</th><th scope="col">What it shows</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">The account reaches <span class="num--rule">10&times;</span> its start within three years</th>
-            <td data-k="What it shows">The design can hit its ceiling under live conditions.</td>
-          </tr>
-          <tr>
-            <th scope="row">On 31 December 2029 the account is between the floor and <span class="num--rule">10&times;</span></th>
-            <td data-k="What it shows">How the edge behaves over three years, with every trade on record.</td>
-          </tr>
-          <tr>
-            <th scope="row">The account stops at the pre-set floor</th>
-            <td data-k="What it shows">The risk rules work as written.</td>
-          </tr>
-        </tbody>
-      </table>
+<!-- ===================== 01 · WHAT THIS IS ===================== -->
+<section class="sec">
+  <div class="container">
+    <span class="sec-eyebrow">01 · What This Is</span>
+    <h2>Four facts, no softening.</h2>
+    <div class="grid-2" style="margin-top:22px">
+      <div class="card ring"><div class="num">1</div><div><h3>It is futures</h3><p class="muted small">E-mini (ES) and Micro E-mini (MES) S&amp;P 500 futures. Leveraged instruments by design — a small deposit controls a large position.</p></div></div>
+      <div class="card ring"><div class="num">2</div><div><h3>It is all-in</h3><p class="muted small">The whole account is risk capital. There is no reserve sitting safely on the side. Nothing here is held back as a floor.</p></div></div>
+      <div class="card ring"><div class="num">3</div><div><h3>It is copy-traded</h3><p class="muted small">Your account, at your broker, mirrors every trade placed in our master account. You see each fill as it happens.</p></div></div>
+      <div class="card ring"><div class="num">4</div><div><h3>It is capped — not safe</h3><p class="muted small">Hard limits of $500 a day, $1,000 a week and $2,000 a month slow losses down. They do not stop them from adding up.</p></div></div>
     </div>
-
-    <p class="note x3__hyp" data-reveal><strong>How close the floor is.</strong>From <span class="num--rule">$3,000</span>, four maximum-size losses in a row reach the floor. That is arithmetic from the rules below, not a forecast of what will happen.</p>
-
-    <p class="caveat x3__punch" data-reveal>The only failed experiment is one where a rule is broken.</p>
-
   </div>
 </section>
-<section class="band x4" id="why" aria-labelledby="why-title">
-  <div class="wrap">
 
-    <header class="sec-head">
-      <p class="eyebrow" data-reveal>WHY OPTIONS</p>
-      <h2 class="sec-title" id="why-title" data-reveal style="--d:80ms">A known loss. An open-ended gain.</h2>
-      <p class="lede" data-reveal style="--d:160ms">A long option costs its premium and can lose no more than that. If price travels through the strike before expiry, the payoff steepens. That shape is why Ascent trades options &mdash; and why the account can fall quickly.</p>
-    </header>
+<!-- ===================== 02 · THE LEVERAGE ===================== -->
+<section class="sec">
+  <div class="container">
+    <span class="sec-eyebrow">02 · The Leverage, Spelled Out</span>
+    <h2>How much market a $5,000 account controls.</h2>
+    <p class="lead">This is the number most leveraged products never show you. One futures contract controls the full
+      value of the index behind it — far more than the cash in the account.</p>
+    <div class="tbl-scroll" style="margin-top:18px"><table class="rules">
+      <thead><tr><th>Contract</th><th>Value per point</th><th>Market controlled*</th><th>vs. a $5,000 account</th><th>Move that hits the $500 daily cap</th></tr></thead>
+      <tbody>
+        <tr><td>1 Micro E-mini (MES)</td><td class="mono">$5</td><td class="mono">≈ $38,000</td><td class="mono"><b>≈ 7.6× leverage</b></td><td class="mono">100 points against you</td></tr>
+        <tr><td>1 E-mini (ES)</td><td class="mono">$50</td><td class="mono">≈ $380,000</td><td class="mono"><b>≈ 76× leverage</b></td><td class="mono">10 points against you</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted small" style="margin-top:10px">*Illustrative, at an S&amp;P 500 level near 7,600. Ten ES points is
+      roughly a 0.13% move in the index — the kind of move that happens in minutes. That is what leverage means here:
+      ordinary market noise becomes a meaningful share of your account.</p>
+  </div>
+</section>
 
-    <div class="x4__grid">
+<!-- ===================== 03 · THE CAPS ===================== -->
+<section class="sec">
+  <div class="container">
+    <span class="sec-eyebrow">03 · The Loss Caps</span>
+    <h2>What the caps do — and what they don't.</h2>
+    <div class="cap-grid" style="margin-top:20px">
+      <div class="cap-card"><div class="cap-k">Worst day</div><div class="cap-v mono">−$500</div><div class="cap-pct">10% of $5,000</div><p class="muted small">Trading stops for the day once hit.</p></div>
+      <div class="cap-card"><div class="cap-k">Worst week</div><div class="cap-v mono">−$1,000</div><div class="cap-pct">20% of $5,000</div><p class="muted small">Two maxed-out days end the week.</p></div>
+      <div class="cap-card"><div class="cap-k">Worst month</div><div class="cap-v mono">−$2,000</div><div class="cap-pct">40% of $5,000</div><p class="muted small">Two maxed-out weeks end the month.</p></div>
+    </div>
 
-      <div class="x4__fig" data-reveal>
-<figure class="xp" role="group" aria-labelledby="xp-cap">
-  <div class="xp__plot">
-    <svg class="xp__svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <line class="xp__zero" x1="0" x2="1000" y1="640" y2="640"/>
-      <path class="xp__expiry" d="M0,830 H520 L1000,150"/>
-      <path class="xp__value" d="M0,815 C420,800 640,640 1000,70"/>
+    <h3 style="margin-top:34px">The fastest path to zero, if everything goes wrong</h3>
+    <p class="muted">The caps limit <em>speed</em>, not the <em>total</em>. If every month hits its cap, a $5,000 account
+      is gone in under three months:</p>
+    <svg class="floorviz" viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Worst-case account balance: 5,000 dollars at start, 3,000 after month one, 1,000 after month two, zero during month three">
+      <line x1="70" y1="200" x2="720" y2="200" stroke="#1B2A4A" stroke-width="1.5"/>
+      <g font-family="'JetBrains Mono',monospace" font-size="12" fill="#5a6478" text-anchor="middle">
+        <text x="160" y="222">Start</text><text x="320" y="222">After month 1</text><text x="480" y="222">After month 2</text><text x="640" y="222">During month 3</text>
+      </g>
+      <rect x="120" y="40"  width="80" height="160" rx="4" fill="#1B2A4A"/>
+      <rect x="280" y="104" width="80" height="96"  rx="4" fill="#27406b"/>
+      <rect x="440" y="168" width="80" height="32"  rx="4" fill="#c0564f"/>
+      <rect x="600" y="198" width="80" height="2"   rx="1" fill="#c0564f"/>
+      <g font-family="'JetBrains Mono',monospace" font-size="13" font-weight="700" text-anchor="middle">
+        <text x="160" y="32" fill="#1B2A4A">$5,000</text><text x="320" y="96" fill="#1B2A4A">$3,000</text>
+        <text x="480" y="160" fill="#c0564f">$1,000</text><text x="640" y="190" fill="#c0564f">$0</text>
+      </g>
     </svg>
-    <span class="xp__t xp__t--floor">The loss stops at the premium paid</span>
-    <span class="xp__t xp__t--zero">Break-even</span>
-    <span class="xp__t xp__t--up">The payoff steepens as price moves through the strike</span>
-  </div>
-  <p class="xp__axis" aria-hidden="true">Price of the underlying &rarr;</p>
-  <figcaption class="xs xp__cap" id="xp-cap">A long option, sketched: its value before expiry (solid) and at expiry (dashed). Illustrative and not to scale &mdash; it is not a projection of returns.</figcaption>
-</figure>
-      </div>
-
-      <div class="x4__side">
-        <div class="x4__call" data-reveal>
-          <p class="eyebrow">WHY IT CAN WORK</p>
-          <p class="body x4__p">The risk is known to the dollar at entry: the premium. The reward depends on how far price moves before expiry. One winner can pay for several losers &mdash; if the winners come.</p>
-        </div>
-        <div class="x4__call" data-reveal style="--d:80ms">
-          <p class="eyebrow">WHY IT FAILS</p>
-          <p class="body x4__p">Short-dated options are brittle. In a choppy market the premium decays faster than price moves, and losses arrive in clusters. The rules react to realised losses; they do not try to predict the market.</p>
-        </div>
-      </div>
-
+    <div class="downside" style="margin-top:16px">
+      <h3>And the caps are not airtight.</h3>
+      <p class="small" style="margin:0">A cap is an instruction to exit, not a promise of the exit price. In a gap or a
+        halt, futures can move past a stop before it fills, so a single bad day can exceed $500 — and losses can exceed
+        the money in the account.</p>
     </div>
-
-    <div class="xtbl-wrap x4__spec" data-reveal>
-      <table class="xtbl">
-        <caption class="sr-only">The two instruments the experiment trades.</caption>
-        <thead>
-          <tr><th scope="col">Instrument</th><th scope="col">Expiry</th><th scope="col">Most that one trade can lose</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">SPX index options</th>
-            <td data-k="Expiry">Same day <span class="xtbl__q">(0DTE)</span></td>
-            <td data-k="Most that one trade can lose">The premium paid</td>
-          </tr>
-          <tr>
-            <th scope="row">Single-stock options</th>
-            <td data-k="Expiry"><span class="num--rule">7&ndash;10</span> days out</td>
-            <td data-k="Most that one trade can lose">The premium paid</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
   </div>
 </section>
-<section class="band band--dark x5" id="rules" aria-labelledby="rules-title">
-  <div class="wrap">
 
-    <header class="sec-head">
-      <p class="eyebrow" data-reveal>THE RULES</p>
-      <h2 class="sec-title" id="rules-title" data-reveal style="--d:80ms">Fixed before the first trade.</h2>
-      <p class="lede" data-reveal style="--d:160ms">These are the whole rulebook. They do not change while the experiment runs, and the same rules apply on a winning week as on a losing one.</p>
-    </header>
-
-    <div class="xtbl-wrap x5__tbl" data-reveal>
-      <table class="xtbl xtbl--kv">
-        <caption class="sr-only">The rules of the experiment.</caption>
-        <thead>
-          <tr><th scope="col">Rule</th><th scope="col">Value</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Starting capital</th>
-            <td data-k="Value"><span class="num--rule">$3,000</span>, the founder&rsquo;s own money. No additions, no withdrawals.</td>
-          </tr>
-          <tr>
-            <th scope="row">Start date</th>
-            <td data-k="Value">1 January 2027</td>
-          </tr>
-          <tr>
-            <th scope="row">End</th>
-            <td data-k="Value">When the account reaches <span class="num--rule">10&times;</span>, or 31 December 2029 at the latest</td>
-          </tr>
-          <tr>
-            <th scope="row">Instruments</th>
-            <td data-k="Value">Long options only: SPX contracts that expire the same day, and single-stock options <span class="num--rule">7&ndash;10</span> days from expiry.</td>
-          </tr>
-          <tr>
-            <th scope="row">Maximum risk per trade</th>
-            <td data-k="Value"><span class="num--rule">10%</span> of the account <span class="xtbl__q">(<span class="num--rule">$300</span> at the start)</span></td>
-          </tr>
-          <tr>
-            <th scope="row">Maximum total open risk</th>
-            <td data-k="Value"><span class="num--rule">10%</span> of the account</td>
-          </tr>
-          <tr>
-            <th scope="row">Position sizing</th>
-            <td data-k="Value">One contract per <span class="num--rule">$3,000</span> of account equity. Minimum account <span class="num--rule">$3,000</span>.</td>
-          </tr>
-          <tr>
-            <th scope="row">Rule changes</th>
-            <td data-k="Value">None mid-experiment. Any amendment is published and countersigned before it takes effect.</td>
-          </tr>
-        </tbody>
-      </table>
+<!-- ===================== 04 · WHY WE STILL RUN IT ===================== -->
+<section class="sec">
+  <div class="container">
+    <span class="sec-eyebrow">04 · Why We Believe Ruin Is Avoidable</span>
+    <h2>Not because of the caps. Because of the edge and the discipline.</h2>
+    <p class="lead">A casino survives on a small, repeatable tilt played many times, with table limits so no single bet
+      can sink the house. This strategy copies that shape: a measured edge, capped losses, and enough trades for the
+      edge to show up.</p>
+    <div class="grid-2" style="margin-top:22px">
+      <div class="card"><h3>What our testing found</h3><p class="muted small">With the caps enforced and the stand-down
+        rules followed, our testing did not produce a path to ruin. Results are reviewed line by line in a private
+        walkthrough.</p></div>
+      <div class="card card--warn"><h3>What that finding depends on</h3><p class="muted small">Two conditions, neither of
+        them assured: <b>the edge keeps working</b> in live markets, and <b>the rules are followed every time</b>. Testing
+        is not live trading. Remove either condition and ruin is back on the table.</p></div>
     </div>
-
-    <div class="x5__size" data-reveal>
-      <p class="eyebrow x5__k">HOW SIZE STEPS UP</p>
-<figure class="xk" role="group" aria-labelledby="xk-cap">
-  <ol class="xk__bars" role="list">
-    <li class="xk__c" style="--h:10%"><span class="xk__bar" aria-hidden="true"></span><span class="xk__n num--rule">1<span class="sr-only"> contract from $3,000 of equity</span></span></li>
-    <li class="xk__c" style="--h:20%"><span class="xk__bar" aria-hidden="true"></span><span class="xk__n num--rule">2<span class="sr-only"> contracts from $6,000 of equity</span></span></li>
-    <li class="xk__c" style="--h:30%"><span class="xk__bar" aria-hidden="true"></span><span class="xk__n num--rule">3<span class="sr-only"> contracts from $9,000 of equity</span></span></li>
-    <li class="xk__c" style="--h:40%"><span class="xk__bar" aria-hidden="true"></span><span class="xk__n num--rule">4<span class="sr-only"> contracts from $12,000 of equity</span></span></li>
-    <li class="xk__c" style="--h:50%"><span class="xk__bar" aria-hidden="true"></span><span class="xk__n num--rule">5<span class="sr-only"> contracts from $15,000 of equity</span></span></li>
-    <li class="xk__c" style="--h:60%"><span class="xk__bar" aria-hidden="true"></span><span class="xk__n num--rule">6<span class="sr-only"> contracts from $18,000 of equity</span></span></li>
-    <li class="xk__c" style="--h:70%"><span class="xk__bar" aria-hidden="true"></span><span class="xk__n num--rule">7<span class="sr-only"> contracts from $21,000 of equity</span></span></li>
-    <li class="xk__c" style="--h:80%"><span class="xk__bar" aria-hidden="true"></span><span class="xk__n num--rule">8<span class="sr-only"> contracts from $24,000 of equity</span></span></li>
-    <li class="xk__c" style="--h:90%"><span class="xk__bar" aria-hidden="true"></span><span class="xk__n num--rule">9<span class="sr-only"> contracts from $27,000 of equity</span></span></li>
-    <li class="xk__c" style="--h:100%"><span class="xk__bar" aria-hidden="true"></span><span class="xk__n num--rule">10<span class="sr-only"> contracts from $30,000 of equity</span></span></li>
-  </ol>
-  <div class="xk__ax" aria-hidden="true">
-    <span class="xk__al num--rule" style="--x:5%">$3,000</span>
-    <span class="xk__al num--rule" style="--x:35%">$12,000</span>
-    <span class="xk__al num--rule" style="--x:65%">$21,000</span>
-    <span class="xk__al num--rule" style="--x:95%">$30,000</span>
-  </div>
-  <figcaption class="xs xk__cap" id="xk-cap">Contracts per trade, by account equity. The rule is arithmetic, not a projection: the account only reaches a step if the trades take it there.</figcaption>
-</figure>
-      <p class="note x5__sum">Position size steps up by one contract for every <span class="num--rule">$3,000</span> of account equity, and steps back down the same way. The account trades one contract until equity reaches <span class="num--rule">$6,000</span>. Because size follows equity, the target is a multiple, not a dollar figure: the same rules run at any account size from the minimum.</p>
-    </div>
-
-    <p class="note x5__draft" data-reveal><strong>Published before the first trade.</strong> These rules appear here before the first trade on 1 January 2027, and they hold for the whole window, however long it runs.</p>
-
   </div>
 </section>
-<section class="band band--dark band--deep x6" id="kill" aria-labelledby="kill-title">
-  <div class="wrap">
 
-    <header class="sec-head">
-      <p class="eyebrow" data-reveal>KILL CRITERIA</p>
-      <h2 class="sec-title" id="kill-title" data-reveal style="--d:80ms">Three things end it early.</h2>
-      <p class="lede" data-reveal style="--d:160ms">The experiment stops if any one of these happens. Each is published in advance, and none of them asks for an opinion.</p>
-    </header>
+<!-- ===================== 05 · LIVE RESULTS ===================== -->
+<section class="sec" id="results">
+  <div class="container">
+    <span class="sec-eyebrow">05 · Live Results</span>
+    <h2>Dollars won or lost, every trading day.</h2>
+    <p class="lead">Actual fills from the operator's Tradovate account, rebuilt trade by trade — losing days and broken
+      caps included. Before commissions and fees. <span class="muted" id="perf-updated"></span></p>
+    <div class="perf-controls">
+      <div class="perf-seg" role="group" aria-label="Group results by">
+        <button type="button" id="view-day" data-view="day" aria-pressed="true">Days</button>
+        <button type="button" id="view-week" data-view="week" aria-pressed="false">Weeks</button>
+        <button type="button" id="view-month" data-view="month" aria-pressed="false">Months</button>
+      </div>
+      <label class="perf-period">Period
+        <select id="perf-period"><option value="all">All time</option></select>
+      </label>
+    </div>
+    <div class="perf-stats" id="perf-stats"></div>
+    <div class="perf-legend"><span class="perf-key perf-key--cap"></span> <span id="perf-legend">dashed line = the $500 daily loss cap</span></div>
+    <div class="perf-bars" id="perf-bars"><p class="muted">Loading results…</p></div>
+    <div class="perf-caps" id="perf-caps"></div>
+    <p class="muted small" style="margin-top:14px">A handful of trading days is not a track record. These are early,
+      single-regime results, not audited, and not a prediction of what any account will do.</p>
+  </div>
+</section>
 
-    <ol class="x6__kc" role="list" data-reveal>
-      <li>
-        <span class="x6__n num--rule">1</span>
-        <h3 class="h3 x6__t">Floor</h3>
-        <p class="body x6__r">Account equity closes at or below <span class="num--rule">$2,000</span>. Trading stops. A final report follows within <span class="num--rule">7</span> days.</p>
-      </li>
-      <li>
-        <span class="x6__n num--rule">2</span>
-        <h3 class="h3 x6__t">Rule breach</h3>
-        <p class="body x6__r">Any trade outside the rules above. The experiment ends and is reported as a breach, not a result.</p>
-      </li>
-      <li>
-        <span class="x6__n num--rule">3</span>
-        <h3 class="h3 x6__t">Edge check</h3>
-        <p class="body x6__r">Expectancy over the last <span class="num--rule">30</span> trades turns negative. Trading pauses until the witness reviews it.</p>
-      </li>
+<!-- ===================== 06 · THE DISCIPLINE LAYER ===================== -->
+<section class="sec">
+  <div class="container">
+    <span class="sec-eyebrow">06 · The Discipline Layer</span>
+    <h2>Built the way aircraft are built: the safe default fires on its own.</h2>
+    <p class="lead">Each rule triggers automatically on realized losses — by rule, not willpower, and never on anyone's
+      opinion in the moment.</p>
+    <div class="tbl-scroll" style="margin-top:18px"><table class="rules">
+      <thead><tr><th>Trigger</th><th>Automatic response</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">Daily loss reaches $500</td><td>Flat for the rest of the day. No re-entry.</td></tr>
+        <tr><td class="mono">Weekly loss reaches $1,000</td><td>Flat for the rest of the week.</td></tr>
+        <tr><td class="mono">Monthly loss reaches $2,000</td><td>Flat for the rest of the month, plus a written review before trading resumes.</td></tr>
+        <tr><td class="mono">Edge tripwire — rolling 100-trade expectancy below $0</td><td>New trading stops. Research-only until the edge is re-proven.</td></tr>
+        <tr><td class="mono">Operator tripwire — a rule broken or changed without sign-off</td><td>Reduced size or full stand-down; every rule change countersigned by an independent witness (Manish Dharod).</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted small" style="margin-top:10px">Every stand-down is announced within 24 hours. A stopped week is shown
+      as plainly as a winning one.</p>
+  </div>
+</section>
+
+<!-- ===================== 07 · WHAT IF WE'RE WRONG ===================== -->
+<section class="sec">
+  <div class="container">
+    <span class="sec-eyebrow">07 · What If We're Wrong?</span>
+    <h2>Same machine, two worlds. The only unknown is the edge.</h2>
+    <div class="grid-2" style="margin-top:22px">
+      <div class="card"><div class="who">If we're right</div><h3>The edge is real</h3><p class="muted small">Leverage
+        compounds a working edge quickly. That speed is the entire point of a speculative, all-in account.</p></div>
+      <div class="card card--warn"><div class="who">If we're wrong</div><h3>The edge is not real</h3><p class="muted small">The
+        tripwires stop trading, but only after losses have happened. On a $5,000 all-in account, “a capped drawdown”
+        can still mean losing a large part — or all — of it. Leverage works just as fast in reverse.</p></div>
+    </div>
+    <p class="muted small" style="margin-top:14px">The asymmetry here is smaller than in a buffered account. That is the
+      trade-off you accept for speed.</p>
+  </div>
+</section>
+
+<!-- ===================== 08 · COPY TRADING & STATUS ===================== -->
+<section class="sec">
+  <div class="container">
+    <span class="sec-eyebrow">08 · How Copy Trading Works — and Where It Stands</span>
+    <h2>Your account. Our trades. Your off switch.</h2>
+    <div class="grid-3" style="margin-top:22px">
+      <div class="card"><h3>Your broker, your name</h3><p class="muted small">Money stays in your own futures account. We never hold it.</p></div>
+      <div class="card"><h3>Every fill visible</h3><p class="muted small">Trades mirror from our master account and show in your account in real time.</p></div>
+      <div class="card"><h3>Stop any time</h3><p class="muted small">You can disconnect from the copy feed whenever you choose.</p></div>
+    </div>
+    <div class="downside" style="margin-top:20px; border-color:var(--gold); background:rgba(200,169,81,.06)">
+      <h3 style="color:var(--navy)">Regulatory status: not yet offered</h3>
+      <p class="small" style="margin:0">Copy-trading futures for others is commodity trading advisor (CTA) activity. We
+        will not accept a participant until the registration path and structure are complete and reviewed by counsel.
+        Dates we control are commitments; dates regulators control are estimates.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 09 · WHO IT'S FOR ===================== -->
+<section class="sec">
+  <div class="container">
+    <span class="sec-eyebrow">09 · Who This Is For</span>
+    <h2>For a small slice of money. Never for money you need.</h2>
+    <div class="grid-2" style="margin-top:22px">
+      <div class="card"><h3>It may fit if</h3><ul class="fit-list">
+        <li>The $5,000 is money you could lose completely without changing your life.</li>
+        <li>You understand futures, margin and leverage — or will learn before starting.</li>
+        <li>You want speed and accept the volatility that comes with it.</li>
+        <li>You can watch a −40% month without overriding the rules.</li>
+      </ul></div>
+      <div class="card card--warn"><h3>It is not for you if</h3><ul class="fit-list fit-list--no">
+        <li>The money is retirement savings, an emergency fund, or borrowed.</li>
+        <li>Losing it would cause you real hardship or stress.</li>
+        <li>You want steady growth or a defined floor under your capital.</li>
+        <li>You would add money to “win it back” after a loss.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 10 · READ THIS FIRST ===================== -->
+<section class="sec" id="reach-out">
+  <div class="container">
+    <span class="sec-eyebrow">10 · Read This Before You Reach Out</span>
+    <h2>Five sentences we ask every participant to agree with.</h2>
+    <ol class="ack">
+      <li>I understand this is a leveraged futures strategy and that I can lose my entire account.</li>
+      <li>I understand the $500 / $1,000 / $2,000 caps slow losses but do not prevent them, and can be exceeded in fast markets.</li>
+      <li>I understand that test results are not live results, and that the edge may weaken or disappear.</li>
+      <li>I am using only money I can afford to lose completely.</li>
+      <li>I understand this is not currently offered, and nothing here is an offer or a solicitation.</li>
     </ol>
-
-    <p class="x6__else" data-reveal>Otherwise it ends when the account reaches <span class="num--rule">10&times;</span>, or on 31 December 2029, whichever comes first.</p>
-
-    <hr class="rule x6__seam">
-
-    <div class="x6__witness" data-reveal>
-      <div>
-        <p class="eyebrow x6__k">INDEPENDENT WITNESS</p>
-        <h3 class="h3 x6__q">Who checks the operator?</h3>
-      </div>
-      <p class="body x6__b"><strong>Manish Dharod</strong>, the independent witness, has approved these rules. The call on a breach is his, not the operator&rsquo;s, and any amendment needs his countersignature before it takes effect.</p>
-    </div>
-
-    <p class="caveat x6__punch" data-reveal>None of the three needs anyone&rsquo;s permission to fire. If the design does not work, this page is where you will see it.</p>
-
+    <p style="margin-top:22px">Still interested after reading all of that? Start a private conversation with Hiren Desai, Founder &amp; CIO: <a href="mailto:hd@ekantikcapital.com">hd@ekantikcapital.com</a>.</p>
   </div>
 </section>
-<section class="band x7l" id="log" aria-labelledby="log-title">
-  <div class="wrap">
 
-    <header class="sec-head">
-      <p class="eyebrow" data-reveal>THE PUBLIC LOG</p>
-      <h2 class="sec-title" id="log-title" data-reveal style="--d:80ms">Every trade is public.</h2>
-      <p class="lede" data-reveal style="--d:160ms">Losses are posted the same way as wins. There are four places the record is kept, and each can be checked against the others.</p>
-    </header>
-
-    <dl class="x7l__list" data-reveal>
-      <div class="x7l__i">
-        <dt class="eyebrow">Each trade</dt>
-        <dd class="body">Posted to the Ascent Discord in real time &mdash; entry, strike, stop and exit.</dd>
-      </div>
-      <div class="x7l__i">
-        <dt class="eyebrow">Running record</dt>
-        <dd class="body">The dashboard shows account equity and every closed trade.</dd>
-      </div>
-      <div class="x7l__i">
-        <dt class="eyebrow">Weekly</dt>
-        <dd class="body">One summary with equity, the change from the <span class="num--rule">$3,000</span> start, and the status of each rule.</dd>
-      </div>
-      <div class="x7l__i">
-        <dt class="eyebrow">Monthly</dt>
-        <dd class="body">A broker statement confirming the balance.</dd>
-      </div>
-    </dl>
-
-  </div>
-</section>
-<section class="band x7" id="record" aria-labelledby="record-title">
-  <div class="wrap">
-
-    <header class="sec-head">
-      <p class="eyebrow" data-reveal>HISTORICAL DATA &middot; DEMO ACCOUNT</p>
-      <h2 class="sec-title" id="record-title" data-reveal style="--d:80ms">The reference point.</h2>
-      <p class="lede" data-reveal style="--d:160ms">There is no live track record yet. The historical data behind this experiment comes from a demo account: <span class="mono">34</span> option alerts posted in Discord and closed before the experiment began &mdash; <span class="mono">31</span> on the S&amp;P 500 through SPX and SPY, <span class="mono">3</span> on other names. There is no backtest. Demo results do not predict live results.</p>
-    </header>
-
-    <div class="x7__ledger" data-reveal>
-      <p class="badge x7__demo">Demo account &middot; not live results</p>
-<dl class="xh">
-  <div class="xh__i"><dt class="xh__k">Demo &middot; closed alerts</dt><dd class="xh__v mono">34</dd><dd class="xh__s">logged through 16 Oct 2026</dd></div>
-  <div class="xh__i"><dt class="xh__k">Demo &middot; winners</dt><dd class="xh__v mono">67.6%</dd><dd class="xh__s"><span class="mono">23</span> of <span class="mono">34</span></dd></div>
-  <div class="xh__i"><dt class="xh__k">Demo &middot; profit factor</dt><dd class="xh__v mono">3.40</dd><dd class="xh__s">dollars collected per dollar lost, before commissions and fees</dd></div>
-  <div class="xh__i"><dt class="xh__k">Demo &middot; average result</dt><dd class="xh__v mono">+0.53R</dd><dd class="xh__s">per alert, where R is the risk logged</dd></div>
-</dl>
-    </div>
-
-    <div class="x7__grid">
-      <div class="x7__plot" data-reveal>
-<figure class="xs-plot" role="group" aria-labelledby="xs-cap">
-  <div class="xs-plot__box">
-    <svg class="xs-plot__svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <line class="xs-plot__zero" x1="0" x2="1000" y1="1000" y2="1000"/>
-      <path class="xs-plot__line" d="M0,1000 H29.4 V975.9 H58.8 V996 H88.2 V971.5 H117.6 V911.4 H147.1 V831.2 H176.5 V821.2 H205.9 V781.1 H235.3 V781.9 H264.7 V721.8 H294.1 V691.7 H323.5 V761.7 H352.9 V801.8 H382.4 V851.9 H411.8 V791.7 H441.2 V691.5 H470.6 V571.3 H500 V635.4 H529.4 V555.2 H558.8 V501.1 H588.2 V461 H617.6 V406.9 H647.1 V440 H676.5 V467 H705.9 V495.1 H735.3 V374.8 H764.7 V294.6 H794.1 V230.5 H823.5 V146.3 H852.9 V170.4 H882.4 V230.5 H911.8 V130.3 H941.2 V54.1 H970.6 V50.1 H1000 V0"/>
-    </svg>
-    <span class="xs-plot__dot" style="--x:100%;--y:0%" aria-hidden="true"></span>
-  </div>
-  <div class="xs-plot__ends">
-    <span>Demo alert <span class="mono">1</span></span>
-    <span>Demo alert <span class="mono">34</span> &middot; <span class="mono">+$4,989</span></span>
-  </div>
-  <figcaption class="xs xs-plot__cap" id="xs-cap">Demo account. Cumulative result across the <span class="mono">34</span> closed alerts, in the order journalled, at the size alerted and before commissions and fees. The deepest fall from a peak was <span class="mono">$799</span>.</figcaption>
-</figure>
-      </div>
-      <div class="x7__read" data-reveal style="--d:80ms">
-        <p class="body">Read that demo average with its error bars: on <span class="mono">34</span> alerts with a logged risk it sits somewhere between <span class="mono">+0.22R</span> and <span class="mono">+0.85R</span> at <span class="num--ext">95%</span> confidence.</p>
-        <p class="body">These demo alerts were not sized under the experiment&rsquo;s rules. <span class="mono">17</span> of the <span class="mono">34</span> with a logged risk put more than <span class="num--rule">$300</span> at risk &mdash; above the <span class="num--rule">10%</span> limit on a <span class="num--rule">$3,000</span> account. The live account cannot take those trades at that size.</p>
-      </div>
-    </div>
-
-    <p class="caveat x7__punch" data-reveal>Thirty-four demo trades is not proof. It is the reason to run the experiment with real money, in the open.</p>
-
-    <aside class="x7__ref" aria-labelledby="ref-title" data-reveal>
-      <div class="x7__ref-main">
-        <p class="eyebrow">THE REFERENCE</p>
-        <h3 class="h3 x7__ref-title" id="ref-title">The historical data, alert by alert, is on the options dashboard.</h3>
-        <p class="body x7__ref-p">Each closed alert is listed there with its entry, exit, result and R, and the full log can be downloaded. Check anything on this page against it.</p>
-        <p class="x7__ref-link">
-          <a class="verify-link" href="https://accelerator.ekantikcapital.com/options-dashboard.html" target="_blank" rel="noopener"><span>Open the options dashboard</span><span class="sr-only">(opens in a new tab)</span><span class="arw" aria-hidden="true">&rarr;</span></a>
-        </p>
-      </div>
-      <div class="x7__ref-notes">
-        <p class="xs xd__note">This page states a dated snapshot of the demo data, as of 16 Oct 2026. The dashboard is live and keeps counting, so its totals will have moved past these.</p>
-<p class="xs xd__note">Eight early demo alerts carry the date they were imported, not the date they were traded, so the calendar span of the demo data is approximate; the count and the results are not affected.</p>
-        <p class="xs xd__note">The dashboard plots the same demo alerts against a <span class="num--ext">$10,000</span> base. The live account is scored from <span class="num--rule">$3,000</span>.</p>
-        <p class="xs xd__note">The demo data is a small sample from a limited period. It is not an audited or broker-reconciled statement, and it is before commissions and fees.</p>
-      </div>
-    </aside>
-
-  </div>
-</section>
-<section class="band band--dark x8" id="follow" aria-labelledby="follow-title">
-  <div class="wrap">
-
-    <header class="sec-head">
-      <p class="eyebrow" data-reveal>FOLLOW IT</p>
-      <h2 class="sec-title" id="follow-title" data-reveal style="--d:80ms">Watch every trade as it is called.</h2>
-      <p class="lede" data-reveal style="--d:160ms">Each trade &mdash; entry, strike, stop and exit &mdash; is posted in a public Discord channel in real time. No sign-up is required.</p>
-    </header>
-
-    <div class="x8__grid">
-
-      <div class="x8__card" data-reveal>
-        <p class="eyebrow">THE CHANNEL</p>
-        <h3 class="h3 x8__title">#the-convexity-experiment</h3>
-        <p class="body x8__p">On the Ekantik Trading Alerts server in Discord. Joining the server is free and takes one click; the link drops you into the channel.</p>
-        <a class="btn btn--gold x8__open" href="https://discord.gg/GawjC6ef7t" target="_blank" rel="noopener">Open the Discord channel<span class="sr-only"> (opens in a new tab)</span></a>
-        <p class="x8__member">
-          <a class="verify-link" href="https://discord.com/channels/1292090291360104499/1509633961981378710" target="_blank" rel="noopener"><span>Already in the server? Go straight to the channel</span><span class="sr-only">(opens in a new tab)</span><span class="arw" aria-hidden="true">&rarr;</span></a>
-        </p>
-      </div>
-
-      <div class="x8__side" data-reveal style="--d:80ms">
-        <div class="x8__what">
-          <p class="eyebrow">WHAT FOLLOWING IS</p>
-          <p class="body x8__p">Observation and education. You see each trade as it is posted, the account&rsquo;s equity, the weekly summary, and any kill criterion if it fires.</p>
-        </div>
-        <div class="x8__what">
-          <p class="eyebrow">WHAT IT IS NOT</p>
-          <p class="body x8__p">It is not an application and there is no waitlist. Following gives no standing for anything else. <strong>No outside money is managed, and no investment is offered or solicited.</strong> Nothing posted is a recommendation to trade.</p>
-        </div>
-        <div class="x8__what">
-          <p class="eyebrow">A QUESTION FIRST?</p>
-          <p class="body x8__p">Ask the operator directly.</p>
-          <p class="x8__links">
-            <a class="verify-link" href="https://calendly.com/hd-ekantikcapital/30min" target="_blank" rel="noopener"><span>Book a <span class="num--rule">30</span>-minute call</span><span class="sr-only">(opens in a new tab)</span><span class="arw" aria-hidden="true">&rarr;</span></a>
-            <a class="verify-link" href="mailto:hd@ekantikcapital.com"><span>hd@ekantikcapital.com</span></a>
-          </p>
-        </div>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-<section class="band band--dark band--tight x9" id="not" aria-labelledby="not-title">
-  <div class="wrap">
-
-    <header class="sec-head">
-      <p class="eyebrow" data-reveal>BEFORE YOU FOLLOW</p>
-      <h2 class="sec-title" id="not-title" data-reveal style="--d:80ms">What this is not.</h2>
-    </header>
-
-    <dl class="x9__list" data-reveal>
-      <div class="x9__i">
-        <dt>Not advice.</dt>
-        <dd>Ekantik Capital Advisors LLC is a financial publisher, not a registered investment adviser. Nothing here is a recommendation to trade.</dd>
-      </div>
-      <div class="x9__i">
-        <dt>Not a promise.</dt>
-        <dd><span class="num--rule">10&times;</span> is a test target. No result is promised or implied.</dd>
-      </div>
-      <div class="x9__i">
-        <dt>Not outside money.</dt>
-        <dd>The account holds only the founder&rsquo;s own capital.</dd>
-      </div>
-      <div class="x9__i">
-        <dt>Not a live track record yet.</dt>
-        <dd>The design data behind this experiment comes from a demo account. There is no backtest. Demo results do not predict live results.</dd>
-      </div>
-      <div class="x9__i">
-        <dt>Not low risk.</dt>
-        <dd>Ascent is rated Aggressive. This account can lose most or all of its value.</dd>
-      </div>
-      <div class="x9__i">
-        <dt>Not a personal target.</dt>
-        <dd>This experiment describes one account and one sizing rule. It sets no goal for any reader&rsquo;s money.</dd>
-      </div>
-    </dl>
-
-    <div class="x9__sig" data-reveal>
-      <span class="x9__name">Hiren Desai</span>
-      <span class="x9__rule" aria-hidden="true"></span>
-      <span class="x9__role">Founder, Ekantik Capital Advisors</span>
-    </div>
-
-  </div>
-</section>
-</main>
-
-<footer class="band band--dark band--deep band--tight x10" id="disclosures" aria-labelledby="disc-title">
-  <div class="wrap">
-
-    <h2 class="sr-only" id="disc-title">Important disclosures</h2>
-
-    <div class="x10__row x10__colophon" data-reveal>
-      <a class="x10__mark" href="#top">
-        <span class="x10__mark-n">Ekantik Ascent</span>
-        <span class="eyebrow x10__mark-s">10&times; as fast as possible</span>
-      </a>
-      <div class="x10__field">
-        <nav aria-label="Footer">
-          <ul class="x10__nav" role="list">
-            <li><a href="#scoreboard">Scoreboard</a></li>
-            <li><a href="#odds">Honest odds</a></li>
-            <li><a href="#rules">Rules</a></li>
-            <li><a href="#kill">Kill criteria</a></li>
-            <li><a href="#log">Public log</a></li>
-            <li><a href="#record">Historical data</a></li>
-            <li><a href="#follow">Follow</a></li>
-          </ul>
-        </nav>
-        <address class="x10__contact">
-          <span>Hiren Desai, Founder, Ekantik Capital Advisors LLC</span>
-          <a href="mailto:hd@ekantikcapital.com">hd@ekantikcapital.com</a>
-          <a href="tel:+17634821077">(763) 482-1077</a>
-        </address>
-      </div>
-    </div>
-
-    <div class="x10__row x10__verify" data-reveal style="--d:80ms">
-      <a class="verify-link" href="https://accelerator.ekantikcapital.com/options-dashboard.html" target="_blank" rel="noopener"><span>Open the options dashboard</span><span class="sr-only">(opens in a new tab)</span><span class="arw" aria-hidden="true">&rarr;</span></a>
-      <p class="xs x10__snap">The figures on this page are a dated snapshot. The dashboard is live and keeps counting.</p>
-    </div>
-
-    <div class="x10__row x10__body" data-reveal style="--d:160ms">
-      <p class="eyebrow x10__label">Important Disclosures</p>
-      <div class="x10__cols">
-        <p class="x10__p"><strong>Not advice.</strong> Ekantik Capital Advisors LLC is a financial publisher, not a registered investment adviser. This page and the Discord channel are general, educational publications. Nothing here is a recommendation to trade, nothing is tailored to any person&rsquo;s circumstances, and nothing is an offer or solicitation to buy or sell any security or investment product.</p>
-
-        <p class="x10__p"><strong>The experiment.</strong> One live account, holding only the founder&rsquo;s own capital, traded from 1 January 2027 under the rules on this page until it reaches <span class="num--rule">10&times;</span>, stops at the floor, or reaches 31 December 2029, whichever comes first. No outside money is managed, and no investment is offered or solicited. It is not a fund, not an account anyone else can join, and not a managed product.</p>
-
-        <p class="x10__p"><strong>Not a promise.</strong> <span class="num--rule">10&times;</span> is a test target and the ceiling of the design. &ldquo;As fast as possible&rdquo; is a description of the attempt, not a timetable: it could take one to three years, and we consider reaching it unlikely. No result is promised or implied, and nothing here sets a goal for any reader&rsquo;s money.</p>
-
-        <p class="x10__p"><strong>What is arithmetic.</strong> The pace lines, the dollar value of each multiple and the contracts-by-equity strip are arithmetic from the rules. They are hypothetical, they are not a forecast, and they do not reflect any trading.</p>
-
-        <p class="x10__p"><strong>Historical data (demo account).</strong> There is no live track record yet. The historical data counts <span class="mono">34</span> closed option alerts from a demo account, logged through 16 Oct 2026, each counted once, at the size alerted and before commissions and fees, which would reduce them. There is no backtest. Demo results do not predict live results, and past performance is not indicative of future results. The demo data is not an audited or broker-reconciled statement.</p>
-
-        <p class="x10__p"><strong>Risk.</strong> Ascent is rated Aggressive. This account can lose most or all of its value. Buying options involves a substantial risk of loss and is not suitable for every investor: a long option can expire worthless, and the whole premium paid can be lost &mdash; for a same-day-expiry contract, within hours. Before trading options, read <cite>Characteristics and Risks of Standardized Options</cite>, published by The Options Clearing Corporation.</p>
-
-        <p class="x10__p"><strong>Your own decisions.</strong> You can lose money trading. Do not follow any alert without understanding the instrument and deciding for yourself, and use only risk capital.</p>
-      </div>
-    </div>
-
-    <p class="x10__copy" data-reveal style="--d:240ms">&copy; 2026 Ekantik Capital Advisors LLC.</p>
-
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <p><b>Risk of loss.</b> Trading futures involves a substantial risk of loss and is not suitable for every investor.
+      Futures are leveraged: a small market move can produce a loss larger than the amount deposited. You can lose
+      money, and losses can exceed the amount initially committed. Only risk capital should be used.</p>
+    <p><b>Loss caps.</b> The daily, weekly and monthly limits describe risk-management rules, not hard maximum
+      losses. Gaps, halts, slippage and technology failures can cause losses beyond them.</p>
+    <p><b>Testing and hypothetical results.</b> Statements about testing describe simulated or historical analysis.
+      Hypothetical results have inherent limitations, are prepared with hindsight, involve no financial risk, and
+      cannot account for all market factors. No representation is made that any account will or is likely to achieve
+      results similar to those discussed. <b>Past performance is not indicative of future results.</b></p>
+    <p><b>Actual results.</b> Daily figures in §05 are realized gains and losses from the operator's own futures
+      account, rebuilt from Tradovate order exports. They are before commissions and fees, not independently audited
+      or broker-reconciled, and cover a short period in one market regime.</p>
+    <p><b>Not an offer.</b> This page is for educational and informational purposes. It is not investment advice and
+      not an offer or solicitation to buy or sell any security, futures contract or investment product. Copy-trading
+      services are not currently offered and remain subject to registration and counsel review.</p>
+    <p>© 2026 Ekantik Capital Advisors LLC · 10xedge.ekantikcapital.com</p>
   </div>
 </footer>
 
-<script src="motion.js" defer></script>
+<script src="speculative-cash.js"></script>
 </body>
 </html>
