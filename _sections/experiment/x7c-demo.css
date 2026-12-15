@@ -1,0 +1,80 @@
+/* ---------- X7c · DEMO ACCOUNT DASHBOARD ---------------------------------
+   The options demo journal, embedded: filters, totals, cumulative curve and the
+   alert-by-alert table. Rendered by demo-dashboard.js from data/options_trades.json.
+   Tokens only; never gold-filled (gold is the Discord invite's).
+   ------------------------------------------------------------------------ */
+.x7d__board {
+  margin-top: clamp(var(--s-7), 4vw, var(--s-9));
+  padding: clamp(var(--s-5), 3vw, var(--s-8));
+  background: var(--bg-raise);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+  min-width: 0;
+}
+.x7d__badge { white-space: normal; }
+
+.x7d__filters { margin-top: var(--s-5); display: flex; flex-wrap: wrap; gap: var(--s-4); }
+.x7d__f { display: grid; gap: var(--s-1); min-width: 9.5rem; flex: 1 1 9.5rem; max-width: 14rem; }
+.x7d__fl { font-size: var(--t-eyebrow); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.x7d__f select {
+  font: inherit; font-size: var(--t-sm); color: var(--ink);
+  min-height: 44px; padding: 0 var(--s-3);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+}
+
+.x7d__kpis {
+  margin: var(--s-6) 0 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+.x7d__kpi { padding: var(--s-4) var(--s-4) var(--s-4) 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.x7d__kpi dt { font-size: var(--t-eyebrow); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.x7d__kpi dd { margin: var(--s-2) 0 0; font-family: var(--font-mono, ui-monospace, monospace); font-size: var(--t-fig-md); letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.x7d__kpi dd small { display: block; margin-top: var(--s-1); font-family: inherit; font-size: var(--t-xs); letter-spacing: 0; color: var(--ink-3); }
+
+.x7d__curve { margin: var(--s-7) 0 0; }
+.x7d__cap { color: var(--ink-3); }
+.x7d__svg { margin-top: var(--s-3); }
+.x7d__svg svg { display: block; width: 100%; height: auto; overflow: visible; }
+.x7d__svg .zero { stroke: var(--line); stroke-width: 1; }
+.x7d__svg .grid { stroke: var(--line-2); stroke-width: 1; }
+.x7d__svg .line { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.x7d__svg .area { fill: var(--ink); opacity: .05; }
+.x7d__svg .bar-w { fill: var(--gold-deep); opacity: .55; }
+.x7d__svg .bar-l { fill: var(--ink); opacity: .28; }
+.x7d__svg .lbl { font-size: 11px; fill: var(--ink-3); font-family: var(--font-mono, ui-monospace, monospace); }
+.x7d__svg .end { fill: var(--gold-deep); stroke: var(--bg-raise); stroke-width: 2; }
+
+.x7d__tbl-wrap { margin-top: var(--s-7); overflow-x: auto; max-height: 34rem; overflow-y: auto; border-top: 1px solid var(--line); }
+.x7d__tbl-wrap:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.x7d__tbl { width: 100%; min-width: 44rem; border-collapse: collapse; font-size: var(--t-sm); font-variant-numeric: tabular-nums; }
+.x7d__tbl th {
+  position: sticky; top: 0; background: var(--bg-raise);
+  font-size: var(--t-eyebrow); font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-3); text-align: left; padding: var(--s-3) var(--s-4) var(--s-3) 0; border-bottom: 1px solid var(--line);
+}
+.x7d__tbl td { padding: var(--s-3) var(--s-4) var(--s-3) 0; border-bottom: 1px solid var(--line-2); color: var(--ink-2); white-space: nowrap; }
+.x7d__tbl .n { text-align: right; }
+.x7d__tbl td.id { font-weight: 500; color: var(--ink); }
+.x7d__tbl td.pl { font-weight: 600; color: var(--ink); }
+.x7d__tbl td.pl.neg { color: var(--ink-3); }
+.x7d__tbl tbody tr:hover td { background: var(--bg); }
+.x7d__empty td { text-align: center; padding: var(--s-6) 0; color: var(--ink-3); }
+
+.x7d__foot { margin-top: var(--s-5); display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: center; justify-content: space-between; }
+.x7d__dl {
+  font: inherit; font-size: var(--t-sm); font-weight: 500; color: var(--ink);
+  min-height: 44px; padding: 0 var(--s-5);
+  background: transparent; border: 1px solid var(--line); border-radius: 999px; cursor: pointer;
+}
+.x7d__dl:hover { border-color: var(--ink-3); }
+.x7d__dl:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.x7d__fine { margin-top: var(--s-5); max-width: 70ch; }
+
+@media (min-width: 48em) {
+  .x7d__kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 72em) {
+  .x7d__kpis { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}

@@ -27,15 +27,14 @@
     <aside class="x7__ref" aria-labelledby="ref-title" data-reveal>
       <div class="x7__ref-main">
         <p class="eyebrow">THE REFERENCE</p>
-        <h3 class="h3 x7__ref-title" id="ref-title">The historical data, alert by alert, is on the options dashboard.</h3>
-        <p class="body x7__ref-p">Each closed alert is listed there with its entry, exit, result and R, and the full log can be downloaded. Check anything on this page against it.</p>
+        <h3 class="h3 x7__ref-title" id="ref-title">The historical data, alert by alert, is in the demo-account dashboard below.</h3>
+        <p class="body x7__ref-p">Each closed alert is listed with its date, entry, exit, risk, result and R, and the log can be downloaded. Check anything on this page against it.</p>
         <p class="x7__ref-link">
-          <a class="verify-link" href="{{dashboard.url}}" target="_blank" rel="noopener"><span>Open the options dashboard</span><span class="sr-only">(opens in a new tab)</span><span class="arw" aria-hidden="true">&rarr;</span></a>
+          <a class="verify-link" href="{{dashboard.url}}" rel="noopener"><span>Go to the demo-account dashboard</span><span class="arw" aria-hidden="true">&darr;</span></a>
         </p>
       </div>
       <div class="x7__ref-notes">
-        <p class="xs xd__note">This page states a dated snapshot of the demo data, as of {{history.asOf}}. The dashboard is live and keeps counting, so its totals will have moved past these.</p>
-        <p class="xs xd__note x7__live" id="live-check" data-snap="{{history.trades}}" hidden></p>
+        <p class="xs xd__note">This page states a dated snapshot of the demo data, as of {{history.asOf}}. The dashboard reads the journal directly and keeps counting, so its totals can move ahead of these until the snapshot is rebuilt.</p>
         <!--#chart reconcile-->
         <p class="xs xd__note">The demo data is a small sample from a limited period. It is not an audited or broker-reconciled statement, and it is before commissions and fees.</p>
       </div>
