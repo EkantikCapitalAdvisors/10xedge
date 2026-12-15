@@ -1,0 +1,31 @@
+{
+  "updated": "2026-12-15",
+  "source": "Tradovate orders export",
+  "days": [
+    {
+      "date": "2026-12-01",
+      "pnl": 450,
+      "trades": 1
+    },
+    {
+      "date": "2026-12-02",
+      "pnl": 481.25,
+      "trades": 2
+    },
+    {
+      "date": "2026-12-03",
+      "pnl": -887.5,
+      "trades": 2
+    },
+    {
+      "date": "2026-12-14",
+      "pnl": 125,
+      "trades": 4
+    },
+    {
+      "date": "2026-12-15",
+      "pnl": 1000,
+      "trades": 6
+    }
+  ]
+}

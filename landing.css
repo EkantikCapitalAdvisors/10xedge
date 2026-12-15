@@ -198,3 +198,27 @@ body[data-mode="investor"] .operator-only{display:none}
 .ack li::before{content:counter(ack); position:absolute; left:16px; top:12px; width:26px; height:26px; border-radius:50%; border:2px solid var(--gold); color:var(--gold-deep); font-family:'JetBrains Mono',monospace; font-size:.8rem; display:grid; place-items:center}
 @media(max-width:760px){.cap-grid{grid-template-columns:1fr}}
 .tbl-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+
+/* ---- Speculative Cash · live results ---- */
+.perf-stats{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-top:20px}
+.perf-stats .metric .v{font-size:1.25rem}
+.perf-legend{font-size:.8rem; color:var(--muted); margin:18px 0 8px; display:flex; align-items:center; gap:8px}
+.perf-key--cap{display:inline-block; width:0; height:14px; border-left:2px dashed var(--red)}
+.perf-bars{background:var(--surface); border:1px solid var(--rule); border-radius:14px; padding:8px 18px}
+.perf-row{display:grid; grid-template-columns:150px minmax(0,1fr) 120px; gap:14px; align-items:center; padding:12px 0; border-bottom:1px solid var(--rule)}
+.perf-row:last-child{border-bottom:0}
+.perf-date{font-size:.92rem; color:var(--navy); font-weight:600}
+.perf-date span{display:block; font-weight:400; font-size:.78rem; color:var(--muted)}
+.perf-track{position:relative; height:26px; background:linear-gradient(var(--rule),var(--rule)) center/1px 100% no-repeat}
+.perf-bar{position:absolute; top:3px; bottom:3px; border-radius:3px}
+.perf-bar.win{background:var(--green)} .perf-bar.loss{background:var(--red)}
+.perf-cap{position:absolute; top:-4px; bottom:-4px; border-left:2px dashed var(--red); opacity:.7}
+.perf-amt{font-family:'JetBrains Mono',monospace; text-align:right; font-size:.95rem}
+.perf-amt.good{color:var(--green)} .perf-amt.bad{color:var(--red)}
+.perf-row--over{background:rgba(192,86,79,.05); margin:0 -18px; padding-left:18px; padding-right:18px}
+.perf-flag{grid-column:1/-1; font-size:.82rem; color:var(--red); font-weight:600}
+.perf-caps{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:16px}
+.perf-check{font-size:.85rem; padding:12px 14px; border-radius:10px; border:1px solid var(--rule); background:var(--surface)}
+.perf-check.ok{border-left:3px solid var(--green)} .perf-check.bad{border-left:3px solid var(--red); color:var(--red)}
+@media(max-width:860px){.perf-stats{grid-template-columns:repeat(2,minmax(0,1fr))} .perf-caps{grid-template-columns:1fr}}
+@media(max-width:560px){.perf-row{grid-template-columns:minmax(0,1fr) auto} .perf-track{grid-column:1/-1; order:3}}
