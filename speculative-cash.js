@@ -1,12 +1,20 @@
-/* 10x Speculative Cash — live results: dollars won/lost per trading day.
+/* 10x Speculative Cash — live results: dollars won/lost, by day, week or month.
    Reads spec-cash-performance.json (written by admin-performance.html).
    If window.SPEC_CASH_DATA is set, it is used instead (standalone previews). */
 {
   const CAPS = { day: 500, week: 1000, month: 2000 };
+  const UNIT = { day: 'day', week: 'week', month: 'month' };
   const $ = (id) => document.getElementById(id);
   const fmt = (x) => (x < 0 ? '−$' : '+$') + Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const label = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
-  const mondayOf = (iso) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
+  const money = (x) => '$' + x.toLocaleString('en-US');
+  const asDate = (iso) => new Date(iso + 'T12:00:00Z');
+  const dayLabel = (iso) => asDate(iso).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const shortLabel = (iso) => asDate(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const monthLabel = (ym) => asDate(ym + '-01').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const mondayOf = (iso) => { const d = asDate(iso); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
+  const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+
+  let all = [], state = { view: 'day', period: 'all' };
 
   function clean(data) {
     const days = (data && Array.isArray(data.days) ? data.days : [])
@@ -17,59 +25,79 @@
     return { days, updated };
   }
 
-  function render({ days, updated }) {
-    if (!days.length) { $('perf-bars').innerHTML = '<p class="muted">No results have been published yet.</p>'; return; }
-    if (updated) $('perf-updated').textContent = 'Last updated ' + label(updated) + '.';
+  /* Rows for the current view: one per day, week (Mon-start) or month. */
+  function rowsFor(days, view) {
+    if (view === 'day') return days.map(d => ({ key: d.date, label: dayLabel(d.date), sub: plural(d.trades, 'trade'), pnl: d.pnl, days: [d] }));
+    const keyOf = view === 'week' ? (d) => mondayOf(d.date) : (d) => d.date.slice(0, 7);
+    const m = {};
+    for (const d of days) (m[keyOf(d)] = m[keyOf(d)] || []).push(d);
+    return Object.keys(m).sort().map(k => {
+      const ds = m[k], pnl = ds.reduce((s, d) => s + d.pnl, 0), trades = ds.reduce((s, d) => s + d.trades, 0);
+      const label = view === 'week' ? 'Week of ' + shortLabel(k) : monthLabel(k);
+      const span = view === 'week' ? shortLabel(ds[0].date) + '–' + shortLabel(ds[ds.length - 1].date) + ' · ' : '';
+      return { key: k, label, sub: span + plural(ds.length, 'trading day') + ' · ' + plural(trades, 'trade'), pnl, days: ds };
+    });
+  }
+
+  function render() {
+    const days = state.period === 'all' ? all : all.filter(d => d.date.startsWith(state.period));
+    if (!days.length) { $('perf-bars').innerHTML = '<p class="muted">No results have been published yet.</p>'; $('perf-stats').innerHTML = ''; $('perf-caps').innerHTML = ''; return; }
+    const cap = CAPS[state.view], unit = UNIT[state.view];
+    const rows = rowsFor(days, state.view);
 
     const total = days.reduce((s, d) => s + d.pnl, 0);
-    const up = days.filter(d => d.pnl > 0).length, down = days.filter(d => d.pnl < 0).length;
-    const best = Math.max(...days.map(d => d.pnl)), worst = Math.min(...days.map(d => d.pnl));
+    const up = rows.filter(r => r.pnl > 0).length, down = rows.filter(r => r.pnl < 0).length;
+    const best = Math.max(...rows.map(r => r.pnl)), worst = Math.min(...rows.map(r => r.pnl));
+    const U = unit[0].toUpperCase() + unit.slice(1);
     const stats = [
-      ['Net, all days', fmt(total), total >= 0 ? 'good' : 'bad'],
-      ['Trading days', String(days.length), ''],
-      ['Up days / down days', up + ' / ' + down, ''],
-      ['Best day', fmt(best), 'good'],
-      ['Worst day', fmt(worst), worst < -CAPS.day ? 'bad' : '']
+      ['Net, ' + (state.period === 'all' ? 'all time' : monthLabel(state.period)), fmt(total), total >= 0 ? 'good' : 'bad'],
+      ['Trading days', String(days.length), 'navy'],
+      ['Up ' + unit + 's / down ' + unit + 's', up + ' / ' + down, 'navy'],
+      ['Best ' + unit, fmt(best), best >= 0 ? 'good' : 'bad'],
+      ['Worst ' + unit, fmt(worst), worst < 0 ? 'bad' : 'good']
     ];
     $('perf-stats').innerHTML = stats.map(([k, v, c]) =>
       '<div class="metric"><div class="k">' + k + '</div><div class="v ' + c + '">' + v + '</div></div>').join('');
+    $('perf-legend').textContent = 'dashed line = the ' + money(cap) + ' ' + (state.view === 'day' ? 'daily' : state.view + 'ly') + ' loss cap';
 
-    const max = Math.max(CAPS.day, ...days.map(d => Math.abs(d.pnl)));
-    const capPos = 50 - (CAPS.day / max) * 50;
-    $('perf-bars').innerHTML = days.map(d => {
-      const w = Math.abs(d.pnl) / max * 50;
-      const side = d.pnl >= 0 ? 'left:50%' : 'right:50%';
-      const over = d.pnl < -CAPS.day;
+    const max = Math.max(cap, ...rows.map(r => Math.abs(r.pnl)));
+    const capPos = 50 - (cap / max) * 50;
+    $('perf-bars').innerHTML = rows.map(r => {
+      const over = r.pnl < -cap;
       return '<div class="perf-row' + (over ? ' perf-row--over' : '') + '">' +
-        '<div class="perf-date">' + label(d.date) + '<span>' + d.trades + ' trade' + (d.trades === 1 ? '' : 's') + '</span></div>' +
+        '<div class="perf-date">' + r.label + '<span>' + r.sub + '</span></div>' +
         '<div class="perf-track"><span class="perf-cap" style="left:' + capPos + '%"></span>' +
-        '<span class="perf-bar ' + (d.pnl >= 0 ? 'win' : 'loss') + '" style="' + side + ';width:' + w + '%"></span></div>' +
-        '<div class="perf-amt ' + (d.pnl >= 0 ? 'good' : 'bad') + '">' + fmt(d.pnl) + '</div>' +
-        (over ? '<div class="perf-flag">Over the $500 daily cap by ' + fmt(-(d.pnl + CAPS.day)).replace('+', '') + '</div>' : '') +
+        '<span class="perf-bar ' + (r.pnl >= 0 ? 'win' : 'loss') + '" style="' + (r.pnl >= 0 ? 'left' : 'right') + ':50%;width:' + (Math.abs(r.pnl) / max * 50) + '%"></span></div>' +
+        '<div class="perf-amt ' + (r.pnl >= 0 ? 'good' : 'bad') + '">' + fmt(r.pnl) + '</div>' +
+        (over ? '<div class="perf-flag">Over the ' + money(cap) + ' ' + unit + 'ly cap by $' + (-(r.pnl + cap)).toFixed(2) + '</div>' : '') +
         '</div>';
-    }).join('');
+    }).join('').replace(/dayly/g, 'daily');
 
-    const group = (keyFn) => {
-      const m = {};
-      for (const d of days) { const k = keyFn(d.date); m[k] = (m[k] || 0) + d.pnl; }
-      return Object.entries(m).sort((a, b) => a[0].localeCompare(b[0]));
-    };
-    const weeks = group(mondayOf), months = group(iso => iso.slice(0, 7));
-    const overDays = days.filter(d => d.pnl < -CAPS.day).length;
-    const overWeeks = weeks.filter(([, v]) => v < -CAPS.week).length;
-    const overMonths = months.filter(([, v]) => v < -CAPS.month).length;
-    const check = (name, cap, n, total) =>
-      '<div class="perf-check ' + (n ? 'bad' : 'ok') + '"><b>' + name + ' cap ($' + cap.toLocaleString('en-US') + ')</b>' +
-      (n ? ' — exceeded on ' + n + ' of ' + total : ' — held on all ' + total) + '</div>';
-    $('perf-caps').innerHTML =
-      check('Daily', CAPS.day, overDays, days.length + ' days') +
-      check('Weekly', CAPS.week, overWeeks, weeks.length + ' week' + (weeks.length === 1 ? '' : 's')) +
-      check('Monthly', CAPS.month, overMonths, months.length + ' month' + (months.length === 1 ? '' : 's'));
+    const count = (view) => { const rs = rowsFor(days, view); return [rs.filter(r => r.pnl < -CAPS[view]).length, rs.length]; };
+    const check = (name, view, noun) => { const [n, t] = count(view);
+      return '<div class="perf-check ' + (n ? 'bad' : 'ok') + '"><b>' + name + ' cap (' + money(CAPS[view]) + ')</b>' +
+        (n ? ' — exceeded in ' + n + ' of ' + plural(t, noun) : ' — held in all ' + plural(t, noun)) + '</div>'; };
+    $('perf-caps').innerHTML = check('Daily', 'day', 'day') + check('Weekly', 'week', 'week') + check('Monthly', 'month', 'month');
   }
 
-  if (window.SPEC_CASH_DATA) render(clean(window.SPEC_CASH_DATA));
+  function start({ days, updated }) {
+    all = days;
+    if (updated) $('perf-updated').textContent = 'Last updated ' + dayLabel(updated) + '.';
+    const months = [...new Set(all.map(d => d.date.slice(0, 7)))].sort().reverse();
+    $('perf-period').innerHTML = '<option value="all">All time</option>' +
+      months.map(m => '<option value="' + m + '">' + monthLabel(m) + '</option>').join('');
+    document.querySelectorAll('.perf-seg button').forEach(b => b.addEventListener('click', () => {
+      state.view = b.dataset.view;
+      document.querySelectorAll('.perf-seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      render();
+    }));
+    $('perf-period').addEventListener('change', e => { state.period = e.target.value; render(); });
+    render();
+  }
+
+  if (window.SPEC_CASH_DATA) start(clean(window.SPEC_CASH_DATA));
   else fetch('spec-cash-performance.json', { cache: 'no-store' })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(d => render(clean(d)))
+    .then(d => start(clean(d)))
     .catch(() => { $('perf-bars').innerHTML = '<p class="muted">Results could not be loaded right now.</p>'; });
 }

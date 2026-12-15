@@ -222,3 +222,10 @@ body[data-mode="investor"] .operator-only{display:none}
 .perf-check.ok{border-left:3px solid var(--green)} .perf-check.bad{border-left:3px solid var(--red); color:var(--red)}
 @media(max-width:860px){.perf-stats{grid-template-columns:repeat(2,minmax(0,1fr))} .perf-caps{grid-template-columns:1fr}}
 @media(max-width:560px){.perf-row{grid-template-columns:minmax(0,1fr) auto} .perf-track{grid-column:1/-1; order:3}}
+.perf-controls{display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; margin-top:20px}
+.perf-seg{display:inline-flex; background:var(--surface-2); border:1px solid var(--rule); border-radius:999px; padding:4px}
+.perf-seg button{font:inherit; font-size:.9rem; min-height:40px; padding:0 18px; border:0; border-radius:999px; background:transparent; color:var(--muted); cursor:pointer}
+.perf-seg button[aria-pressed="true"]{background:var(--navy); color:var(--ivory); font-weight:600}
+.perf-seg button:focus-visible,.perf-period select:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+.perf-period{display:flex; align-items:center; gap:10px; font-size:.88rem; color:var(--muted)}
+.perf-period select{font:inherit; font-size:16px; min-height:44px; padding:0 12px; border:1px solid var(--rule); border-radius:10px; background:var(--surface); color:var(--navy)}

@@ -143,8 +143,18 @@
     <h2>Dollars won or lost, every trading day.</h2>
     <p class="lead">Actual fills from the operator's Tradovate account, rebuilt trade by trade — losing days and broken
       caps included. Before commissions and fees. <span class="muted" id="perf-updated"></span></p>
+    <div class="perf-controls">
+      <div class="perf-seg" role="group" aria-label="Group results by">
+        <button type="button" id="view-day" data-view="day" aria-pressed="true">Days</button>
+        <button type="button" id="view-week" data-view="week" aria-pressed="false">Weeks</button>
+        <button type="button" id="view-month" data-view="month" aria-pressed="false">Months</button>
+      </div>
+      <label class="perf-period">Period
+        <select id="perf-period"><option value="all">All time</option></select>
+      </label>
+    </div>
     <div class="perf-stats" id="perf-stats"></div>
-    <div class="perf-legend"><span class="perf-key perf-key--cap"></span> dashed line = the $500 daily loss cap</div>
+    <div class="perf-legend"><span class="perf-key perf-key--cap"></span> <span id="perf-legend">dashed line = the $500 daily loss cap</span></div>
     <div class="perf-bars" id="perf-bars"><p class="muted">Loading results…</p></div>
     <div class="perf-caps" id="perf-caps"></div>
     <p class="muted small" style="margin-top:14px">A handful of trading days is not a track record. These are early,
