@@ -26,6 +26,7 @@ const from = (process.argv.find(a => a.startsWith('--from=')) || '').slice(7);
 /* ---------- load --------------------------------------------------------- */
 let raw;
 if (from) raw = JSON.parse(readFileSync(from, 'utf8'));
+else if (!/^https?:/.test(X.source)) raw = JSON.parse(readFileSync(join(here, '..', X.source), 'utf8'));
 else {
   const res = await fetch(X.source);
   if (!res.ok) { console.error(`FAILED to fetch ${X.source} — ${res.status}`); process.exit(2); }

@@ -539,8 +539,9 @@ function experiment(ctx) {
   if (dashLinks.length < 3) F('DASHBOARD', `the options dashboard is linked ${dashLinks.length}× — it is the page's historical reference (hero rail, scoreboard, record card, footer)`);
   for (const a of dashLinks) {
     if (/class="[^"]*\bbtn\b/.test(a[0])) F('DASHBOARD', `dashboard linked as a button — it must never compete with the Discord button: ${a[0].slice(0, 90)}`);
-    if (!/rel="[^"]*noopener/.test(a[0])) F('DASHBOARD', `dashboard link missing rel="noopener": ${a[0].slice(0, 80)}`);
+    if (/target="_blank"/.test(a[0]) && !/rel="[^"]*noopener/.test(a[0])) F('DASHBOARD', `dashboard link missing rel="noopener": ${a[0].slice(0, 80)}`);
   }
+  if (X.dashboard.startsWith('#') && !new RegExp(`id="${X.dashboard.slice(1)}"`).test(stripped)) F('DASHBOARD', `the dashboard anchor ${X.dashboard} is not on the page`);
   if (!/<aside class="x7__ref"/.test(stripped)) F('DASHBOARD', 'the reference card is missing from the record section');
   if (!/keeps counting/i.test(section('record'))) F('DASHBOARD', 'the reference card lacks the snapshot framing (page = dated snapshot, dashboard = live)');
   if (/accelerator\.ekantikcapital\.com\/experiment\.html/.test(stripped)) F('DASHBOARD', 'the ES-futures dashboard is linked from this page');
