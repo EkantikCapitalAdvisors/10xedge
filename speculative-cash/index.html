@@ -254,7 +254,45 @@
       <li>I am using only money I can afford to lose completely.</li>
       <li>I understand this is not currently offered, and nothing here is an offer or a solicitation.</li>
     </ol>
-    <p style="margin-top:22px">Still interested after reading all of that? Start a private conversation with Hiren Desai, Founder &amp; CIO: <a href="mailto:hd@ekantikcapital.com">hd@ekantikcapital.com</a>.</p>
+
+    <h3 style="margin-top:34px">Still interested? Register your interest.</h3>
+    <p class="muted">Registering commits you to nothing and puts no money anywhere. We will contact you once the
+      strategy can be offered.</p>
+    <form class="iform" id="interest-form" novalidate
+          data-endpoint="https://script.google.com/macros/s/AKfycbwdYVhRwucU_mF6LLL8G0bYtED9rlglXKzD4iML1nzcZcPr0_rqPjQH7wLx1T3cZEw/exec"
+          data-mailto="hd@ekantikcapital.com">
+      <div class="iform__grid">
+        <label class="iform__f" for="f-name"><span>Full name</span><input id="f-name" name="name" type="text" autocomplete="name" required></label>
+        <label class="iform__f" for="f-email"><span>Email</span><input id="f-email" name="email" type="email" autocomplete="email" required></label>
+        <label class="iform__f" for="f-phone"><span>Phone <em>(optional)</em></span><input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
+        <label class="iform__f" for="f-amount"><span>Amount you are considering</span>
+          <select id="f-amount" name="amount" required>
+            <option value="">Choose one</option>
+            <option>$5,000 (the minimum)</option>
+            <option>$5,000 – $10,000</option>
+            <option>$10,000 – $25,000</option>
+            <option>More than $25,000</option>
+          </select></label>
+        <label class="iform__f" for="f-exp"><span>Experience with futures <em>(optional)</em></span>
+          <select id="f-exp" name="futures_experience">
+            <option value="">Choose one</option>
+            <option>None yet</option>
+            <option>Some</option>
+            <option>Experienced</option>
+          </select></label>
+        <label class="iform__f iform__f--wide" for="f-msg"><span>Anything you would like us to know? <em>(optional)</em></span><textarea id="f-msg" name="message" rows="3"></textarea></label>
+      </div>
+      <div class="iform__hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input id="f-web" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+      <label class="iform__ack"><input type="checkbox" id="f-ack" name="acknowledged" value="yes" required>
+        <span>I have read the five sentences above and agree with them. I understand this is a leveraged futures
+        strategy, that I can lose my entire account and in fast markets more, that this registers interest only,
+        and that nothing is offered until the firm's registration is complete.</span></label>
+      <button class="iform__btn" type="submit" id="f-submit">Register interest</button>
+      <p class="iform__status" id="f-status" role="status" aria-live="polite"></p>
+      <p class="muted small">We use your details only to contact you about 10x Speculative Cash. We do not sell or
+        share them. Prefer email? Write to Hiren Desai, Founder &amp; CIO, at
+        <a href="mailto:hd@ekantikcapital.com">hd@ekantikcapital.com</a>.</p>
+    </form>
   </div>
 </section>
 
@@ -281,5 +319,6 @@
 </footer>
 
 <script src="speculative-cash.js"></script>
+<script src="interest.js"></script>
 </body>
 </html>
