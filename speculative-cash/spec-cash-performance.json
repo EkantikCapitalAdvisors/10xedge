@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "source": "Tradovate orders export",
   "principal": 10000,
   "days": [
@@ -25,8 +25,13 @@
     },
     {
       "date": "2026-12-15",
-      "pnl": 1000,
-      "trades": 6
+      "pnl": 1200,
+      "trades": 8
+    },
+    {
+      "date": "2026-12-16",
+      "pnl": -637.5,
+      "trades": 24
     }
   ]
 }
