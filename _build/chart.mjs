@@ -247,7 +247,7 @@ ${ladder.map(l => `  <div class="xq__step"><dt><span class="num--rule">${l.r}%</
     'compound-chart': compoundChart,
     'compound-table': compoundTable,
     'compound-ladder': compoundLadder,
-    'limits-sentence': `By rule, a losing stretch is capped at <span class="num--rule">${usd(L.day)}</span> in a day, <span class="num--rule">${usd(L.week)}</span> in a week and <span class="num--rule">${usd(L.month)}</span> in a month &mdash; ${Math.round(L.month / C.startUsd * 100)}% of the <span class="num--rule">${usd(C.startUsd)}</span> start in the worst month. A run of losing months can still take most of the account.`,
+    'limits-sentence': `The limits are measured from the <span class="num--rule">${usd(C.startUsd)}</span> start: trading pauses for the day at <span class="num--rule">${usd(C.startUsd - L.day)}</span>, for the week at <span class="num--rule">${usd(C.startUsd - L.week)}</span> and for the month at <span class="num--rule">${usd(C.startUsd - L.month)}</span>. By rule, no more than <span class="num--rule">${usd(L.month)}</span> of the money put in &mdash; ${Math.round(L.month / C.startUsd * 100)}% &mdash; is lost before trading stops for the month, but profits above the start can be given back in full, and a fast move can carry a loss past a limit.`,
     witness: X.witness.countersigned
       ? `<strong>${X.witness.name}</strong>, the independent witness, has approved these rules. The call on a breach is his, not the operator&rsquo;s, and any amendment needs his countersignature before it takes effect.`
       : `<strong>${X.witness.name}</strong> is the independent witness. <strong>His countersignature of this charter is still pending</strong>, and it is stated here because a rulebook that hides its own gaps is not one.`,
@@ -279,6 +279,9 @@ ${ladder.map(l => `  <div class="xq__step"><dt><span class="num--rule">${l.r}%</
     'rule.day': usd(L.day),
     'rule.week': usd(L.week),
     'rule.month': usd(L.month),
+    'rule.dayAt': usd(C.startUsd - L.day),
+    'rule.weekAt': usd(C.startUsd - L.week),
+    'rule.monthAt': usd(C.startUsd - L.month),
     'rule.posting': P.posting,
   };
   return { blocks, values };

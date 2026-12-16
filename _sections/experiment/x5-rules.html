@@ -28,15 +28,15 @@
           </tr>
           <tr>
             <th scope="row">Maximum loss per day</th>
-            <td data-k="Value"><span class="num--rule">{{rule.day}}</span>. Trading stops for the rest of the day.</td>
+            <td data-k="Value"><span class="num--rule">{{rule.day}}</span> below starting capital: if the account falls to <span class="num--rule">{{rule.dayAt}}</span>, trading stops for the rest of the day.</td>
           </tr>
           <tr>
             <th scope="row">Maximum loss per week</th>
-            <td data-k="Value"><span class="num--rule">{{rule.week}}</span>. Trading stops for the rest of the week.</td>
+            <td data-k="Value"><span class="num--rule">{{rule.week}}</span> below starting capital: at <span class="num--rule">{{rule.weekAt}}</span>, trading stops for the rest of the week.</td>
           </tr>
           <tr>
             <th scope="row">Maximum loss per month</th>
-            <td data-k="Value"><span class="num--rule">{{rule.month}}</span>. Trading stops for the rest of the month, and a written review is posted before it resumes.</td>
+            <td data-k="Value"><span class="num--rule">{{rule.month}}</span> below starting capital: at <span class="num--rule">{{rule.monthAt}}</span>, trading stops for the rest of the month, and a written review is posted before it resumes.</td>
           </tr>
           <tr>
             <th scope="row">Rule changes</th>
@@ -46,7 +46,7 @@
       </table>
     </div>
 
-    <p class="note x5__sum" data-reveal><strong>How the limits are counted.</strong> Each limit is the net loss from that day&rsquo;s, week&rsquo;s or month&rsquo;s opening balance, after closed trades. A long option can lose no more than its premium, but a fast move can still carry a day past its limit before trading stops. Nothing is withdrawn, so every gain stays in the account and compounds. These three limits are the only risk rules, and there is no end date.</p>
+    <p class="note x5__sum" data-reveal><strong>How the limits are counted.</strong> Each limit is measured from the <span class="num--rule">{{start.usd}}</span> starting capital, not from the day&rsquo;s or week&rsquo;s high. Gains are a cushion: an account that has grown to <span class="num--rule">$8,000</span> can fall back to <span class="num--rule">{{rule.dayAt}}</span> before the daily limit applies. The limits are about the money put in, not the profits. A long option can lose no more than its premium, but a fast move can still carry a day past its limit before trading stops. Nothing is withdrawn, so every gain stays in the account and compounds. These three limits are the only risk rules, and there is no end date.</p>
 
     <p class="note x5__draft" data-reveal><strong>Published before the first trade.</strong> These rules appear here before the first trade on {{start.date}}, and they hold for as long as the experiment runs.</p>
 

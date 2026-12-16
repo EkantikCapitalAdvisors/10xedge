@@ -147,7 +147,7 @@
       "verified": true,
       "verifiedBy": "Hiren Desai (operator)",
       "verifiedOn": "2026-12-16",
-      "_source": "Operator 2026-12-16: the rules are limited to three loss limits — $500 a day, $1,000 a week, $2,000 a month, each the net loss counted from that day's, week's or month's opening balance. No floor, no end date, no per-trade, open-risk or sizing rule. Trades posted in real time.",
+      "_source": "Operator 2026-12-16: the rules are three loss limits measured from the $5,000 starting capital — trading stops for the day at $4,500, for the week at $4,000 and for the month at $3,000. Profits above the start are a cushion. No floor, no end date, no per-trade, open-risk or sizing rule. Trades posted in real time.",
       "countersigned": true,
       "lossLimitsUsd": {
         "day": 500,
