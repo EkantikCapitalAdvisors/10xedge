@@ -1,11 +1,11 @@
 /* 10x Speculative Cash — live results: dollars won/lost, by day, week or month.
-   Loss limits: $500 per day (from the day's open); the weekly and monthly limits are
+   Loss limits: $1,000 per day (from the day's open); the weekly and monthly limits are
    measured from PRINCIPAL ($10,000 by default), not from each period's result or from a
    peak: the week stops if the account closes $1,000 below principal, the month $2,000.
    Reads spec-cash-performance.json (written by admin-performance.html).
    If window.SPEC_CASH_DATA is set, it is used instead (standalone previews). */
 {
-  const CAPS = { day: 500, week: 1000, month: 2000 };
+  const CAPS = { day: 1000, week: 1000, month: 2000 };
   let PRINCIPAL = 10000;
   const UNIT = { day: 'day', week: 'week', month: 'month' };
   const $ = (id) => document.getElementById(id);
@@ -70,7 +70,7 @@
     const isDay = state.view === 'day', floor = PRINCIPAL - cap;
     document.querySelector('.perf-key--cap').hidden = !isDay;
     $('perf-legend').textContent = isDay
-      ? 'dashed line = the $500 daily loss cap'
+      ? 'dashed line = the $1,000 daily loss cap'
       : 'The ' + unit + 'ly limit is measured from the ' + money(PRINCIPAL) + ' principal: trading stops for the ' + unit + ' if the account closes at or below ' + money(floor) + '. Bars show each ' + unit + '\'s own result.';
 
     const max = Math.max(isDay ? cap : 0, ...rows.map(r => Math.abs(r.pnl))) || 1;
@@ -94,7 +94,7 @@
       return '<div class="perf-check ' + (n ? 'bad' : 'ok') + '"><b>' + name + ' limit (' + money(CAPS[view]) + ' below principal = ' + money(f) + ')</b>' +
         (n ? ' — reached in ' + n + ' of ' + plural(rs.length, view) : ' — not reached in ' + plural(rs.length, view)) + '</div>'; };
     $('perf-caps').innerHTML =
-      '<div class="perf-check ' + (daysOver ? 'bad' : 'ok') + '"><b>Daily cap ($500)</b>' + (daysOver ? ' — exceeded in ' + daysOver + ' of ' + plural(days.length, 'day') : ' — held in all ' + plural(days.length, 'day')) + '</div>' +
+      '<div class="perf-check ' + (daysOver ? 'bad' : 'ok') + '"><b>Daily cap ($1,000)</b>' + (daysOver ? ' — exceeded in ' + daysOver + ' of ' + plural(days.length, 'day') : ' — held in all ' + plural(days.length, 'day')) + '</div>' +
       floorCheck('Weekly', 'week') + floorCheck('Monthly', 'month') +
       '<div class="perf-check"><b>Principal ' + money(PRINCIPAL) + '</b> — lowest daily close ' + money(Math.round(low)) + ', latest ' + money(Math.round(days[days.length - 1].close)) + '</div>';
   }
