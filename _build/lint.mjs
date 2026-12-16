@@ -415,7 +415,7 @@ function experiment(ctx) {
 
   /* $30,000 is what 10× of $3,000 is. It may be read off the scoreboard and the sizing
      strip; it may never be stated as the goal anywhere else. */
-  for (const id of ['top', 'odds', 'why', 'kill', 'log', 'record', 'follow', 'not', 'disclosures'])
+  for (const id of ['top', 'odds', 'why', 'kill', 'log', 'follow', 'not', 'disclosures'])
     if (/\$30,000/.test(section(id))) F('TARGET', `"$30,000" appears in #${id} — the target is a multiple; the dollar figure belongs only on the scoreboard and the sizing strip`);
   if (/\$30,000/.test((htmlRaw.match(/<head[\s\S]*?<\/head>/i) || [''])[0])) F('TARGET', '"$30,000" appears in the title or meta description');
 
@@ -444,17 +444,15 @@ function experiment(ctx) {
     [/No result is promised or implied/i, 'what this is not: not a promise'],
     [/holds only the founder.s own capital/i, 'what this is not: not outside money'],
     [/There is no backtest/i, 'what this is not: no backtest'],
-    [/Demo results do not predict live results/i, 'what this is not: demo results do not predict live results'],
     [/rated Aggressive/i, 'what this is not: rated Aggressive'],
     [/can lose most or all of its value/i, 'what this is not: can lose most or all of its value'],
     [/sets no goal for any reader.s money/i, 'what this is not: not a personal target'],
     [/is not indicative of future results/i, 'the past-performance line'],
     [/Characteristics and Risks of Standardized Options/i, 'the options disclosure document'],
     [/whole premium paid can be lost/i, 'the options risk of total loss of premium'],
-    [/before commissions and fees/i, 'the cost basis of the demo data'],
-    [/not an audited or broker-reconciled statement/i, 'the status of the demo data'],
+    [/before commissions and fees/i, 'the cost basis of the record'],
+    [/not an audited or broker-reconciled statement/i, 'the status of the record'],
     [/no waitlist/i, 'the negated waitlist'],
-    [/dated snapshot/i, 'the snapshot framing'],
   ];
   for (const [re, why] of REQUIRED) if (!re.test(allCopy)) F('MISSING-REQUIRED', why);
 
@@ -509,26 +507,10 @@ function experiment(ctx) {
   if (!/not a projection/i.test(section('why'))) F('HYPOTHETICAL', 'the payoff sketch is not labelled "not a projection"');
   if (!/Floor/.test(section('scoreboard'))) F('STRUCTURE', 'the scoreboard does not draw the floor');
 
-  /* ---------- 3. Demo data is labelled demo everywhere it appears --------- */
-  /* Charter launch gate, enforced here rather than left to a checklist. */
+  /* ---------- 3. No demo data (operator, 2026-12-16: the record is the live Discord feed) */
   const H = X.history || {};
-  const rec = (stripped.match(/<section[^>]*id="record"[\s\S]*?<\/section>/i) || [''])[0];
-  const tiles = [...rec.matchAll(/<dt class="xh__k">([\s\S]*?)<\/dt>/g)].map(m => m[1]);
-  if (tiles.length !== 4) F('DEMO', `expected four demo tiles in the record section, found ${tiles.length}`);
-  for (const t of tiles) if (!/^Demo\b/.test(t)) F('DEMO', `a record tile is not labelled demo: "${t.replace(/<[^>]+>/g, '').trim()}"`);
-  const cap = (rec.match(/<figcaption class="xs xs-plot__cap"[^>]*>([\s\S]*?)<\/figcaption>/) || [, ''])[1];
-  if (!/^Demo account/.test(cap)) F('DEMO', 'the cumulative plot\'s caption does not begin "Demo account"');
-  if (!/Demo account/.test(section('record').slice(0, 400))) F('DEMO', 'the record section does not open by saying the data is from a demo account');
-  if (!/class="badge x7__demo"/.test(rec)) F('DEMO', 'the demo badge above the tiles is missing');
-  if (!/demo trades is not proof/i.test(section('record'))) F('DEMO', 'the sample caveat ("… demo trades is not proof") is missing');
-  /* The demo figures may appear only in the record section and the disclosure that describes them. */
-  for (const id of ['top', 'scoreboard', 'odds', 'why', 'rules', 'kill', 'log', 'follow', 'not'])
-    if (new RegExp(`${String(H.winRatePct).replace('.', '\\.')}\\s?%|\\b${String(H.profitFactor).replace('.', '\\.')}\\b`).test(section(id)))
-      F('DEMO', `a demo figure (${H.winRatePct}% or ${H.profitFactor}) appears in #${id}, outside the labelled demo section`);
-  if (!new RegExp(`\\b${H.trades}\\b`).test(section('record'))) F('FIGURE-DRIFT', `the record section does not state ${H.trades} closed alerts (figures.json)`);
-  if (!new RegExp(`${String(H.winRatePct).replace('.', '\\.')}\\s?%`).test(section('record'))) F('FIGURE-DRIFT', `the record section does not state the ${H.winRatePct}% win rate (figures.json)`);
-  if ((H.overLimit || {}).count && !/were not sized under the experiment.s rules/i.test(section('record')))
-    F('DEMO', `${H.overLimit.count} demo alerts exceed the per-trade limit, but the record section does not say the demo data was not sized under the rules`);
+  if (/\bdemo\b/i.test(allCopy)) F('SCOPE', 'the page mentions demo data — removed at the operator\'s instruction; the record is the live Discord feed');
+  if (/options_trades\.json|demo-dashboard|admin-options/i.test(htmlRaw)) F('SCOPE', 'demo dashboard remnants on the page');
   if (/\[MISSING VALUE|MISSING CHART/.test(htmlRaw)) F('STRUCTURE', 'a build-time value or chart failed to resolve');
 
   /* Operator, 2026-11-10: no reference to the futures edge on this page for now. */
@@ -538,17 +520,7 @@ function experiment(ctx) {
   /* Operator, 2026-11-26: no sign-up of any kind. */
   if (/Alpha portal/i.test(allCopy)) F('SCOPE', 'the Alpha portal is mentioned — following needs no sign-up');
 
-  /* ---------- 4. The dashboard reference ---------------------------------- */
-  const dash = (X.dashboard || '').replace(/^https?:\/\//, '');
-  const dashLinks = [...stripped.matchAll(new RegExp(`<a\\b[^>]*href="[^"]*${dash.replace(/[.]/g, '\\.')}"[^>]*>`, 'gi'))];
-  if (dashLinks.length < 3) F('DASHBOARD', `the options dashboard is linked ${dashLinks.length}× — it is the page's historical reference (hero rail, scoreboard, record card, footer)`);
-  for (const a of dashLinks) {
-    if (/class="[^"]*\bbtn\b/.test(a[0])) F('DASHBOARD', `dashboard linked as a button — it must never compete with the Discord button: ${a[0].slice(0, 90)}`);
-    if (/target="_blank"/.test(a[0]) && !/rel="[^"]*noopener/.test(a[0])) F('DASHBOARD', `dashboard link missing rel="noopener": ${a[0].slice(0, 80)}`);
-  }
-  if (X.dashboard.startsWith('#') && !new RegExp(`id="${X.dashboard.slice(1)}"`).test(stripped)) F('DASHBOARD', `the dashboard anchor ${X.dashboard} is not on the page`);
-  if (!/<aside class="x7__ref"/.test(stripped)) F('DASHBOARD', 'the reference card is missing from the record section');
-  if (!/keeps counting/i.test(section('record'))) F('DASHBOARD', 'the reference card lacks the snapshot framing (page = dated snapshot, dashboard = live)');
+  /* ---------- 4. No external dashboard ---------------------------------- */
   if (/accelerator\.ekantikcapital\.com\/experiment\.html/.test(stripped)) F('DASHBOARD', 'the ES-futures dashboard is linked from this page');
 
   /* ---------- 5. One action: open the Discord channel --------------------- */
@@ -589,12 +561,6 @@ function experiment(ctx) {
     G('PUBLISH', `the rules must be published before the first trade on ${ch.startDate}. This page is that publication; it goes live only on the operator's go-ahead.`);
   if (!(X.charterAmendment || {}).done)
     G('CHARTER', X.charterAmendment._gate);
-  if ((d.duplicated || []).length)
-    G('JOURNAL', `the demo journal repeats ${d.duplicated.join(', ')}, so the dashboard shows ${H.dashboardCounts.trades} fills where this page states ${H.trades}. The page explains the difference; the fix is to remove the duplicate rows at source.`);
-  if ((d.undated || []).length || (d.riskless || []).length)
-    G('JOURNAL', `demo journal rows without a date (${(d.undated || []).join(', ') || 'none'}) or without a logged risk (${(d.riskless || []).join(', ') || 'none'}). From ${ch.startDate} an undated row cannot be placed on the live account's timeline and will be left off the scoreboard.`);
-  if (!(X.dashboardBase || {}).aligned)
-    W('DASHBOARD', `the dashboard is denominated $${X.dashboardBase.startUsd} → $${X.dashboardBase.targetUsd} and calls the record a model portfolio; the page says "demo" and explains the base beside the reference card.`);
 }
 
 const PROFILES = { program, experiment };

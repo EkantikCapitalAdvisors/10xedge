@@ -119,8 +119,8 @@
   },
   "experiment": {
     "_comment": "The ROOT page: Ekantik Ascent, 10x as fast as possible. Sources: the charter dated 2026-11-09, the operator's SET answers of 2026-11-11, and the operator's changes of 2026-11-26 (as fast as possible, 1-3 years, start 2027-01-01, no sign-up). history and run are written by refresh-experiment.mjs; everything else here is an operator input.",
-    "source": "data/options_trades.json",
-    "dashboard": "#demo-account",
+    "source": "_data/options_trades.json",
+    "dashboard": "",
     "instruments": "SPX 0DTE options and single-stock options with 7-10 days to expiry (operator, 2026-11-10)",
     "challenge": {
       "startUsd": 5000,

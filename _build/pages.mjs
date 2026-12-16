@@ -14,7 +14,7 @@ export const PAGES = [
     outHtml: 'index.html', outCss: 'experiment.css',
     base: '',
     charts: experimentCharts,
-    requiredIds: ['top', 'scoreboard', 'odds', 'why', 'rules', 'kill', 'log', 'record', 'follow', 'not', 'disclosures'],
+    requiredIds: ['top', 'scoreboard', 'odds', 'why', 'rules', 'kill', 'log', 'follow', 'not', 'disclosures'],
     allowHosts: new RegExp(`${HOSTS}|script\\.google\\.com`),
   },
   {
