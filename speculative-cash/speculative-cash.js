@@ -1,8 +1,12 @@
 /* 10x Speculative Cash — live results: dollars won/lost, by day, week or month.
+   Loss limits: $500 per day (from the day's open); the weekly and monthly limits are
+   measured from PRINCIPAL ($10,000 by default), not from each period's result or from a
+   peak: the week stops if the account closes $1,000 below principal, the month $2,000.
    Reads spec-cash-performance.json (written by admin-performance.html).
    If window.SPEC_CASH_DATA is set, it is used instead (standalone previews). */
 {
   const CAPS = { day: 500, week: 1000, month: 2000 };
+  let PRINCIPAL = 10000;
   const UNIT = { day: 'day', week: 'week', month: 'month' };
   const $ = (id) => document.getElementById(id);
   const fmt = (x) => (x < 0 ? '−$' : '+$') + Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -22,7 +26,11 @@
       .map(d => ({ date: d.date, pnl: Number(d.pnl), trades: Math.max(0, parseInt(d.trades, 10) || 0) }))
       .sort((a, b) => a.date.localeCompare(b.date));
     const updated = /^\d{4}-\d\d-\d\d$/.test(data && data.updated) ? data.updated : '';
-    return { days, updated };
+    const principal = Number(data && data.principal) > 0 ? Number(data.principal) : 10000;
+    /* Account balance at each day's close, from the first published day. */
+    let bal = principal;
+    for (const d of days) { bal += d.pnl; d.close = bal; }
+    return { days, updated, principal };
   }
 
   /* Rows for the current view: one per day, week (Mon-start) or month. */
@@ -35,7 +43,8 @@
       const ds = m[k], pnl = ds.reduce((s, d) => s + d.pnl, 0), trades = ds.reduce((s, d) => s + d.trades, 0);
       const label = view === 'week' ? 'Week of ' + shortLabel(k) : monthLabel(k);
       const span = view === 'week' ? shortLabel(ds[0].date) + '–' + shortLabel(ds[ds.length - 1].date) + ' · ' : '';
-      return { key: k, label, sub: span + plural(ds.length, 'trading day') + ' · ' + plural(trades, 'trade'), pnl, days: ds };
+      const low = Math.min(...ds.map(d => d.close));
+      return { key: k, label, sub: span + plural(ds.length, 'trading day') + ' · ' + plural(trades, 'trade') + ' · lowest close ' + money(Math.round(low)), pnl, low, days: ds };
     });
   }
 
@@ -58,30 +67,40 @@
     ];
     $('perf-stats').innerHTML = stats.map(([k, v, c]) =>
       '<div class="metric"><div class="k">' + k + '</div><div class="v ' + c + '">' + v + '</div></div>').join('');
-    $('perf-legend').textContent = 'dashed line = the ' + money(cap) + ' ' + (state.view === 'day' ? 'daily' : state.view + 'ly') + ' loss cap';
+    const isDay = state.view === 'day', floor = PRINCIPAL - cap;
+    document.querySelector('.perf-key--cap').hidden = !isDay;
+    $('perf-legend').textContent = isDay
+      ? 'dashed line = the $500 daily loss cap'
+      : 'The ' + unit + 'ly limit is measured from the ' + money(PRINCIPAL) + ' principal: trading stops for the ' + unit + ' if the account closes at or below ' + money(floor) + '. Bars show each ' + unit + '\'s own result.';
 
-    const max = Math.max(cap, ...rows.map(r => Math.abs(r.pnl)));
+    const max = Math.max(isDay ? cap : 0, ...rows.map(r => Math.abs(r.pnl))) || 1;
     const capPos = 50 - (cap / max) * 50;
     $('perf-bars').innerHTML = rows.map(r => {
-      const over = r.pnl < -cap;
+      const over = isDay ? r.pnl < -cap : r.low <= floor;
       return '<div class="perf-row' + (over ? ' perf-row--over' : '') + '">' +
         '<div class="perf-date">' + r.label + '<span>' + r.sub + '</span></div>' +
-        '<div class="perf-track"><span class="perf-cap" style="left:' + capPos + '%"></span>' +
+        '<div class="perf-track">' + (isDay ? '<span class="perf-cap" style="left:' + capPos + '%"></span>' : '') +
         '<span class="perf-bar ' + (r.pnl >= 0 ? 'win' : 'loss') + '" style="' + (r.pnl >= 0 ? 'left' : 'right') + ':50%;width:' + (Math.abs(r.pnl) / max * 50) + '%"></span></div>' +
         '<div class="perf-amt ' + (r.pnl >= 0 ? 'good' : 'bad') + '">' + fmt(r.pnl) + '</div>' +
-        (over ? '<div class="perf-flag">Over the ' + money(cap) + ' ' + unit + 'ly cap by $' + (-(r.pnl + cap)).toFixed(2) + '</div>' : '') +
+        (over ? '<div class="perf-flag">' + (isDay
+          ? 'Over the ' + money(cap) + ' daily cap by $' + (-(r.pnl + cap)).toFixed(2)
+          : 'Account closed at ' + money(Math.round(r.low)) + ' — at or below the ' + money(floor) + ' ' + unit + 'ly limit (' + money(cap) + ' below principal)') + '</div>' : '') +
         '</div>';
     }).join('').replace(/dayly/g, 'daily');
 
-    const count = (view) => { const rs = rowsFor(days, view); return [rs.filter(r => r.pnl < -CAPS[view]).length, rs.length]; };
-    const check = (name, view, noun) => { const [n, t] = count(view);
-      return '<div class="perf-check ' + (n ? 'bad' : 'ok') + '"><b>' + name + ' cap (' + money(CAPS[view]) + ')</b>' +
-        (n ? ' — exceeded in ' + n + ' of ' + plural(t, noun) : ' — held in all ' + plural(t, noun)) + '</div>'; };
-    $('perf-caps').innerHTML = check('Daily', 'day', 'day') + check('Weekly', 'week', 'week') + check('Monthly', 'month', 'month');
+    const daysOver = rowsFor(days, 'day').filter(r => r.pnl < -CAPS.day).length;
+    const low = Math.min(...days.map(d => d.close));
+    const floorCheck = (name, view) => { const f = PRINCIPAL - CAPS[view], rs = rowsFor(days, view), n = rs.filter(r => r.low <= f).length;
+      return '<div class="perf-check ' + (n ? 'bad' : 'ok') + '"><b>' + name + ' limit (' + money(CAPS[view]) + ' below principal = ' + money(f) + ')</b>' +
+        (n ? ' — reached in ' + n + ' of ' + plural(rs.length, view) : ' — not reached in ' + plural(rs.length, view)) + '</div>'; };
+    $('perf-caps').innerHTML =
+      '<div class="perf-check ' + (daysOver ? 'bad' : 'ok') + '"><b>Daily cap ($500)</b>' + (daysOver ? ' — exceeded in ' + daysOver + ' of ' + plural(days.length, 'day') : ' — held in all ' + plural(days.length, 'day')) + '</div>' +
+      floorCheck('Weekly', 'week') + floorCheck('Monthly', 'month') +
+      '<div class="perf-check"><b>Principal ' + money(PRINCIPAL) + '</b> — lowest daily close ' + money(Math.round(low)) + ', latest ' + money(Math.round(days[days.length - 1].close)) + '</div>';
   }
 
-  function start({ days, updated }) {
-    all = days;
+  function start({ days, updated, principal }) {
+    all = days; PRINCIPAL = principal;
     if (updated) $('perf-updated').textContent = 'Last updated ' + dayLabel(updated) + '.';
     const months = [...new Set(all.map(d => d.date.slice(0, 7)))].sort().reverse();
     $('perf-period').innerHTML = '<option value="all">All time</option>' +

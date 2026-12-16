@@ -1,6 +1,7 @@
 {
   "updated": "2026-12-15",
   "source": "Tradovate orders export",
+  "principal": 10000,
   "days": [
     {
       "date": "2026-12-01",

@@ -34,13 +34,13 @@
   <div class="container">
     <span class="tagline">Radical transparency, starting with the risk</span>
     <h1 style="margin-top:14px">A leveraged, all-in futures play.<br><em>Said plainly, before anything else.</em></h1>
-    <p class="lead">10x Speculative Cash puts a small account — <b>$5,000 minimum</b> — fully to work in S&amp;P 500
+    <p class="lead">10x Speculative Cash puts a small account — <b>$10,000 minimum</b> — fully to work in S&amp;P 500
       futures, copy-traded from our master account, under hard loss caps. It is built for speed, not safety. Most
       firms bury that sentence in a footnote. We are leading with it.</p>
     <div class="chips">
       <div class="pill"><b>Max loss / day:</b> $500</div>
-      <div class="pill"><b>Max loss / week:</b> $1,000</div>
-      <div class="pill"><b>Max loss / month:</b> $2,000</div>
+      <div class="pill"><b>Max loss / week:</b> $1,000 of principal</div>
+      <div class="pill"><b>Max loss / month:</b> $2,000 of principal</div>
     </div>
     <p class="small muted" style="margin-top:16px">Status: <b>not currently offered.</b> See §08 for the regulatory path.</p>
   </div>
@@ -55,7 +55,7 @@
       <div class="card ring"><div class="num">1</div><div><h3>It is futures</h3><p class="muted small">E-mini (ES) and Micro E-mini (MES) S&amp;P 500 futures. Leveraged instruments by design — a small deposit controls a large position.</p></div></div>
       <div class="card ring"><div class="num">2</div><div><h3>It is all-in</h3><p class="muted small">The whole account is risk capital. There is no reserve sitting safely on the side. Nothing here is held back as a floor.</p></div></div>
       <div class="card ring"><div class="num">3</div><div><h3>It is copy-traded</h3><p class="muted small">Your account, at your broker, mirrors every trade placed in our master account. You see each fill as it happens.</p></div></div>
-      <div class="card ring"><div class="num">4</div><div><h3>It is capped — not safe</h3><p class="muted small">Hard limits of $500 a day, $1,000 a week and $2,000 a month slow losses down. They do not stop them from adding up.</p></div></div>
+      <div class="card ring"><div class="num">4</div><div><h3>It is capped — not safe</h3><p class="muted small">Trading stops at $500 lost in a day, and for the week or month once the account is $1,000 or $2,000 below the $10,000 principal. Profits above principal are not protected, and fast markets can blow through any stop.</p></div></div>
     </div>
   </div>
 </section>
@@ -64,14 +64,14 @@
 <section class="sec">
   <div class="container">
     <span class="sec-eyebrow">02 · The Leverage, Spelled Out</span>
-    <h2>How much market a $5,000 account controls.</h2>
+    <h2>How much market a $10,000 account controls.</h2>
     <p class="lead">This is the number most leveraged products never show you. One futures contract controls the full
       value of the index behind it — far more than the cash in the account.</p>
     <div class="tbl-scroll" style="margin-top:18px"><table class="rules">
-      <thead><tr><th>Contract</th><th>Value per point</th><th>Market controlled*</th><th>vs. a $5,000 account</th><th>Move that hits the $500 daily cap</th></tr></thead>
+      <thead><tr><th>Contract</th><th>Value per point</th><th>Market controlled*</th><th>vs. a $10,000 account</th><th>Move that hits the $500 daily cap</th></tr></thead>
       <tbody>
-        <tr><td>1 Micro E-mini (MES)</td><td class="mono">$5</td><td class="mono">≈ $38,000</td><td class="mono"><b>≈ 7.6× leverage</b></td><td class="mono">100 points against you</td></tr>
-        <tr><td>1 E-mini (ES)</td><td class="mono">$50</td><td class="mono">≈ $380,000</td><td class="mono"><b>≈ 76× leverage</b></td><td class="mono">10 points against you</td></tr>
+        <tr><td>1 Micro E-mini (MES)</td><td class="mono">$5</td><td class="mono">≈ $38,000</td><td class="mono"><b>≈ 3.8× leverage</b></td><td class="mono">100 points against you</td></tr>
+        <tr><td>1 E-mini (ES)</td><td class="mono">$50</td><td class="mono">≈ $380,000</td><td class="mono"><b>≈ 38× leverage</b></td><td class="mono">10 points against you</td></tr>
       </tbody>
     </table></div>
     <p class="muted small" style="margin-top:10px">*Illustrative, at an S&amp;P 500 level near 7,600. Ten ES points is
@@ -85,33 +85,48 @@
   <div class="container">
     <span class="sec-eyebrow">03 · The Loss Caps</span>
     <h2>What the caps do — and what they don't.</h2>
+    <p class="muted" style="margin-top:10px">The daily cap counts the day's own losses. The weekly and monthly limits are
+      different: they are measured from <b>principal</b> &mdash; the $10,000 put in &mdash; not from the account's high point
+      and not from each week's result.</p>
     <div class="cap-grid" style="margin-top:20px">
-      <div class="cap-card"><div class="cap-k">Worst day</div><div class="cap-v mono">−$500</div><div class="cap-pct">10% of $5,000</div><p class="muted small">Trading stops for the day once hit.</p></div>
-      <div class="cap-card"><div class="cap-k">Worst week</div><div class="cap-v mono">−$1,000</div><div class="cap-pct">20% of $5,000</div><p class="muted small">Two maxed-out days end the week.</p></div>
-      <div class="cap-card"><div class="cap-k">Worst month</div><div class="cap-v mono">−$2,000</div><div class="cap-pct">40% of $5,000</div><p class="muted small">Two maxed-out weeks end the month.</p></div>
+      <div class="cap-card"><div class="cap-k">Daily cap</div><div class="cap-v mono">−$500</div><div class="cap-pct">5% of $10,000 · counted from the day's open</div><p class="muted small">Trading stops for the day once hit.</p></div>
+      <div class="cap-card"><div class="cap-k">Weekly limit</div><div class="cap-v mono">$9,000</div><div class="cap-pct">$1,000 below principal (−10%)</div><p class="muted small">If the account closes at or below $9,000, trading stops for the rest of the week.</p></div>
+      <div class="cap-card"><div class="cap-k">Monthly limit</div><div class="cap-v mono">$8,000</div><div class="cap-pct">$2,000 below principal (−20%)</div><p class="muted small">At or below $8,000, trading stops for the month, and does not resume without a written review.</p></div>
     </div>
 
-    <h3 style="margin-top:34px">The fastest path to zero, if everything goes wrong</h3>
-    <p class="muted">The caps limit <em>speed</em>, not the <em>total</em>. If every month hits its cap, a $5,000 account
-      is gone in under three months:</p>
-    <svg class="floorviz" viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Worst-case account balance: 5,000 dollars at start, 3,000 after month one, 1,000 after month two, zero during month three">
-      <line x1="70" y1="200" x2="720" y2="200" stroke="#1B2A4A" stroke-width="1.5"/>
-      <g font-family="'JetBrains Mono',monospace" font-size="12" fill="#5a6478" text-anchor="middle">
-        <text x="160" y="222">Start</text><text x="320" y="222">After month 1</text><text x="480" y="222">After month 2</text><text x="640" y="222">During month 3</text>
+    <h3 style="margin-top:34px">What &ldquo;from principal&rdquo; protects &mdash; and what it doesn't</h3>
+    <p class="muted">It protects the money you put in: by rule, trading stops before the account falls more than
+      $2,000 below $10,000. It does <b>not</b> protect profits. An account that has grown to $15,000 can fall all the way
+      back to $9,000 &mdash; a $6,000 drop &mdash; before the weekly limit is reached:</p>
+    <svg class="floorviz" viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration: an account rises from 10,000 to 15,000 dollars, then falls 6,000 dollars to 9,000 before the weekly limit at 9,000 stops trading. The monthly limit sits at 8,000.">
+      <g font-family="'JetBrains Mono',monospace" font-size="12">
+        <line x1="70" y1="160" x2="720" y2="160" stroke="#1B2A4A" stroke-width="1.5"/>
+        <text x="64" y="164" text-anchor="end" fill="#1B2A4A">$10k</text>
+        <text x="716" y="152" text-anchor="end" fill="#1B2A4A">principal</text>
+        <line x1="70" y1="190" x2="720" y2="190" stroke="#c0564f" stroke-width="1.5" stroke-dasharray="6 5"/>
+        <text x="64" y="194" text-anchor="end" fill="#c0564f">$9k</text>
+        <text x="716" y="184" text-anchor="end" fill="#c0564f">weekly limit</text>
+        <line x1="70" y1="220" x2="720" y2="220" stroke="#c0564f" stroke-width="1.5" stroke-dasharray="2 4"/>
+        <text x="64" y="224" text-anchor="end" fill="#c0564f">$8k</text>
+        <text x="716" y="214" text-anchor="end" fill="#c0564f">monthly limit</text>
+        <text x="64" y="74" text-anchor="end" fill="#5a6478">$15k</text>
+        <line x1="70" y1="70" x2="720" y2="70" stroke="#5a6478" stroke-width="1" stroke-dasharray="1 5"/>
       </g>
-      <rect x="120" y="40"  width="80" height="160" rx="4" fill="#1B2A4A"/>
-      <rect x="280" y="104" width="80" height="96"  rx="4" fill="#27406b"/>
-      <rect x="440" y="168" width="80" height="32"  rx="4" fill="#c0564f"/>
-      <rect x="600" y="198" width="80" height="2"   rx="1" fill="#c0564f"/>
-      <g font-family="'JetBrains Mono',monospace" font-size="13" font-weight="700" text-anchor="middle">
-        <text x="160" y="32" fill="#1B2A4A">$5,000</text><text x="320" y="96" fill="#1B2A4A">$3,000</text>
-        <text x="480" y="160" fill="#c0564f">$1,000</text><text x="640" y="190" fill="#c0564f">$0</text>
+      <polyline fill="none" stroke="#1B2A4A" stroke-width="2.5" stroke-linejoin="round"
+        points="80,160 140,148 200,128 260,118 320,96 380,70 430,92 480,118 530,140 580,166 620,190"/>
+      <circle cx="620" cy="190" r="6" fill="#c0564f"/>
+      <line x1="400" y1="28" x2="400" y2="190" stroke="#c0564f" stroke-width="1"/>
+      <g font-family="'JetBrains Mono',monospace" font-size="12" fill="#c0564f" font-weight="700">
+        <text x="410" y="38">−$6,000 from the high,</text>
+        <text x="410" y="54">no weekly limit yet</text>
       </g>
+      <text x="620" y="252" font-family="'JetBrains Mono',monospace" font-size="12" fill="#c0564f" text-anchor="middle">week stops here</text>
     </svg>
+    <p class="muted small" style="margin-top:8px">Illustration only &mdash; not a forecast or a result.</p>
     <div class="downside" style="margin-top:16px">
       <h3>And the caps are not airtight.</h3>
       <p class="small" style="margin:0">A cap is an instruction to exit, not a promise of the exit price. In a gap or a
-        halt, futures can move past a stop before it fills, so a single bad day can exceed $500 — and losses can exceed
+        halt, futures can move past a stop before it fills, so a single bad day can exceed $500, the account can close below a limit, and losses can exceed
         the money in the account.</p>
     </div>
   </div>
@@ -173,8 +188,8 @@
       <thead><tr><th>Trigger</th><th>Automatic response</th></tr></thead>
       <tbody>
         <tr><td class="mono">Daily loss reaches $500</td><td>Flat for the rest of the day. No re-entry.</td></tr>
-        <tr><td class="mono">Weekly loss reaches $1,000</td><td>Flat for the rest of the week.</td></tr>
-        <tr><td class="mono">Monthly loss reaches $2,000</td><td>Flat for the rest of the month, plus a written review before trading resumes.</td></tr>
+        <tr><td class="mono">Account closes $1,000 below principal ($9,000)</td><td>Flat for the rest of the week.</td></tr>
+        <tr><td class="mono">Account closes $2,000 below principal ($8,000)</td><td>Flat for the rest of the month, plus a written review before trading resumes.</td></tr>
         <tr><td class="mono">Edge tripwire — rolling 100-trade expectancy below $0</td><td>New trading stops. Research-only until the edge is re-proven.</td></tr>
         <tr><td class="mono">Operator tripwire — a rule broken or changed without sign-off</td><td>Reduced size or full stand-down; every rule change countersigned by an independent witness (Manish Dharod).</td></tr>
       </tbody>
@@ -193,8 +208,9 @@
       <div class="card"><div class="who">If we're right</div><h3>The edge is real</h3><p class="muted small">Leverage
         compounds a working edge quickly. That speed is the entire point of a speculative, all-in account.</p></div>
       <div class="card card--warn"><div class="who">If we're wrong</div><h3>The edge is not real</h3><p class="muted small">The
-        tripwires stop trading, but only after losses have happened. On a $5,000 all-in account, “a capped drawdown”
-        can still mean losing a large part — or all — of it. Leverage works just as fast in reverse.</p></div>
+        tripwires stop trading, but only after losses have happened. On a $10,000 all-in account the rules stop trading
+        at $8,000 — but every profit made along the way can be given back first, and a gap or halt can push losses past
+        any limit. Leverage works just as fast in reverse.</p></div>
     </div>
     <p class="muted small" style="margin-top:14px">The asymmetry here is smaller than in a buffered account. That is the
       trade-off you accept for speed.</p>
@@ -227,10 +243,10 @@
     <h2>For a small slice of money. Never for money you need.</h2>
     <div class="grid-2" style="margin-top:22px">
       <div class="card"><h3>It may fit if</h3><ul class="fit-list">
-        <li>The $5,000 is money you could lose completely without changing your life.</li>
+        <li>The $10,000 is money you could lose completely without changing your life.</li>
         <li>You understand futures, margin and leverage — or will learn before starting.</li>
         <li>You want speed and accept the volatility that comes with it.</li>
-        <li>You can watch a −40% month without overriding the rules.</li>
+        <li>You can watch $2,000 of principal, or every profit above it, disappear without overriding the rules.</li>
       </ul></div>
       <div class="card card--warn"><h3>It is not for you if</h3><ul class="fit-list fit-list--no">
         <li>The money is retirement savings, an emergency fund, or borrowed.</li>
@@ -249,7 +265,7 @@
     <h2>Five sentences we ask every participant to agree with.</h2>
     <ol class="ack">
       <li>I understand this is a leveraged futures strategy and that I can lose my entire account.</li>
-      <li>I understand the $500 / $1,000 / $2,000 caps slow losses but do not prevent them, and can be exceeded in fast markets.</li>
+      <li>I understand the $500 daily cap and the $1,000 / $2,000 limits below principal stop trading but do not protect profits, and can be exceeded in fast markets.</li>
       <li>I understand that test results are not live results, and that the edge may weaken or disappear.</li>
       <li>I am using only money I can afford to lose completely.</li>
       <li>I understand this is not currently offered, and nothing here is an offer or a solicitation.</li>
@@ -268,10 +284,10 @@
         <label class="iform__f" for="f-amount"><span>Amount you are considering</span>
           <select id="f-amount" name="amount" required>
             <option value="">Choose one</option>
-            <option>$5,000 (the minimum)</option>
-            <option>$5,000 – $10,000</option>
+            <option>$10,000 (the minimum)</option>
             <option>$10,000 – $25,000</option>
-            <option>More than $25,000</option>
+            <option>$25,000 – $50,000</option>
+            <option>More than $50,000</option>
           </select></label>
         <label class="iform__f" for="f-exp"><span>Experience with futures <em>(optional)</em></span>
           <select id="f-exp" name="futures_experience">
@@ -302,8 +318,8 @@
     <p><b>Risk of loss.</b> Trading futures involves a substantial risk of loss and is not suitable for every investor.
       Futures are leveraged: a small market move can produce a loss larger than the amount deposited. You can lose
       money, and losses can exceed the amount initially committed. Only risk capital should be used.</p>
-    <p><b>Loss caps.</b> The daily, weekly and monthly limits describe risk-management rules, not hard maximum
-      losses. Gaps, halts, slippage and technology failures can cause losses beyond them.</p>
+    <p><b>Loss caps.</b> The daily cap and the weekly and monthly limits (measured from the $10,000 principal, not
+      from the account's high) describe risk-management rules, not hard maximum losses. They do not protect profits. Gaps, halts, slippage and technology failures can cause losses beyond them.</p>
     <p><b>Testing and hypothetical results.</b> Statements about testing describe simulated or historical analysis.
       Hypothetical results have inherent limitations, are prepared with hindsight, involve no financial risk, and
       cannot account for all market factors. No representation is made that any account will or is likely to achieve

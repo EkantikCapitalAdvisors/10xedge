@@ -134,7 +134,7 @@
   }
 
   $('download').addEventListener('click', () => {
-    const body = JSON.stringify({ updated: today(), source: 'Tradovate orders export', days: result }, null, 2) + '\n';
+    const body = JSON.stringify({ updated: today(), source: 'Tradovate orders export', principal: 10000, days: result }, null, 2) + '\n';
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([body], { type: 'application/json' }));
     a.download = 'spec-cash-performance.json';
