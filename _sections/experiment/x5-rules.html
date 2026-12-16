@@ -2,16 +2,16 @@
   <div class="wrap">
 
     <header class="sec-head">
-      <p class="eyebrow" data-reveal>THE RULES</p>
-      <h2 class="sec-title" id="rules-title" data-reveal style="--d:80ms">Fixed before the first trade.</h2>
-      <p class="lede" data-reveal style="--d:160ms">These are the whole rulebook. They do not change while the experiment runs, and the same rules apply on a winning week as on a losing one.</p>
+      <p class="eyebrow" data-reveal>THE GUIDELINES</p>
+      <h2 class="sec-title" id="rules-title" data-reveal style="--d:80ms">Published before the first trade.</h2>
+      <p class="lede" data-reveal style="--d:160ms">These are guidelines, not hard rules. They are published before the first trade and applied at the founder&rsquo;s discretion.</p>
     </header>
 
     <div class="xtbl-wrap x5__tbl" data-reveal>
       <table class="xtbl xtbl--kv">
-        <caption class="sr-only">The rules of the experiment.</caption>
+        <caption class="sr-only">The guidelines of the experiment.</caption>
         <thead>
-          <tr><th scope="col">Rule</th><th scope="col">Value</th></tr>
+          <tr><th scope="col">Guideline</th><th scope="col">Value</th></tr>
         </thead>
         <tbody>
           <tr>
@@ -39,16 +39,16 @@
             <td data-k="Value"><span class="num--rule">{{rule.month}}</span> below starting capital: at <span class="num--rule">{{rule.monthAt}}</span>, trading stops for the rest of the month, and a written review is posted before it resumes.</td>
           </tr>
           <tr>
-            <th scope="row">Rule changes</th>
-            <td data-k="Value">None mid-experiment. Any amendment is published and countersigned before it takes effect.</td>
+            <th scope="row">Discretion</th>
+            <td data-k="Value">These are guidelines. The founder may apply, adjust or override them at any time.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <p class="note x5__sum" data-reveal><strong>How the limits are counted.</strong> Each limit is measured from the <span class="num--rule">{{start.usd}}</span> starting capital, not from the day&rsquo;s or week&rsquo;s high. Gains are a cushion: an account that has grown to <span class="num--rule">$8,000</span> can fall back to <span class="num--rule">{{rule.dayAt}}</span> before the daily limit applies. The limits are about the money put in, not the profits. A long option can lose no more than its premium, but a fast move can still carry a day past its limit before trading stops. Nothing is withdrawn, so every gain stays in the account and compounds. These three limits are the only risk rules, and there is no end date.</p>
+    <p class="note x5__sum" data-reveal><strong>How the limits are counted.</strong> Each limit is measured from the <span class="num--rule">{{start.usd}}</span> starting capital, not from the day&rsquo;s or week&rsquo;s high. Gains are a cushion: an account that has grown to <span class="num--rule">$8,000</span> can fall back to <span class="num--rule">{{rule.dayAt}}</span> before the daily limit applies. The limits are about the money put in, not the profits. A long option can lose no more than its premium, but a fast move can still carry a day past its limit before trading stops. Nothing is withdrawn, so every gain stays in the account and compounds. These three limits are the only risk guidelines, and there is no end date.</p>
 
-    <p class="note x5__draft" data-reveal><strong>Published before the first trade.</strong> These rules appear here before the first trade on {{start.date}}, and they hold for as long as the experiment runs.</p>
+    <p class="note x5__draft" data-reveal><strong>Published before the first trade.</strong> These guidelines appear here before the first trade on {{start.date}}. They are applied at the founder&rsquo;s discretion for as long as the experiment runs.</p>
 
   </div>
 </section>

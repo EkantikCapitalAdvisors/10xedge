@@ -36,8 +36,8 @@ document.documentElement.classList.remove('no-js');
     <a class="nav__mark" href="#top">Ekantik Ascent<span class="sub">Compounding as fast as possible</span></a>
     <nav class="nav__links" aria-label="Sections of this page">
       <a href="#scoreboard">Scoreboard</a>
-      <a href="#rules">Rules</a>
-      <a href="#kill">What stops it</a>
+      <a href="#rules">Guidelines</a>
+      <a href="#kill">Loss limits</a>
       <a href="#log">Public log</a>
       <a href="speculative-cash/">Speculative Cash</a>
     </nav>
@@ -61,14 +61,14 @@ document.documentElement.classList.remove('no-js');
     <div class="x1__lead">
       <h1 class="display x1__title" id="hero-title">Ekantik Ascent: <em class="accent-em x1__nb">compounding</em> as fast as possible.</h1>
 
-      <p class="lede x1__lede">Ascent trades one live account, starting at <span class="num--rule">$5,000</span> of the founder&rsquo;s own money, under fixed rules published before the first trade. The experiment tests one question: how fast can the design compound an account without breaking its own risk rules? The result is published in full, whatever it is.</p>
+      <p class="lede x1__lede">Ascent trades one live account, starting at <span class="num--rule">$5,000</span> of the founder&rsquo;s own money, under risk guidelines published before the first trade and applied at the founder&rsquo;s discretion. The experiment tests one question: how fast can the design compound an account within its own risk guidelines? The result is published in full, whatever it is.</p>
 
-      <p class="x1__caveat"><strong>There is no end date, and fast compounding may not happen at all.</strong> Trading stops for the day, week or month when a loss limit is hit; the experiment ends only on a rule breach.</p>
+      <p class="x1__caveat"><strong>There is no end date, and fast compounding may not happen at all.</strong> Trading pauses for the day, week or month when a loss limit is reached.</p>
 
       <div class="x1__actions">
         <a class="btn btn--gold x1__cta" href="https://discord.gg/GawjC6ef7t" target="_blank" rel="noopener">Follow it in Discord<span class="sr-only"> (opens in a new tab)</span></a>
         <a class="x1__quiet" href="#rules">
-          <span class="x1__quiet-t">Read the rules</span>
+          <span class="x1__quiet-t">Read the guidelines</span>
           <span class="x1__quiet-a" aria-hidden="true">&rarr;</span>
         </a>
       </div>
@@ -186,15 +186,15 @@ document.documentElement.classList.remove('no-js');
           </tr>
           <tr>
             <th scope="row">A loss limit stops trading for the day, week or month</th>
-            <td data-k="What it shows">The risk rules work as written.</td>
+            <td data-k="What it shows">The loss limits work as intended.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <p class="note x3__hyp" data-reveal><strong>How much a bad stretch can cost.</strong>The limits are measured from the <span class="num--rule">$5,000</span> start: trading pauses for the day at <span class="num--rule">$4,500</span>, for the week at <span class="num--rule">$4,000</span> and for the month at <span class="num--rule">$3,000</span>. By rule, no more than <span class="num--rule">$2,000</span> of the money put in &mdash; 40% &mdash; is lost before trading stops for the month, but profits above the start can be given back in full, and a fast move can carry a loss past a limit. That is arithmetic from the rules below, not a forecast of what will happen.</p>
+    <p class="note x3__hyp" data-reveal><strong>How much a bad stretch can cost.</strong>The limits are measured from the <span class="num--rule">$5,000</span> start: trading pauses for the day at <span class="num--rule">$4,500</span>, for the week at <span class="num--rule">$4,000</span> and for the month at <span class="num--rule">$3,000</span>. Under these guidelines, no more than <span class="num--rule">$2,000</span> of the money put in &mdash; 40% &mdash; is lost before trading stops for the month, but profits above the start can be given back in full, and a fast move can carry a loss past a limit. That is arithmetic from the guidelines below, not a forecast of what will happen.</p>
 
-    <p class="caveat x3__punch" data-reveal>The only failed experiment is one where a rule is broken.</p>
+    <p class="caveat x3__punch" data-reveal>Whatever the result, every trade is on the record.</p>
 
   </div>
 </section>
@@ -297,7 +297,7 @@ document.documentElement.classList.remove('no-js');
 
     <p class="note xq__hyp" data-reveal><strong>Read this as arithmetic, not a forecast.</strong> These are constant rates, applied every year without a losing year, before commissions, fees and taxes. They are not a projection of Ascent or of any account, and Ascent has no live record yet. A rate like <span class="num--rule">100%</span> a year is extremely rare and has seldom been sustained; chasing it means taking large risks, and most attempts lose money. Losses compound too: after a <span class="num--rule">50%</span> loss, it takes a <span class="num--rule">100%</span> gain to get back to the start.</p>
 
-    <p class="caveat xq__punch" data-reveal>That is why Ascent exists: to find out, in public, how fast an account can compound without breaking its own rules.</p>
+    <p class="caveat xq__punch" data-reveal>That is why Ascent exists: to find out, in public, how fast an account can compound within its own risk guidelines.</p>
 
   </div>
 </section>
@@ -336,7 +336,7 @@ document.documentElement.classList.remove('no-js');
         </div>
         <div class="x4__call" data-reveal style="--d:80ms">
           <p class="eyebrow">WHY IT FAILS</p>
-          <p class="body x4__p">Short-dated options are brittle. In a choppy market the premium decays faster than price moves, and losses arrive in clusters. The rules react to realised losses; they do not try to predict the market.</p>
+          <p class="body x4__p">Short-dated options are brittle. In a choppy market the premium decays faster than price moves, and losses arrive in clusters. The loss limits react to realised losses; they do not try to predict the market.</p>
         </div>
       </div>
 
@@ -369,16 +369,16 @@ document.documentElement.classList.remove('no-js');
   <div class="wrap">
 
     <header class="sec-head">
-      <p class="eyebrow" data-reveal>THE RULES</p>
-      <h2 class="sec-title" id="rules-title" data-reveal style="--d:80ms">Fixed before the first trade.</h2>
-      <p class="lede" data-reveal style="--d:160ms">These are the whole rulebook. They do not change while the experiment runs, and the same rules apply on a winning week as on a losing one.</p>
+      <p class="eyebrow" data-reveal>THE GUIDELINES</p>
+      <h2 class="sec-title" id="rules-title" data-reveal style="--d:80ms">Published before the first trade.</h2>
+      <p class="lede" data-reveal style="--d:160ms">These are guidelines, not hard rules. They are published before the first trade and applied at the founder&rsquo;s discretion.</p>
     </header>
 
     <div class="xtbl-wrap x5__tbl" data-reveal>
       <table class="xtbl xtbl--kv">
-        <caption class="sr-only">The rules of the experiment.</caption>
+        <caption class="sr-only">The guidelines of the experiment.</caption>
         <thead>
-          <tr><th scope="col">Rule</th><th scope="col">Value</th></tr>
+          <tr><th scope="col">Guideline</th><th scope="col">Value</th></tr>
         </thead>
         <tbody>
           <tr>
@@ -406,16 +406,16 @@ document.documentElement.classList.remove('no-js');
             <td data-k="Value"><span class="num--rule">$2,000</span> below starting capital: at <span class="num--rule">$3,000</span>, trading stops for the rest of the month, and a written review is posted before it resumes.</td>
           </tr>
           <tr>
-            <th scope="row">Rule changes</th>
-            <td data-k="Value">None mid-experiment. Any amendment is published and countersigned before it takes effect.</td>
+            <th scope="row">Discretion</th>
+            <td data-k="Value">These are guidelines. The founder may apply, adjust or override them at any time.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <p class="note x5__sum" data-reveal><strong>How the limits are counted.</strong> Each limit is measured from the <span class="num--rule">$5,000</span> starting capital, not from the day&rsquo;s or week&rsquo;s high. Gains are a cushion: an account that has grown to <span class="num--rule">$8,000</span> can fall back to <span class="num--rule">$4,500</span> before the daily limit applies. The limits are about the money put in, not the profits. A long option can lose no more than its premium, but a fast move can still carry a day past its limit before trading stops. Nothing is withdrawn, so every gain stays in the account and compounds. These three limits are the only risk rules, and there is no end date.</p>
+    <p class="note x5__sum" data-reveal><strong>How the limits are counted.</strong> Each limit is measured from the <span class="num--rule">$5,000</span> starting capital, not from the day&rsquo;s or week&rsquo;s high. Gains are a cushion: an account that has grown to <span class="num--rule">$8,000</span> can fall back to <span class="num--rule">$4,500</span> before the daily limit applies. The limits are about the money put in, not the profits. A long option can lose no more than its premium, but a fast move can still carry a day past its limit before trading stops. Nothing is withdrawn, so every gain stays in the account and compounds. These three limits are the only risk guidelines, and there is no end date.</p>
 
-    <p class="note x5__draft" data-reveal><strong>Published before the first trade.</strong> These rules appear here before the first trade on 1 January 2027, and they hold for as long as the experiment runs.</p>
+    <p class="note x5__draft" data-reveal><strong>Published before the first trade.</strong> These guidelines appear here before the first trade on 1 January 2027. They are applied at the founder&rsquo;s discretion for as long as the experiment runs.</p>
 
   </div>
 </section>
@@ -423,9 +423,9 @@ document.documentElement.classList.remove('no-js');
   <div class="wrap">
 
     <header class="sec-head">
-      <p class="eyebrow" data-reveal>WHAT STOPS IT</p>
-      <h2 class="sec-title" id="kill-title" data-reveal style="--d:80ms">Three limits pause it. One thing ends it.</h2>
-      <p class="lede" data-reveal style="--d:160ms">Each is published in advance, and none of them asks for an opinion.</p>
+      <p class="eyebrow" data-reveal>LOSS LIMITS</p>
+      <h2 class="sec-title" id="kill-title" data-reveal style="--d:80ms">Three limits pause it.</h2>
+      <p class="lede" data-reveal style="--d:160ms">Each is a guideline, published in advance and applied at the founder&rsquo;s discretion.</p>
     </header>
 
     <ol class="x6__kc" role="list" data-reveal>
@@ -444,26 +444,11 @@ document.documentElement.classList.remove('no-js');
         <h3 class="h3 x6__t">Monthly limit</h3>
         <p class="body x6__r">The account falls to <span class="num--rule">$3,000</span>, <span class="num--rule">$2,000</span> below starting capital. No more trades that month, and a written review is posted before trading resumes.</p>
       </li>
-      <li>
-        <span class="x6__n num--rule">4</span>
-        <h3 class="h3 x6__t">Rule breach</h3>
-        <p class="body x6__r">Any trade outside the rules above. The experiment ends and is reported as a breach, not a result.</p>
-      </li>
     </ol>
 
     <p class="x6__else" data-reveal>Otherwise it keeps running. There is no end date.</p>
 
-    <hr class="rule x6__seam">
-
-    <div class="x6__witness" data-reveal>
-      <div>
-        <p class="eyebrow x6__k">INDEPENDENT WITNESS</p>
-        <h3 class="h3 x6__q">Who checks the operator?</h3>
-      </div>
-      <p class="body x6__b"><strong>Manish Dharod</strong> is the independent witness. <strong>His countersignature of this charter is still pending</strong>, and it is stated here because a rulebook that hides its own gaps is not one.</p>
-    </div>
-
-    <p class="caveat x6__punch" data-reveal>None of the four needs anyone&rsquo;s permission to fire. If the design does not work, this page is where you will see it.</p>
+    <p class="caveat x6__punch" data-reveal>If the design does not work, this page is where you will see it.</p>
 
   </div>
 </section>
@@ -487,7 +472,7 @@ document.documentElement.classList.remove('no-js');
       </div>
       <div class="x7l__i">
         <dt class="eyebrow">Weekly</dt>
-        <dd class="body">One summary with equity, the change from the <span class="num--rule">$5,000</span> start, and the status of each rule.</dd>
+        <dd class="body">One summary with equity, the change from the <span class="num--rule">$5,000</span> start, and the status of each loss limit.</dd>
       </div>
       <div class="x7l__i">
         <dt class="eyebrow">Monthly</dt>
@@ -617,8 +602,8 @@ document.documentElement.classList.remove('no-js');
           <ul class="x10__nav" role="list">
             <li><a href="#scoreboard">Scoreboard</a></li>
             <li><a href="#odds">Honest odds</a></li>
-            <li><a href="#rules">Rules</a></li>
-            <li><a href="#kill">What stops it</a></li>
+            <li><a href="#rules">Guidelines</a></li>
+            <li><a href="#kill">Loss limits</a></li>
             <li><a href="#log">Public log</a></li>
             <li><a href="#record">Historical data</a></li>
             <li><a href="#follow">Follow</a></li>
@@ -639,7 +624,7 @@ document.documentElement.classList.remove('no-js');
       <div class="x10__cols">
         <p class="x10__p"><strong>Not advice.</strong> Ekantik Capital Advisors LLC is a financial publisher, not a registered investment adviser. This page and the Discord channel are general, educational publications. Nothing here is a recommendation to trade, nothing is tailored to any person&rsquo;s circumstances, and nothing is an offer or solicitation to buy or sell any security or investment product.</p>
 
-        <p class="x10__p"><strong>The experiment.</strong> One live account, holding only the founder&rsquo;s own capital, traded from 1 January 2027 under the rules on this page. There is no end date; trading pauses when a daily, weekly or monthly loss limit is hit, and the experiment ends on a rule breach. No outside money is managed, and no investment is offered or solicited. It is not a fund, not an account anyone else can join, and not a managed product.</p>
+        <p class="x10__p"><strong>The experiment.</strong> One live account, holding only the founder&rsquo;s own capital, traded from 1 January 2027 under the guidelines on this page, applied at the founder&rsquo;s discretion. There is no end date; trading pauses when a daily, weekly or monthly loss limit is reached. No outside money is managed, and no investment is offered or solicited. It is not a fund, not an account anyone else can join, and not a managed product.</p>
 
         <p class="x10__p"><strong>Not a promise.</strong> A high compounding rate is the aim of the test, not a promise. &ldquo;As fast as possible&rdquo; is a description of the attempt, not a timetable, and we consider a high rate unlikely. No result is promised or implied, and nothing here sets a goal for any reader&rsquo;s money.</p>
 

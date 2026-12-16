@@ -420,7 +420,7 @@ function experiment(ctx) {
   if (/\$30,000/.test((htmlRaw.match(/<head[\s\S]*?<\/head>/i) || [''])[0])) F('TARGET', '"$30,000" appears in the title or meta description');
 
   /* ---------- 2. The charter's statements --------------------------------- */
-  const ch = X.challenge || {}, ac = X.account || {}, pr = X.protocol || {}, wi = X.witness || {};
+  const ch = X.challenge || {}, ac = X.account || {}, pr = X.protocol || {};
   const REQUIRED = [
     [/one live account/i, 'the declaration: one live account'],
     [/founder.s own money/i, "the declaration: the founder's own money"],
@@ -429,13 +429,11 @@ function experiment(ctx) {
     /* Operator, 2026-12-16: the 10x target is dropped; the aim is a high compounding rate. */
     [/A high rate is the aim, not the expectation/i, 'honest odds: the aim, not the expectation'],
     [/We consider a high rate unlikely/i, 'honest odds: "we consider a high rate unlikely"'],
-    [/The only failed experiment is one where a rule is broken/i, 'honest odds: the only failed experiment'],
     [/No additions, no withdrawals/i, 'rule: no additions, no withdrawals'],
     [/1 January 2027/, 'rule: the start date'],
     [/as fast as possible/i, '"as fast as possible" (operator, 2026-11-26)'],
     [/There is no end date/i, 'no end date (operator, 2026-12-16)'],
-    [/Any amendment is published and countersigned before it takes effect/i, 'rule: rule changes'],
-    [/reported as a breach, not a result/i, 'kill criterion: rule breach'],
+    [/applied at the founder.s discretion/i, 'the guidelines are discretionary (operator, 2026-12-16)'],
     [/Losses are posted the same way as wins/i, 'public log: losses posted the same way as wins'],
     [/A broker statement confirming the balance/i, 'public log: the monthly broker statement'],
     [/a financial publisher, not a registered investment adviser/i, 'what this is not: not advice'],
@@ -468,7 +466,7 @@ function experiment(ctx) {
 
   const kc = (stripped.match(/<ol class="x6__kc"[\s\S]*?<\/ol>/) || [''])[0];
   const kcN = (kc.match(/<li>/g) || []).length;
-  if (kcN !== 4) F('STRUCTURE', `the stop list has ${kcN} items — three loss limits and the rule breach`);
+  if (kcN !== 3) F('STRUCTURE', `the loss-limit list has ${kcN} items — three loss limits`);
   const oddsRows = ((stripped.match(/<table class="xtbl x3__tbl"[\s\S]*?<\/table>/) || [''])[0].match(/<tr>/g) || []).length - 1;
   if (oddsRows !== 3) F('STRUCTURE', `the honest-odds table has ${oddsRows} outcomes — the page names three`);
   if ((body.match(/<dl class="x9__list"[\s\S]*?<\/dl>/) || [''])[0].split('<dt>').length - 1 !== 6)
@@ -546,18 +544,11 @@ function experiment(ctx) {
   const d = H.defects || {};
   if (!ch.verified || !ac.verified || !pr.verified)
     G('SET ITEMS', 'a rule or date in figures.json → experiment is not verified by the operator');
-  if (!wi.countersigned) {
-    G('WITNESS', `${wi.name ? wi.name.split(' ')[0] : 'the witness'} has not countersigned the charter.`);
-    if (!/countersignature of this charter is still pending/i.test(allCopy))
-      F('UNVERIFIED-CLAIM', 'the charter is not countersigned, but the page does not say the countersignature is pending');
-  } else if (/still pending/i.test(section('kill')))
-    F('UNVERIFIED-CLAIM', 'figures.json says the charter is countersigned, but the page still says pending');
+  if (/witness|countersign/i.test(allCopy)) F('SCOPE', 'a witness or countersignature is mentioned — removed by the operator on 2026-12-16');
   if (!(X.attorneyReview || {}).done)
     G('ATTORNEY', 'the public wording has not been reviewed by an attorney — especially the loss limits, the compounding arithmetic, and "financial publisher, not a registered investment adviser".');
   if (!(X.published || {}).on)
     G('PUBLISH', `the rules must be published before the first trade on ${ch.startDate}. This page is that publication; it goes live only on the operator's go-ahead.`);
-  if (!(X.charterAmendment || {}).done)
-    G('CHARTER', X.charterAmendment._gate);
 }
 
 const PROFILES = { program, experiment };
