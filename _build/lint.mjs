@@ -528,6 +528,7 @@ function experiment(ctx) {
   if (/\[MISSING VALUE|MISSING CHART/.test(htmlRaw)) F('STRUCTURE', 'a build-time value or chart failed to resolve');
 
   /* Operator, 2026-11-10: no reference to the futures edge on this page for now. */
+  /* Operator, 2026-12-16: one pointer to the separate 10x Speculative Cash page is allowed (#other-strategies, nav, footer). */
   if (/href="program\/|Structural Edge|ES futures|futures (record|edge|engine)|Commodity Trading Advisor|Series 3/i.test(body))
     F('SCOPE', 'the page refers to the futures edge or links to /program/ — removed at the operator\'s instruction');
   /* Operator, 2026-11-26: no sign-up of any kind. */

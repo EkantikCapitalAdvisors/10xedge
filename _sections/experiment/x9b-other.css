@@ -1,0 +1,21 @@
+/* ---------- X9b · ANOTHER OPTION -----------------------------------------
+   A plain, bordered pointer to a separate strategy. Never gold (gold is the
+   Discord invite's); kept visibly apart from Ascent's own figures.
+   ------------------------------------------------------------------------ */
+.x9b__card {
+  margin-top: clamp(var(--s-6), 4vw, var(--s-8));
+  padding: clamp(var(--s-5), 3vw, var(--s-8));
+  background: var(--bg-raise);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6);
+}
+.x9b__badge { white-space: normal; }
+.x9b__p { margin-top: var(--s-4); max-width: 58ch; }
+.x9b__link { margin-top: var(--s-6); }
+.x9b__note { border-top: 1px solid var(--line); padding-top: var(--s-5); }
+@media (min-width: 60em) {
+  .x9b__card { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--s-9); align-items: end; }
+  .x9b__note { border-top: 0; padding-top: 0; border-left: 1px solid var(--line); padding-left: var(--s-7); }
+}
