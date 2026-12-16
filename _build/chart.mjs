@@ -80,14 +80,14 @@ export async function charts(root) {
     ? `The clock starts on ${dayLong(C.startDate)}. On day <span class="num--rule">0</span> the account and both reference lines are the same point: <span class="num--rule">${usd(C.startUsd)}</span>.`
     : `As of ${day(R.asOf)}, day <span class="mono">${R.day}</span>: equity <span class="mono">${usd(R.balanceUsd)}</span>, or <span class="mono">${f2(mult(R.balanceUsd))}&times;</span> the start &mdash; <strong>${rel(R.balanceUsd, R.ref[rates[0]])} the ${rates[0]}% line</strong> and ${rel(R.balanceUsd, R.ref[rates[1]])} the ${rates[1]}% line.`;
 
-  const scoreboard = `<figure class="xc" role="group" aria-labelledby="xc-cap">
+  const scoreboard = `<figure class="xc" role="group" aria-labelledby="xc-cap" id="xc-live" data-start="${C.startUsd}" data-startdate="${C.startDate}" data-days="${C.days}" data-ymin="${yMin}" data-ymax="${yMax}" data-day="${L.day}" data-week="${L.week}" data-month="${L.month}">
   <div class="xc__frame">
     <div class="xc__plot">
       <svg class="xc__svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
 ${years.slice(1, -1).map(q => `        <line class="xc__vgrid" x1="${P10(lx(q))}" x2="${P10(lx(q))}" y1="0" y2="1000"/>`).join('\n')}
 ${grid.map(g => `        <line class="xc__grid" x1="0" x2="1000" y1="${P10(ly(g.v))}" y2="${P10(ly(g.v))}"/>`).join('\n')}
 ${rates.map((r, i) => `        <path class="xc__pace${i ? ' xc__pace--slow' : ''}" d="M0,${P10(ly(C.startUsd))} L1000,${P10(ly(refAt(r, C.days)))}"/>`).join('\n')}
-        ${eqPath}
+        ${eqPath || '<path class="xc__eq" data-live="eq" d=""/>'}
       </svg>
 ${grid.map(g => `      <span class="xc__y num--rule" style="--y:${pc(ly(g.v))}">${multLabel(g.m)}</span>`).join('\n')}
 ${grid.filter(g => g.m > 1).map(g => `      <span class="xc__band num--rule" style="--y:${pc(ly(g.v))}">${usd(g.v)}</span>`).join('\n')}
@@ -105,7 +105,7 @@ ${years.map((q, i) => `      <span class="xc__xl num--rule" style="--x:${pc(lx(q
     <span class="xc__key"><span class="xc__sw xc__sw--eq" aria-hidden="true"></span><span>Account equity &mdash; ${live ? 'steps on each closed trade.' : 'drawn here from the first closed trade.'}</span></span>
     <span class="xc__scale">Log scale: every doubling is the same height. Dollar figures are multiples of the <span class="num--rule">${usd(C.startUsd)}</span> start. The chart shows the first three years; the experiment has no end date.</span>
   </figcaption>
-  <p class="xc__read">${readout}</p>
+  <p class="xc__read" data-live="read">${readout}</p>
 </figure>`;
 
   /* ===================== X2 · tiles / X1 · rail ===================== */
@@ -113,20 +113,20 @@ ${years.map((q, i) => `      <span class="xc__xl num--rule" style="--x:${pc(lx(q
   const cls = live ? 'mono' : 'num--rule';
   const dayN = live ? R.day : 0;
   const tiles = `<dl class="xt">
-  <div class="xt__i"><dt class="xt__k">Equity</dt><dd class="xt__v ${cls}">${usd(bal)}</dd><dd class="xt__s">started at <span class="num--rule">${usd(C.startUsd)}</span></dd></div>
-  <div class="xt__i"><dt class="xt__k">Multiple</dt><dd class="xt__v ${cls}">${f2(mult(bal))}&times;</dd><dd class="xt__s">of the starting capital</dd></div>
+  <div class="xt__i"><dt class="xt__k">Equity</dt><dd class="xt__v ${cls}" data-live="bal">${usd(bal)}</dd><dd class="xt__s">started at <span class="num--rule">${usd(C.startUsd)}</span></dd></div>
+  <div class="xt__i"><dt class="xt__k">Multiple</dt><dd class="xt__v ${cls}" data-live="mult">${f2(mult(bal))}&times;</dd><dd class="xt__s">of the starting capital</dd></div>
   <div class="xt__i"><dt class="xt__k">Max loss / day</dt><dd class="xt__v num--rule">${usd(L.day)}</dd><dd class="xt__s"><span class="num--rule">${usd(L.week)}</span> a week &middot; <span class="num--rule">${usd(L.month)}</span> a month</dd></div>
-  <div class="xt__i"><dt class="xt__k">Day</dt><dd class="xt__v ${cls}">${dayN.toLocaleString('en-US')}</dd><dd class="xt__s">no end date</dd></div>
+  <div class="xt__i"><dt class="xt__k">Day</dt><dd class="xt__v ${cls}" data-live="day">${dayN.toLocaleString('en-US')}</dd><dd class="xt__s">no end date</dd></div>
 </dl>`;
 
   const status = !live ? 'Pre-launch' : R.breached ? 'Ended on a rule breach' : 'Live';
   const rail = `<dl class="xr">
-  <div class="xr__i"><dt>Status</dt><dd>${status}</dd></div>
-  <div class="xr__i"><dt>Day</dt><dd><span class="${cls}">${dayN.toLocaleString('en-US')}</span></dd></div>
-  <div class="xr__i"><dt>Equity</dt><dd><span class="${cls}">${usd(bal)}</span></dd></div>
-  <div class="xr__i"><dt>Multiple</dt><dd><span class="${cls}">${f2(mult(bal))}&times;</span></dd></div>
+  <div class="xr__i"><dt>Status</dt><dd data-live="status">${status}</dd></div>
+  <div class="xr__i"><dt>Day</dt><dd><span class="${cls}" data-live="day">${dayN.toLocaleString('en-US')}</span></dd></div>
+  <div class="xr__i"><dt>Equity</dt><dd><span class="${cls}" data-live="bal">${usd(bal)}</span></dd></div>
+  <div class="xr__i"><dt>Multiple</dt><dd><span class="${cls}" data-live="mult">${f2(mult(bal))}&times;</span></dd></div>
   <div class="xr__i"><dt>Max loss / day</dt><dd><span class="num--rule">${usd(L.day)}</span></dd></div>
-  <div class="xr__i"><dt>Trades</dt><dd><span class="${cls}">${live ? R.trades : 0}</span></dd></div>
+  <div class="xr__i"><dt>Trades</dt><dd><span class="${cls}" data-live="trades">${live ? R.trades : 0}</span></dd></div>
 </dl>`;
   const railStamp = live
     ? `As of ${day(R.asOf)}. A dated snapshot, rebuilt by hand &mdash; not a live feed.`

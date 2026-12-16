@@ -79,15 +79,15 @@ document.documentElement.classList.remove('no-js');
   <div class="x1__rail">
     <div class="wrap x1__rail-in">
 <dl class="xr">
-  <div class="xr__i"><dt>Status</dt><dd>Pre-launch</dd></div>
-  <div class="xr__i"><dt>Day</dt><dd><span class="num--rule">0</span></dd></div>
-  <div class="xr__i"><dt>Equity</dt><dd><span class="num--rule">$5,000</span></dd></div>
-  <div class="xr__i"><dt>Multiple</dt><dd><span class="num--rule">1.00&times;</span></dd></div>
+  <div class="xr__i"><dt>Status</dt><dd data-live="status">Pre-launch</dd></div>
+  <div class="xr__i"><dt>Day</dt><dd><span class="num--rule" data-live="day">0</span></dd></div>
+  <div class="xr__i"><dt>Equity</dt><dd><span class="num--rule" data-live="bal">$5,000</span></dd></div>
+  <div class="xr__i"><dt>Multiple</dt><dd><span class="num--rule" data-live="mult">1.00&times;</span></dd></div>
   <div class="xr__i"><dt>Max loss / day</dt><dd><span class="num--rule">$500</span></dd></div>
-  <div class="xr__i"><dt>Trades</dt><dd><span class="num--rule">0</span></dd></div>
+  <div class="xr__i"><dt>Trades</dt><dd><span class="num--rule" data-live="trades">0</span></dd></div>
 </dl>
       <div class="x1__foot">
-        <p class="xs x1__stamp">The first trade is on 1 January 2027. These are the opening values.</p>
+        <p class="xs x1__stamp" data-live="stamp">The first trade is on 1 January 2027. These are the opening values.</p>
         <a class="verify-link x1__hist" href="#log"><span>Every trade is posted in Discord as it happens</span><span class="arw" aria-hidden="true">&rarr;</span></a>
       </div>
       <p class="sm x1__status">The account holds only the founder&rsquo;s own capital. <strong>No outside money is managed, and no investment is offered or solicited.</strong> A high compounding rate is the aim: we consider it unlikely, and no result is promised or implied. Nothing here is a recommendation to trade.</p>
@@ -105,7 +105,7 @@ document.documentElement.classList.remove('no-js');
     </header>
 
     <div class="x2__chart" data-reveal>
-<figure class="xc" role="group" aria-labelledby="xc-cap">
+<figure class="xc" role="group" aria-labelledby="xc-cap" id="xc-live" data-start="5000" data-startdate="2027-01-01" data-days="1096" data-ymin="2500" data-ymax="45285.91786301102" data-day="500" data-week="1000" data-month="2000">
   <div class="xc__frame">
     <div class="xc__plot">
       <svg class="xc__svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -117,7 +117,7 @@ document.documentElement.classList.remove('no-js');
         <line class="xc__grid" x1="0" x2="1000" y1="42.8" y2="42.8"/>
         <path class="xc__pace" d="M0,760.7 L1000,42.2"/>
         <path class="xc__pace xc__pace--slow" d="M0,760.7 L1000,340.4"/>
-        
+        <path class="xc__eq" data-live="eq" d=""/>
       </svg>
       <span class="xc__y num--rule" style="--y:76.07%">1&times;</span>
       <span class="xc__y num--rule" style="--y:52.14%">2&times;</span>
@@ -144,16 +144,16 @@ document.documentElement.classList.remove('no-js');
     <span class="xc__key"><span class="xc__sw xc__sw--eq" aria-hidden="true"></span><span>Account equity &mdash; drawn here from the first closed trade.</span></span>
     <span class="xc__scale">Log scale: every doubling is the same height. Dollar figures are multiples of the <span class="num--rule">$5,000</span> start. The chart shows the first three years; the experiment has no end date.</span>
   </figcaption>
-  <p class="xc__read">The clock starts on 1 January 2027. On day <span class="num--rule">0</span> the account and both reference lines are the same point: <span class="num--rule">$5,000</span>.</p>
+  <p class="xc__read" data-live="read">The clock starts on 1 January 2027. On day <span class="num--rule">0</span> the account and both reference lines are the same point: <span class="num--rule">$5,000</span>.</p>
 </figure>
     </div>
 
     <div class="x2__tiles" data-reveal>
 <dl class="xt">
-  <div class="xt__i"><dt class="xt__k">Equity</dt><dd class="xt__v num--rule">$5,000</dd><dd class="xt__s">started at <span class="num--rule">$5,000</span></dd></div>
-  <div class="xt__i"><dt class="xt__k">Multiple</dt><dd class="xt__v num--rule">1.00&times;</dd><dd class="xt__s">of the starting capital</dd></div>
+  <div class="xt__i"><dt class="xt__k">Equity</dt><dd class="xt__v num--rule" data-live="bal">$5,000</dd><dd class="xt__s">started at <span class="num--rule">$5,000</span></dd></div>
+  <div class="xt__i"><dt class="xt__k">Multiple</dt><dd class="xt__v num--rule" data-live="mult">1.00&times;</dd><dd class="xt__s">of the starting capital</dd></div>
   <div class="xt__i"><dt class="xt__k">Max loss / day</dt><dd class="xt__v num--rule">$500</dd><dd class="xt__s"><span class="num--rule">$1,000</span> a week &middot; <span class="num--rule">$2,000</span> a month</dd></div>
-  <div class="xt__i"><dt class="xt__k">Day</dt><dd class="xt__v num--rule">0</dd><dd class="xt__s">no end date</dd></div>
+  <div class="xt__i"><dt class="xt__k">Day</dt><dd class="xt__v num--rule" data-live="day">0</dd><dd class="xt__s">no end date</dd></div>
 </dl>
     </div>
 
@@ -640,6 +640,7 @@ document.documentElement.classList.remove('no-js');
 </footer>
 
 <script src="compound-pie.js" defer></script>
+<script src="ascent-live.js" defer></script>
 <script src="motion.js" defer></script>
 </body>
 </html>

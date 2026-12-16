@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Trade upload · Ekantik Ascent</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { background: var(--bg); color: var(--ink); }
+  .adm { max-width: 72rem; margin: 0 auto; padding: clamp(1.5rem, 4vw, 4rem) 16px 5rem; }
+  .adm h1 { font-family: var(--font-display, Georgia, serif); font-size: var(--t-h3); margin: .5rem 0 0; }
+  .adm p { max-width: 68ch; }
+  .card { margin-top: var(--s-6); padding: clamp(1rem, 3vw, 2rem); background: var(--bg-raise); border: 1px solid var(--line); border-radius: var(--radius-lg, 14px); }
+  .drop { border: 1.5px dashed var(--ink-4); border-radius: 12px; padding: 2rem 1rem; text-align: center; cursor: pointer; }
+  .drop.is-over { border-color: var(--ink); background: var(--bg); }
+  .drop input { display: none; }
+  .row { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; margin-top: var(--s-4); font-size: var(--t-sm); }
+  .row label { display: inline-flex; gap: .5rem; align-items: center; min-height: 44px; }
+  .btn-o { font: inherit; font-size: var(--t-sm); font-weight: 600; min-height: 44px; padding: 0 1.25rem; border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); cursor: pointer; }
+  .btn-o[disabled] { opacity: .35; cursor: not-allowed; }
+  .warn { margin-top: var(--s-4); padding: .75rem 1rem; border-left: 3px solid var(--gold-deep); background: var(--bg); font-size: var(--t-sm); }
+  .warn li { margin: .25rem 0; }
+  .tw { margin-top: var(--s-5); overflow-x: auto; }
+  table { width: 100%; min-width: 46rem; border-collapse: collapse; font-size: var(--t-sm); font-variant-numeric: tabular-nums; }
+  th { text-align: left; font-size: var(--t-eyebrow); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); padding: .5rem 1rem .5rem 0; border-bottom: 1px solid var(--line); }
+  td { padding: .55rem 1rem .55rem 0; border-bottom: 1px solid var(--line-2); color: var(--ink-2); white-space: nowrap; }
+  td.n, th.n { text-align: right; }
+  .tag { font-size: var(--t-xs); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .tag.new { color: var(--gold-deep); } .tag.updated { color: var(--ink); } .tag.unchanged { color: var(--ink-4); } .tag.open { color: var(--ink-3); }
+  .sum { margin-top: var(--s-4); font-size: var(--t-sm); color: var(--ink-2); }
+  ol.steps { font-size: var(--t-sm); color: var(--ink-2); padding-left: 1.25rem; }
+  ol.steps li { margin: .35rem 0; }
+  code { font-family: var(--font-mono, ui-monospace, monospace); font-size: .92em; }
+</style>
+</head>
+<body>
+<main class="adm">
+  <p class="eyebrow">EKANTIK ASCENT &middot; ADMIN</p>
+  <h1>Update the scoreboard from Discord</h1>
+  <p class="body">Export the Ascent Discord channel as HTML and drop it here (a journal CSV or JSON works too). The trades are read in your browser &mdash; nothing is sent anywhere. Only trades from <strong id="sd">1 January 2027</strong> on are kept. Check the tables, then download the file and upload it to GitHub.</p>
+
+  <section class="card" aria-labelledby="s1">
+    <h2 class="eyebrow" id="s1">1 &middot; Files</h2>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept=".html,.htm,.csv,.json" multiple>
+      <strong>Drop the Discord export here</strong><br><span class="xs">or click to choose &middot; .html (Discord export), .csv or .json (journal)</span>
+    </label>
+    <div class="row">
+      <span>Current journal: <strong id="cur">loading&hellip;</strong></span>
+      <label><input type="radio" name="mode" value="merge" checked> Merge with current journal</label>
+      <label><input type="radio" name="mode" value="replace"> Replace it with these files</label>
+    </div>
+    <div id="warn"></div>
+  </section>
+
+  <section class="card" aria-labelledby="s2">
+    <h2 class="eyebrow" id="s2">2 &middot; Review</h2>
+    <p class="sum" id="sum">No files yet.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Day</th><th class="n">Trades</th><th class="n">Result</th><th class="n">Balance</th><th>Loss limits</th></tr></thead>
+      <tbody id="days"></tbody>
+    </table></div>
+    <div class="tw"><table>
+      <thead><tr><th>Trade</th><th>Status</th><th>Date</th><th>Instrument</th><th>Option</th><th class="n">Entry</th><th class="n">Stop</th><th class="n">Risk</th><th class="n">Result</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </section>
+
+  <section class="card" aria-labelledby="s3">
+    <h2 class="eyebrow" id="s3">3 &middot; Publish</h2>
+    <div class="row"><button class="btn-o" id="dl" disabled>Download ascent-trades.json</button></div>
+    <ol class="steps">
+      <li>Open <a href="https://github.com/EkantikCapitalAdvisors/10xedge/upload/main/data" rel="noopener" target="_blank">the repo&rsquo;s <code>data</code> folder upload page</a> on GitHub.</li>
+      <li>Drag in the downloaded <code>ascent-trades.json</code> (it replaces the old one), then click <strong>Commit changes</strong>.</li>
+      <li>Within a minute or two the scoreboard, the hero figures and the equity line on the Ascent page update on their own.</li>
+    </ol>
+  </section>
+</main>
+<script src="options-journal.js"></script>
+<script>
+(function () {
+  'use strict';
+  const J = window.OptionsJournal, $ = id => document.getElementById(id);
+  const START = 5000, START_DATE = '2027-01-01', LIM = { day: 500, week: 1000, month: 2000 };
+  let current = [], incoming = [], warnings = [], result = null;
+  const usd = n => n == null ? '—' : (n > 0 ? '+' : n < 0 ? '−' : '') + '$' + Math.abs(n).toLocaleString('en-US');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  fetch('data/ascent-trades.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).then(d => {
+    current = Array.isArray(d) ? d : [];
+    const s = J.summary(current);
+    $('cur').textContent = `${current.length} trades · net ${usd(s.net)} · last ${s.last || '—'}`;
+  }).catch(() => { $('cur').textContent = 'not found (a new journal will be started)'; });
+
+  async function take(files) {
+    incoming = []; warnings = [];
+    for (const f of files) {
+      const text = await f.text();
+      let res;
+      if (/\.json$/i.test(f.name)) { try { const d = JSON.parse(text); res = { rows: Array.isArray(d) ? d : [], warnings: [] }; } catch (e) { res = { rows: [], warnings: ['not valid JSON'] }; } }
+      else if (/\.csv$/i.test(f.name)) res = J.parseCSV(text);
+      else res = J.parseDiscord(text);
+      if (!res.rows.length && !res.warnings.length) res.warnings.push('no trades found — is this the Discord channel export?');
+      const kept = res.rows.filter(r => J.isoDate(r) >= START_DATE);
+      if (kept.length < res.rows.length) res.warnings.push(`${res.rows.length - kept.length} trade(s) dated before ${START_DATE} skipped`);
+      incoming.push(...kept);
+      warnings.push(...res.warnings.map(w => `${f.name}: ${w}`));
+    }
+    run();
+  }
+
+  function run() {
+    const replace = document.querySelector('input[name=mode]:checked').value === 'replace';
+    result = J.merge(replace ? [] : current, incoming);
+    const status = {};
+    for (const k of ['added', 'updated', 'unchanged']) result.report[k].forEach(id => status[id] = k === 'added' ? 'new' : k);
+    const touched = new Set(incoming.map(r => r.trade_num));
+    const shown = result.rows.filter(r => touched.has(r.trade_num));
+    $('rows').innerHTML = shown.map(r => `<tr><td><code>${esc(r.trade_num)}</code></td>
+      <td><span class="tag ${r.outcome === 'Open' ? 'open' : status[r.trade_num]}">${r.outcome === 'Open' ? 'open' : status[r.trade_num]}</span></td>
+      <td>${esc(r.trade_date)}</td><td>${esc(r.ticker)}</td><td>${esc([r.option_type, r.strike, r.expiry].filter(Boolean).join(' '))}</td>
+      <td class="n">${r.entry_price ?? '—'}</td><td class="n">${esc(r.stop_price ?? '—')}</td><td class="n">${r.risk_dollars ? '$' + r.risk_dollars : '—'}</td>
+      <td class="n"><strong>${r.outcome === 'Open' ? 'Open' : usd(r.dollar_pl)}</strong></td></tr>`).join('');
+    const s = J.summary(result.rows), rep = result.report;
+    $('sum').textContent = incoming.length
+      ? `${rep.added.length} new · ${rep.updated.length} updated · ${rep.unchanged.length} unchanged. Journal after this: ${result.rows.length} trades, net ${usd(s.net)}, ${s.wins} won / ${s.losses} lost, balance $${(START + s.net).toLocaleString('en-US')}.`
+      : 'No trades from the start date found in these files.';
+    $('warn').innerHTML = warnings.length ? `<div class="warn"><strong>Check these:</strong><ul>${warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>` : '';
+    $('dl').disabled = !incoming.length;
+    /* Daily results against the loss limits, measured from the starting capital. */
+    const by = new Map();
+    for (const r of result.rows) if (r.outcome !== 'Open' && r.dollar_pl != null) { const d = J.isoDate(r); by.set(d, by.get(d) || { n: 0, pl: 0 }); by.get(d).n++; by.get(d).pl += r.dollar_pl; }
+    let bal = START;
+    $('days').innerHTML = [...by.entries()].sort().map(([d, v]) => {
+      bal += v.pl;
+      const flag = bal <= START - LIM.month ? 'Monthly limit reached' : bal <= START - LIM.week ? 'Weekly limit reached' : bal <= START - LIM.day ? 'Daily limit reached' : 'Within limits';
+      return `<tr><td>${d}</td><td class="n">${v.n}</td><td class="n">${usd(v.pl)}</td><td class="n">$${bal.toLocaleString('en-US')}</td><td><span class="tag ${/reached/.test(flag) ? 'new' : 'unchanged'}">${flag}</span></td></tr>`;
+    }).join('');
+  }
+
+  $('file').addEventListener('change', e => take([...e.target.files]));
+  const drop = $('drop');
+  ['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('is-over'); }));
+  ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('is-over'); }));
+  drop.addEventListener('drop', e => take([...e.dataTransfer.files]));
+  document.querySelectorAll('input[name=mode]').forEach(r => r.addEventListener('change', () => incoming.length && run()));
+  $('dl').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(result.rows, null, 1) + '\n'], { type: 'application/json' }));
+    a.download = 'ascent-trades.json'; document.body.appendChild(a); a.click(); a.remove();
+  });
+})();
+</script>
+</body>
+</html>
