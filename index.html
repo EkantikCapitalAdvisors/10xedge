@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ekantik Ascent — compounding as fast as possible</title>
-<meta name="description" content="One live account, the founder's own $5,000, from 1 January 2027: compounding as fast as the rules allow, for up to three years. Every trade posted; the result published in full.">
+<meta name="description" content="One live account, the founder's own $5,000, from 1 January 2027: compounding as fast as three loss limits allow, with no end date. Every trade posted; the result published in full.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#1B2A4A">
 <meta name="color-scheme" content="light">
@@ -37,7 +37,7 @@ document.documentElement.classList.remove('no-js');
     <nav class="nav__links" aria-label="Sections of this page">
       <a href="#scoreboard">Scoreboard</a>
       <a href="#rules">Rules</a>
-      <a href="#kill">Kill criteria</a>
+      <a href="#kill">What stops it</a>
       <a href="#log">Public log</a>
       <a href="speculative-cash/">Speculative Cash</a>
     </nav>
@@ -63,7 +63,7 @@ document.documentElement.classList.remove('no-js');
 
       <p class="lede x1__lede">Ascent trades one live account, starting at <span class="num--rule">$5,000</span> of the founder&rsquo;s own money, under fixed rules published before the first trade. The experiment tests one question: how fast can the design compound an account without breaking its own risk rules? The result is published in full, whatever it is.</p>
 
-      <p class="x1__caveat"><strong>It runs for one to three years, and fast compounding may not happen at all.</strong> It stops at the floor, on a rule breach, or on 31 December 2029, whichever comes first.</p>
+      <p class="x1__caveat"><strong>There is no end date, and fast compounding may not happen at all.</strong> Trading stops for the day, week or month when a loss limit is hit; the experiment ends only on a rule breach.</p>
 
       <div class="x1__actions">
         <a class="btn btn--gold x1__cta" href="https://discord.gg/GawjC6ef7t" target="_blank" rel="noopener">Follow it in Discord<span class="sr-only"> (opens in a new tab)</span></a>
@@ -80,10 +80,10 @@ document.documentElement.classList.remove('no-js');
     <div class="wrap x1__rail-in">
 <dl class="xr">
   <div class="xr__i"><dt>Status</dt><dd>Pre-launch</dd></div>
-  <div class="xr__i"><dt>Day</dt><dd><span class="num--rule">0</span> of <span class="num--rule">1,096</span></dd></div>
+  <div class="xr__i"><dt>Day</dt><dd><span class="num--rule">0</span></dd></div>
   <div class="xr__i"><dt>Equity</dt><dd><span class="num--rule">$5,000</span></dd></div>
   <div class="xr__i"><dt>Multiple</dt><dd><span class="num--rule">1.00&times;</span></dd></div>
-  <div class="xr__i"><dt>Contracts</dt><dd><span class="num--rule">1</span></dd></div>
+  <div class="xr__i"><dt>Max loss / day</dt><dd><span class="num--rule">$500</span></dd></div>
   <div class="xr__i"><dt>Trades</dt><dd><span class="num--rule">0</span></dd></div>
 </dl>
       <div class="x1__foot">
@@ -100,8 +100,8 @@ document.documentElement.classList.remove('no-js');
 
     <header class="sec-head">
       <p class="eyebrow" data-reveal>THE SCOREBOARD</p>
-      <h2 class="sec-title" id="scoreboard-title" data-reveal style="--d:80ms">One account. Two reference rates above it, a floor below.</h2>
-      <p class="lede" data-reveal style="--d:160ms">The dashed lines show what the start would become at a constant 100% and 50% a year, compounded. The dotted line is the floor, where the experiment stops. The solid line is the account.</p>
+      <h2 class="sec-title" id="scoreboard-title" data-reveal style="--d:80ms">One account, two reference rates.</h2>
+      <p class="lede" data-reveal style="--d:160ms">The dashed lines show what the start would become at a constant 100% and 50% a year, compounded. The solid line is the account. The chart shows the first three years; the experiment has no end date.</p>
     </header>
 
     <div class="x2__chart" data-reveal>
@@ -111,26 +111,24 @@ document.documentElement.classList.remove('no-js');
       <svg class="xc__svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <line class="xc__vgrid" x1="333" x2="333" y1="0" y2="1000"/>
         <line class="xc__vgrid" x1="667" x2="667" y1="0" y2="1000"/>
-        <line class="xc__grid" x1="0" x2="1000" y1="706.3" y2="706.3"/>
-        <line class="xc__grid" x1="0" x2="1000" y1="484.1" y2="484.1"/>
-        <line class="xc__grid" x1="0" x2="1000" y1="262" y2="262"/>
-        <line class="xc__grid" x1="0" x2="1000" y1="39.8" y2="39.8"/>
-        <line class="xc__floor" x1="0" x2="1000" y1="928.5" y2="928.5"/>
-        <path class="xc__pace" d="M0,706.3 L1000,39.2"/>
-        <path class="xc__pace xc__pace--slow" d="M0,706.3 L1000,316.1"/>
+        <line class="xc__grid" x1="0" x2="1000" y1="760.7" y2="760.7"/>
+        <line class="xc__grid" x1="0" x2="1000" y1="521.4" y2="521.4"/>
+        <line class="xc__grid" x1="0" x2="1000" y1="282.1" y2="282.1"/>
+        <line class="xc__grid" x1="0" x2="1000" y1="42.8" y2="42.8"/>
+        <path class="xc__pace" d="M0,760.7 L1000,42.2"/>
+        <path class="xc__pace xc__pace--slow" d="M0,760.7 L1000,340.4"/>
         
       </svg>
-      <span class="xc__y num--rule" style="--y:70.63%">1&times;</span>
-      <span class="xc__y num--rule" style="--y:48.41%">2&times;</span>
-      <span class="xc__y num--rule" style="--y:26.2%">4&times;</span>
-      <span class="xc__y num--rule" style="--y:3.98%">8&times;</span>
-      <span class="xc__band num--rule" style="--y:48.41%">$10,000</span>
-      <span class="xc__band num--rule" style="--y:26.2%">$20,000</span>
-      <span class="xc__band num--rule" style="--y:3.98%">$40,000</span>
-      <span class="xc__band xc__band--floor num--rule" style="--y:92.85%">Floor &middot; $2,500</span>
-      <span class="xc__tag xc__tag--pace" style="--x:30%;--y:50.62%"><span class="num--rule">100%</span> a year, compounded</span>
-      <span class="xc__tag xc__tag--pace xc__tag--below" style="--x:42%;--y:54.24%"><span class="num--rule">50%</span> a year, compounded</span>
-      <span class="xc__dot" style="--x:0%;--y:70.63%" aria-hidden="true"></span>
+      <span class="xc__y num--rule" style="--y:76.07%">1&times;</span>
+      <span class="xc__y num--rule" style="--y:52.14%">2&times;</span>
+      <span class="xc__y num--rule" style="--y:28.21%">4&times;</span>
+      <span class="xc__y num--rule" style="--y:4.28%">8&times;</span>
+      <span class="xc__band num--rule" style="--y:52.14%">$10,000</span>
+      <span class="xc__band num--rule" style="--y:28.21%">$20,000</span>
+      <span class="xc__band num--rule" style="--y:4.28%">$40,000</span>
+      <span class="xc__tag xc__tag--pace" style="--x:30%;--y:54.52%"><span class="num--rule">100%</span> a year, compounded</span>
+      <span class="xc__tag xc__tag--pace xc__tag--below" style="--x:42%;--y:58.42%"><span class="num--rule">50%</span> a year, compounded</span>
+      <span class="xc__dot" style="--x:0%;--y:76.07%" aria-hidden="true"></span>
       
       
     </div>
@@ -144,8 +142,7 @@ document.documentElement.classList.remove('no-js');
   <figcaption class="xc__cap" id="xc-cap">
     <span class="xc__key"><span class="xc__sws" aria-hidden="true"><span class="xc__sw xc__sw--pace"></span><span class="xc__sw xc__sw--slow"></span></span><span>Reference lines &mdash; what the <span class="num--rule">$5,000</span> start would become at a constant <span class="num--rule">100%</span> and <span class="num--rule">50%</span> a year, compounded. They are arithmetic for comparison, not a forecast or a target.</span></span>
     <span class="xc__key"><span class="xc__sw xc__sw--eq" aria-hidden="true"></span><span>Account equity &mdash; drawn here from the first closed trade.</span></span>
-    <span class="xc__key"><span class="xc__sw xc__sw--floor" aria-hidden="true"></span><span>Floor &mdash; equity closing at or below <span class="num--rule">$2,500</span> ends the experiment.</span></span>
-    <span class="xc__scale">Log scale: every doubling is the same height. Dollar figures are multiples of the <span class="num--rule">$5,000</span> start.</span>
+    <span class="xc__scale">Log scale: every doubling is the same height. Dollar figures are multiples of the <span class="num--rule">$5,000</span> start. The chart shows the first three years; the experiment has no end date.</span>
   </figcaption>
   <p class="xc__read">The clock starts on 1 January 2027. On day <span class="num--rule">0</span> the account and both reference lines are the same point: <span class="num--rule">$5,000</span>.</p>
 </figure>
@@ -155,8 +152,8 @@ document.documentElement.classList.remove('no-js');
 <dl class="xt">
   <div class="xt__i"><dt class="xt__k">Equity</dt><dd class="xt__v num--rule">$5,000</dd><dd class="xt__s">started at <span class="num--rule">$5,000</span></dd></div>
   <div class="xt__i"><dt class="xt__k">Multiple</dt><dd class="xt__v num--rule">1.00&times;</dd><dd class="xt__s">of the starting capital</dd></div>
-  <div class="xt__i"><dt class="xt__k">Contracts in play</dt><dd class="xt__v num--rule">1</dd><dd class="xt__s">one per <span class="num--rule">$5,000</span> of equity</dd></div>
-  <div class="xt__i"><dt class="xt__k">Day</dt><dd class="xt__v num--rule">0</dd><dd class="xt__s">of <span class="num--rule">1,096</span> at most</dd></div>
+  <div class="xt__i"><dt class="xt__k">Max loss / day</dt><dd class="xt__v num--rule">$500</dd><dd class="xt__s"><span class="num--rule">$1,000</span> a week &middot; <span class="num--rule">$2,000</span> a month</dd></div>
+  <div class="xt__i"><dt class="xt__k">Day</dt><dd class="xt__v num--rule">0</dd><dd class="xt__s">no end date</dd></div>
 </dl>
     </div>
 
@@ -169,33 +166,33 @@ document.documentElement.classList.remove('no-js');
     <header class="sec-head">
       <p class="eyebrow" data-reveal>HONEST ODDS</p>
       <h2 class="sec-title" id="odds-title" data-reveal style="--d:80ms">A high rate is the aim, not the expectation.</h2>
-      <p class="lede" data-reveal style="--d:160ms">We consider a high rate unlikely, and we say so before we start. &ldquo;As fast as possible&rdquo; means as fast as the rules allow, over one to three years &mdash; if it happens at all. Each of the three possible endings shows something.</p>
+      <p class="lede" data-reveal style="--d:160ms">We consider a high rate unlikely, and we say so before we start. &ldquo;As fast as possible&rdquo; means as fast as the three loss limits allow &mdash; if it happens at all. Each of the three possible results shows something.</p>
     </header>
 
     <div class="xtbl-wrap" data-reveal>
       <table class="xtbl x3__tbl">
-        <caption class="sr-only">The three ways the experiment can end, and what each one shows.</caption>
+        <caption class="sr-only">The three possible results, and what each one shows.</caption>
         <thead>
           <tr><th scope="col">Outcome</th><th scope="col">What it shows</th></tr>
         </thead>
         <tbody>
           <tr>
-            <th scope="row">The account compounds at a high rate through 31 December 2029</th>
+            <th scope="row">The account compounds at a high rate</th>
             <td data-k="What it shows">The design can compound fast under live conditions.</td>
           </tr>
           <tr>
-            <th scope="row">On 31 December 2029 the account is above the floor, at a modest rate or below its start</th>
-            <td data-k="What it shows">How the edge behaves over three years, with every trade on record.</td>
+            <th scope="row">The account compounds slowly, or falls below its start</th>
+            <td data-k="What it shows">How the edge behaves over time, with every trade on record.</td>
           </tr>
           <tr>
-            <th scope="row">The account stops at the pre-set floor</th>
+            <th scope="row">A loss limit stops trading for the day, week or month</th>
             <td data-k="What it shows">The risk rules work as written.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <p class="note x3__hyp" data-reveal><strong>How close the floor is.</strong>From <span class="num--rule">$5,000</span>, seven maximum-size losses in a row reach the floor. That is arithmetic from the rules below, not a forecast of what will happen.</p>
+    <p class="note x3__hyp" data-reveal><strong>How much a bad stretch can cost.</strong>By rule, a losing stretch is capped at <span class="num--rule">$500</span> in a day, <span class="num--rule">$1,000</span> in a week and <span class="num--rule">$2,000</span> in a month &mdash; 40% of the <span class="num--rule">$5,000</span> start in the worst month. A run of losing months can still take most of the account. That is arithmetic from the rules below, not a forecast of what will happen.</p>
 
     <p class="caveat x3__punch" data-reveal>The only failed experiment is one where a rule is broken.</p>
 
@@ -261,6 +258,41 @@ document.documentElement.classList.remove('no-js');
   <div class="xq__step"><dt><span class="num--rule">50%</span> a year</dt><dd><span class="num--rule">14</span> years</dd></div>
   <div class="xq__step"><dt><span class="num--rule">100%</span> a year</dt><dd><span class="num--rule">8</span> years</dd></div>
 </dl>
+    </div>
+
+    <div class="xp2" data-reveal id="compound-pie" data-a="5000" data-b="100000" data-brate="15">
+      <div class="xp2__head">
+        <p class="eyebrow">ONE PORTFOLIO, TWO SLEEVES</p>
+        <h3 class="h3 xp2__t">Where the money comes from</h3>
+        <p class="body xp2__lede">Put both in one portfolio: <span class="num--rule">$5,000</span> compounding at a high rate, and <span class="num--rule">$100,000</span> at a market rate of <span class="num--rule">15%</span>. Move the year and watch the small sleeve&rsquo;s share of the total grow.</p>
+      </div>
+      <div class="xp2__body">
+        <figure class="xp2__fig" role="group" aria-labelledby="xp2-cap">
+          <svg class="xp2__svg" viewBox="0 0 42 42" role="img" aria-labelledby="xp2-alt">
+            <title id="xp2-alt">Share of the portfolio from each sleeve</title>
+            <circle class="xp2__b" cx="21" cy="21" r="15.915" fill="none" stroke-width="10"/>
+            <circle class="xp2__a" cx="21" cy="21" r="15.915" fill="none" stroke-width="10" stroke-dasharray="93 7" stroke-dashoffset="25"/>
+          </svg>
+          <p class="xp2__mid"><span class="xp2__pct" data-out="pct">93%</span><span class="xs">from $5,000</span></p>
+          <figcaption class="xs xp2__cap" id="xp2-cap">Share of the combined portfolio from each sleeve, at constant rates with nothing added or withdrawn. Arithmetic, not a forecast and not a projection of Ascent.</figcaption>
+        </figure>
+        <div class="xp2__ctl">
+          <fieldset class="xp2__rates">
+            <legend class="xs">Rate on the $5,000 sleeve</legend>
+            <label><input type="radio" name="xp2-rate" value="50"> <span>50%</span></label>
+            <label><input type="radio" name="xp2-rate" value="75"> <span>75%</span></label>
+            <label><input type="radio" name="xp2-rate" value="100" checked> <span>100%</span></label>
+          </fieldset>
+          <label class="xp2__yr"><span class="xs">Year <strong data-out="year">10</strong></span>
+            <input type="range" min="1" max="20" step="1" value="10" aria-label="Year">
+          </label>
+          <dl class="xp2__legend">
+            <div><dt><span class="xp2__sw xp2__sw--a" aria-hidden="true"></span>$5,000 at <span data-out="rate">100</span>%</dt><dd data-out="aVal">$5.12M</dd><dd class="xs" data-out="aPct">93% of the total</dd></div>
+            <div><dt><span class="xp2__sw xp2__sw--b" aria-hidden="true"></span>$100,000 at 15%</dt><dd data-out="bVal">$404,556</dd><dd class="xs" data-out="bPct">7% of the total</dd></div>
+          </dl>
+          <p class="xs xp2__note" data-out="note">Total <span data-out="tot">$5.52M</span>.</p>
+        </div>
+      </div>
     </div>
 
     <p class="note xq__hyp" data-reveal><strong>Read this as arithmetic, not a forecast.</strong> These are constant rates, applied every year without a losing year, before commissions, fees and taxes. They are not a projection of Ascent or of any account, and Ascent has no live record yet. A rate like <span class="num--rule">100%</span> a year is extremely rare and has seldom been sustained; chasing it means taking large risks, and most attempts lose money. Losses compound too: after a <span class="num--rule">50%</span> loss, it takes a <span class="num--rule">100%</span> gain to get back to the start.</p>
@@ -358,24 +390,20 @@ document.documentElement.classList.remove('no-js');
             <td data-k="Value">1 January 2027</td>
           </tr>
           <tr>
-            <th scope="row">End</th>
-            <td data-k="Value">At the floor, on a rule breach, or on 31 December 2029, whichever comes first</td>
-          </tr>
-          <tr>
             <th scope="row">Instruments</th>
             <td data-k="Value">Long options only: SPX contracts that expire the same day, and single-stock options <span class="num--rule">7&ndash;10</span> days from expiry.</td>
           </tr>
           <tr>
-            <th scope="row">Maximum risk per trade</th>
-            <td data-k="Value"><span class="num--rule">10%</span> of the account <span class="xtbl__q">(<span class="num--rule">$500</span> at the start)</span></td>
+            <th scope="row">Maximum loss per day</th>
+            <td data-k="Value"><span class="num--rule">$500</span>. Trading stops for the rest of the day.</td>
           </tr>
           <tr>
-            <th scope="row">Maximum total open risk</th>
-            <td data-k="Value"><span class="num--rule">10%</span> of the account</td>
+            <th scope="row">Maximum loss per week</th>
+            <td data-k="Value"><span class="num--rule">$1,000</span>. Trading stops for the rest of the week.</td>
           </tr>
           <tr>
-            <th scope="row">Position sizing</th>
-            <td data-k="Value">One contract per <span class="num--rule">$5,000</span> of account equity. Minimum account <span class="num--rule">$5,000</span>.</td>
+            <th scope="row">Maximum loss per month</th>
+            <td data-k="Value"><span class="num--rule">$2,000</span>. Trading stops for the rest of the month, and a written review is posted before it resumes.</td>
           </tr>
           <tr>
             <th scope="row">Rule changes</th>
@@ -385,31 +413,9 @@ document.documentElement.classList.remove('no-js');
       </table>
     </div>
 
-    <div class="x5__size" data-reveal>
-      <p class="eyebrow x5__k">HOW SIZE STEPS UP</p>
-<figure class="xk" role="group" aria-labelledby="xk-cap">
-  <ol class="xk__bars" role="list">
-    <li class="xk__c" style="--h:12.5%"><span class="xk__bar" aria-hidden="true"></span><span class="xk__n num--rule">1<span class="sr-only"> contract from $5,000 of equity</span></span></li>
-    <li class="xk__c" style="--h:25%"><span class="xk__bar" aria-hidden="true"></span><span class="xk__n num--rule">2<span class="sr-only"> contracts from $10,000 of equity</span></span></li>
-    <li class="xk__c" style="--h:37.5%"><span class="xk__bar" aria-hidden="true"></span><span class="xk__n num--rule">3<span class="sr-only"> contracts from $15,000 of equity</span></span></li>
-    <li class="xk__c" style="--h:50%"><span class="xk__bar" aria-hidden="true"></span><span class="xk__n num--rule">4<span class="sr-only"> contracts from $20,000 of equity</span></span></li>
-    <li class="xk__c" style="--h:62.5%"><span class="xk__bar" aria-hidden="true"></span><span class="xk__n num--rule">5<span class="sr-only"> contracts from $25,000 of equity</span></span></li>
-    <li class="xk__c" style="--h:75%"><span class="xk__bar" aria-hidden="true"></span><span class="xk__n num--rule">6<span class="sr-only"> contracts from $30,000 of equity</span></span></li>
-    <li class="xk__c" style="--h:87.5%"><span class="xk__bar" aria-hidden="true"></span><span class="xk__n num--rule">7<span class="sr-only"> contracts from $35,000 of equity</span></span></li>
-    <li class="xk__c" style="--h:100%"><span class="xk__bar" aria-hidden="true"></span><span class="xk__n num--rule">8<span class="sr-only"> contracts from $40,000 of equity</span></span></li>
-  </ol>
-  <div class="xk__ax" aria-hidden="true">
-    <span class="xk__al num--rule" style="--x:6.25%">$5,000</span>
-    <span class="xk__al num--rule" style="--x:31.25%">$15,000</span>
-    <span class="xk__al num--rule" style="--x:68.75%">$30,000</span>
-    <span class="xk__al num--rule" style="--x:93.75%">$40,000</span>
-  </div>
-  <figcaption class="xs xk__cap" id="xk-cap">Contracts per trade, by account equity. The rule is arithmetic, not a projection: the account only reaches a step if the trades take it there.</figcaption>
-</figure>
-      <p class="note x5__sum">Position size steps up by one contract for every <span class="num--rule">$5,000</span> of account equity, and steps back down the same way. The account trades one contract until equity reaches <span class="num--rule">$10,000</span>. Because size follows equity, gains are reinvested automatically &mdash; that is the compounding &mdash; and the same rules run at any account size from the minimum.</p>
-    </div>
+    <p class="note x5__sum" data-reveal><strong>How the limits are counted.</strong> Each limit is the net loss from that day&rsquo;s, week&rsquo;s or month&rsquo;s opening balance, after closed trades. A long option can lose no more than its premium, but a fast move can still carry a day past its limit before trading stops. Nothing is withdrawn, so every gain stays in the account and compounds. These three limits are the only risk rules, and there is no end date.</p>
 
-    <p class="note x5__draft" data-reveal><strong>Published before the first trade.</strong> These rules appear here before the first trade on 1 January 2027, and they hold for the whole window, however long it runs.</p>
+    <p class="note x5__draft" data-reveal><strong>Published before the first trade.</strong> These rules appear here before the first trade on 1 January 2027, and they hold for as long as the experiment runs.</p>
 
   </div>
 </section>
@@ -417,30 +423,35 @@ document.documentElement.classList.remove('no-js');
   <div class="wrap">
 
     <header class="sec-head">
-      <p class="eyebrow" data-reveal>KILL CRITERIA</p>
-      <h2 class="sec-title" id="kill-title" data-reveal style="--d:80ms">Three things end it early.</h2>
-      <p class="lede" data-reveal style="--d:160ms">The experiment stops if any one of these happens. Each is published in advance, and none of them asks for an opinion.</p>
+      <p class="eyebrow" data-reveal>WHAT STOPS IT</p>
+      <h2 class="sec-title" id="kill-title" data-reveal style="--d:80ms">Three limits pause it. One thing ends it.</h2>
+      <p class="lede" data-reveal style="--d:160ms">Each is published in advance, and none of them asks for an opinion.</p>
     </header>
 
     <ol class="x6__kc" role="list" data-reveal>
       <li>
         <span class="x6__n num--rule">1</span>
-        <h3 class="h3 x6__t">Floor</h3>
-        <p class="body x6__r">Account equity closes at or below <span class="num--rule">$2,500</span>. Trading stops. A final report follows within <span class="num--rule">7</span> days.</p>
+        <h3 class="h3 x6__t">Daily limit</h3>
+        <p class="body x6__r">The day&rsquo;s net loss reaches <span class="num--rule">$500</span>. No more trades that day.</p>
       </li>
       <li>
         <span class="x6__n num--rule">2</span>
-        <h3 class="h3 x6__t">Rule breach</h3>
-        <p class="body x6__r">Any trade outside the rules above. The experiment ends and is reported as a breach, not a result.</p>
+        <h3 class="h3 x6__t">Weekly limit</h3>
+        <p class="body x6__r">The week&rsquo;s net loss reaches <span class="num--rule">$1,000</span>. No more trades that week.</p>
       </li>
       <li>
         <span class="x6__n num--rule">3</span>
-        <h3 class="h3 x6__t">Edge check</h3>
-        <p class="body x6__r">Expectancy over the last <span class="num--rule">30</span> trades turns negative. Trading pauses until the witness reviews it.</p>
+        <h3 class="h3 x6__t">Monthly limit</h3>
+        <p class="body x6__r">The month&rsquo;s net loss reaches <span class="num--rule">$2,000</span>. No more trades that month, and a written review is posted before trading resumes.</p>
+      </li>
+      <li>
+        <span class="x6__n num--rule">4</span>
+        <h3 class="h3 x6__t">Rule breach</h3>
+        <p class="body x6__r">Any trade outside the rules above. The experiment ends and is reported as a breach, not a result.</p>
       </li>
     </ol>
 
-    <p class="x6__else" data-reveal>Otherwise it runs until 31 December 2029.</p>
+    <p class="x6__else" data-reveal>Otherwise it keeps running. There is no end date.</p>
 
     <hr class="rule x6__seam">
 
@@ -452,7 +463,7 @@ document.documentElement.classList.remove('no-js');
       <p class="body x6__b"><strong>Manish Dharod</strong> is the independent witness. <strong>His countersignature of this charter is still pending</strong>, and it is stated here because a rulebook that hides its own gaps is not one.</p>
     </div>
 
-    <p class="caveat x6__punch" data-reveal>None of the three needs anyone&rsquo;s permission to fire. If the design does not work, this page is where you will see it.</p>
+    <p class="caveat x6__punch" data-reveal>None of the four needs anyone&rsquo;s permission to fire. If the design does not work, this page is where you will see it.</p>
 
   </div>
 </section>
@@ -561,7 +572,7 @@ document.documentElement.classList.remove('no-js');
       </div>
       <div class="x9__i">
         <dt>Not a personal target.</dt>
-        <dd>This experiment describes one account and one sizing rule. It sets no goal for any reader&rsquo;s money.</dd>
+        <dd>This experiment describes one account and three loss limits. It sets no goal for any reader&rsquo;s money.</dd>
       </div>
     </dl>
 
@@ -607,7 +618,7 @@ document.documentElement.classList.remove('no-js');
             <li><a href="#scoreboard">Scoreboard</a></li>
             <li><a href="#odds">Honest odds</a></li>
             <li><a href="#rules">Rules</a></li>
-            <li><a href="#kill">Kill criteria</a></li>
+            <li><a href="#kill">What stops it</a></li>
             <li><a href="#log">Public log</a></li>
             <li><a href="#record">Historical data</a></li>
             <li><a href="#follow">Follow</a></li>
@@ -628,11 +639,11 @@ document.documentElement.classList.remove('no-js');
       <div class="x10__cols">
         <p class="x10__p"><strong>Not advice.</strong> Ekantik Capital Advisors LLC is a financial publisher, not a registered investment adviser. This page and the Discord channel are general, educational publications. Nothing here is a recommendation to trade, nothing is tailored to any person&rsquo;s circumstances, and nothing is an offer or solicitation to buy or sell any security or investment product.</p>
 
-        <p class="x10__p"><strong>The experiment.</strong> One live account, holding only the founder&rsquo;s own capital, traded from 1 January 2027 under the rules on this page until it stops at the floor, a rule is breached, or it reaches 31 December 2029, whichever comes first. No outside money is managed, and no investment is offered or solicited. It is not a fund, not an account anyone else can join, and not a managed product.</p>
+        <p class="x10__p"><strong>The experiment.</strong> One live account, holding only the founder&rsquo;s own capital, traded from 1 January 2027 under the rules on this page. There is no end date; trading pauses when a daily, weekly or monthly loss limit is hit, and the experiment ends on a rule breach. No outside money is managed, and no investment is offered or solicited. It is not a fund, not an account anyone else can join, and not a managed product.</p>
 
-        <p class="x10__p"><strong>Not a promise.</strong> A high compounding rate is the aim of the test, not a promise. &ldquo;As fast as possible&rdquo; is a description of the attempt, not a timetable: the window is one to three years, and we consider a high rate unlikely. No result is promised or implied, and nothing here sets a goal for any reader&rsquo;s money.</p>
+        <p class="x10__p"><strong>Not a promise.</strong> A high compounding rate is the aim of the test, not a promise. &ldquo;As fast as possible&rdquo; is a description of the attempt, not a timetable, and we consider a high rate unlikely. No result is promised or implied, and nothing here sets a goal for any reader&rsquo;s money.</p>
 
-        <p class="x10__p"><strong>What is arithmetic.</strong> The reference rates on the scoreboard, the compounding comparisons and the contracts-by-equity strip are arithmetic. They are hypothetical, they are not a forecast, and they do not reflect any trading.</p>
+        <p class="x10__p"><strong>What is arithmetic.</strong> The reference rates on the scoreboard, the compounding comparisons and the portfolio-share chart are arithmetic. They are hypothetical, they are not a forecast, and they do not reflect any trading.</p>
 
         <p class="x10__p"><strong>Track record.</strong> There is no track record yet, and there is no backtest. The record starts with the first live trade on 1 January 2027: each trade is posted in the Ascent Discord as it is placed, losses the same way as wins, and is not an audited or broker-reconciled statement until the monthly broker statement confirms the balance. Results are shown before commissions and fees, which reduce them. Past performance is not indicative of future results.</p>
 
@@ -647,6 +658,7 @@ document.documentElement.classList.remove('no-js');
   </div>
 </footer>
 
+<script src="compound-pie.js" defer></script>
 <script src="motion.js" defer></script>
 </body>
 </html>

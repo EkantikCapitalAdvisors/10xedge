@@ -403,7 +403,7 @@ function experiment(ctx) {
     /* "#the-convexity-experiment" is the real channel's name and may be shown as such. */
     [/Cash[- ]Flow Engine|Compounding Engine|Never Lose Money|(?<!the-)Convexity/i, 'a label from the superseded protocol'],
     /* Superseded by the charter's rules. */
-    [/earned[- ]doubling|six uncorrelated|weekly (loss )?cap|Expression Gate|Fidelity Gate/i, 'a rule from the superseded protocol — the charter has three kill criteria and one sizing rule'],
+    [/earned[- ]doubling|six uncorrelated|Expression Gate|Fidelity Gate/i, 'a rule from the superseded protocol — the charter has three kill criteria and one sizing rule'],
   ];
   for (const [re, why] of FORBIDDEN_CONTENT) {
     const m = allCopy.match(new RegExp(`.{0,60}(?:${re.source}).{0,60}`, 'i'));
@@ -432,10 +432,8 @@ function experiment(ctx) {
     [/The only failed experiment is one where a rule is broken/i, 'honest odds: the only failed experiment'],
     [/No additions, no withdrawals/i, 'rule: no additions, no withdrawals'],
     [/1 January 2027/, 'rule: the start date'],
-    [/31 December 2029/, 'rule: the three-year hard stop'],
     [/as fast as possible/i, '"as fast as possible" (operator, 2026-11-26)'],
-    [/one to three years/i, 'the time caveat: one to three years'],
-    [new RegExp(`One contract per \\$${(X.protocol || {}).contractPerUsd?.toLocaleString('en-US')} of account equity`, 'i'), 'rule: position sizing'],
+    [/There is no end date/i, 'no end date (operator, 2026-12-16)'],
     [/Any amendment is published and countersigned before it takes effect/i, 'rule: rule changes'],
     [/reported as a breach, not a result/i, 'kill criterion: rule breach'],
     [/Losses are posted the same way as wins/i, 'public log: losses posted the same way as wins'],
@@ -458,18 +456,21 @@ function experiment(ctx) {
 
   /* The numbers the operator set on 2026-11-11 must be the ones on the page. */
   const rules = section('rules'), kill = section('kill');
-  if (!new RegExp(`${pr.riskPerTradePct}% of the account`).test(rules)) F('RULES', `the rules do not state the ${pr.riskPerTradePct}% maximum risk per trade`);
-  if ((rules.match(new RegExp(`${pr.openRiskPct}% of the account`, 'g')) || []).length < 2 && pr.riskPerTradePct === pr.openRiskPct)
-    F('RULES', `the rules do not state both limits (${pr.riskPerTradePct}% per trade and ${pr.openRiskPct}% total open risk)`);
-  if (!new RegExp(`\\$${pr.floorUsd.toLocaleString('en-US')}`).test(kill)) F('RULES', `the kill criteria do not state the $${pr.floorUsd} floor`);
-  if (!new RegExp(`last ${pr.edgeWindowTrades} trades`).test(kill)) F('RULES', `the edge check does not state the last-${pr.edgeWindowTrades}-trades window`);
+  /* Operator, 2026-12-16: the rules are three loss limits. */
+  const LL = pr.lossLimitsUsd || {};
+  for (const [k, v] of Object.entries(LL)) {
+    const $ = `\\$${v.toLocaleString('en-US')}`;
+    if (!new RegExp(`Maximum loss per ${k}[\\s\\S]{0,200}${$}`).test(rules)) F('RULES', `the rules do not state the $${v} ${k} loss limit`);
+    if (!new RegExp($).test(kill)) F('RULES', `"what stops it" does not state the $${v} ${k} limit`);
+  }
+  if (/\bfloor\b|per trade|open risk|contracts? per/i.test(rules + kill)) F('RULES', 'a superseded rule (floor, per-trade, open-risk or sizing) is in the rules or kill criteria');
   if (!new RegExp(`in ${pr.posting}`).test(section('log'))) F('RULES', `the public log does not say trades are posted in ${pr.posting}`);
 
   const kc = (stripped.match(/<ol class="x6__kc"[\s\S]*?<\/ol>/) || [''])[0];
   const kcN = (kc.match(/<li>/g) || []).length;
-  if (kcN !== 3) F('STRUCTURE', `the kill-criteria list has ${kcN} items — the charter names three (floor, rule breach, edge check)`);
+  if (kcN !== 4) F('STRUCTURE', `the stop list has ${kcN} items — three loss limits and the rule breach`);
   const oddsRows = ((stripped.match(/<table class="xtbl x3__tbl"[\s\S]*?<\/table>/) || [''])[0].match(/<tr>/g) || []).length - 1;
-  if (oddsRows !== 3) F('STRUCTURE', `the honest-odds table has ${oddsRows} outcomes — the charter names three, and the floor must be one of them`);
+  if (oddsRows !== 3) F('STRUCTURE', `the honest-odds table has ${oddsRows} outcomes — the page names three`);
   if ((body.match(/<dl class="x9__list"[\s\S]*?<\/dl>/) || [''])[0].split('<dt>').length - 1 !== 6)
     F('STRUCTURE', 'the "what this is not" list does not have the charter\'s six items');
 
@@ -487,12 +488,12 @@ function experiment(ctx) {
   if (!/not a forecast/i.test(section('compounding')) || !/not a projection of Ascent/i.test(section('compounding')))
     F('HYPOTHETICAL', 'the compounding comparison is not labelled as arithmetic, not a forecast or a projection of Ascent');
   if (/10×|10&times;/.test(stripped)) F('SCOPE', 'a 10× target is on the page — dropped by the operator on 2026-12-16');
-  if (!/one to three years/i.test(top)) F('MISSING-REQUIRED', 'the hero states "as fast as possible" without the one-to-three-years caveat');
   if (!/may not happen at all/i.test(top)) F('MISSING-REQUIRED', 'the hero does not say it may not happen at all');
-  if (!/31 December 2029/.test(top)) F('MISSING-REQUIRED', 'the hero does not say where the experiment stops (31 December 2029)');
+  if (!/no end date/i.test(top)) F('MISSING-REQUIRED', 'the hero does not say there is no end date');
+  if (/31 December 2029|one to three years|\bthe floor\b|\bFloor\b/.test(allCopy)) F('FIGURE-DRIFT', 'an end date, a time window or a floor is on the page — removed by the operator on 2026-12-16');
   /* Superseded on 2026-11-26. */
   if (/1 December 2026|30 November 2027|twelve months|12 months/i.test(allCopy))
-    F('FIGURE-DRIFT', 'a superseded date or length is on the page (1 December 2026, 30 November 2027, twelve months) — it starts 1 January 2027 and runs up to 31 December 2029');
+    F('FIGURE-DRIFT', 'a superseded date or length is on the page (1 December 2026, 30 November 2027, twelve months) — it starts 1 January 2027 and has no end date');
   if (/charter dated/i.test(allCopy))
     F('CHARTER', 'the page cites the charter by date, but that charter still says 1 December 2026 to 30 November 2027');
 
@@ -503,9 +504,7 @@ function experiment(ctx) {
 
   /* Every trajectory block says, inside itself, what it is. */
   if (!/not a forecast/i.test(section('scoreboard'))) F('HYPOTHETICAL', 'the scoreboard shows a pace line without "not a forecast"');
-  if (!/not a projection/i.test(rules)) F('HYPOTHETICAL', 'the sizing strip is not labelled "not a projection"');
   if (!/not a projection/i.test(section('why'))) F('HYPOTHETICAL', 'the payoff sketch is not labelled "not a projection"');
-  if (!/Floor/.test(section('scoreboard'))) F('STRUCTURE', 'the scoreboard does not draw the floor');
 
   /* ---------- 3. No demo data (operator, 2026-12-16: the record is the live Discord feed) */
   const H = X.history || {};
@@ -547,8 +546,6 @@ function experiment(ctx) {
   const d = H.defects || {};
   if (!ch.verified || !ac.verified || !pr.verified)
     G('SET ITEMS', 'a rule or date in figures.json → experiment is not verified by the operator');
-  if (!(pr.sizingBelowStart || {}).verified)
-    G('SET ITEMS', `position sizing below $${(pr.contractPerUsd * 2).toLocaleString('en-US')} — "one contract per $${pr.contractPerUsd.toLocaleString('en-US')}" read literally is zero contracts after the first loss. The page says one contract until equity reaches $${(pr.contractPerUsd * 2).toLocaleString('en-US')}. Confirm that reading.`);
   if (!wi.countersigned) {
     G('WITNESS', `${wi.name ? wi.name.split(' ')[0] : 'the witness'} has not countersigned the charter.`);
     if (!/countersignature of this charter is still pending/i.test(allCopy))
@@ -556,7 +553,7 @@ function experiment(ctx) {
   } else if (/still pending/i.test(section('kill')))
     F('UNVERIFIED-CLAIM', 'figures.json says the charter is countersigned, but the page still says pending');
   if (!(X.attorneyReview || {}).done)
-    G('ATTORNEY', 'the public wording has not been reviewed by an attorney — especially "10×", the sizing strip, and "financial publisher, not a registered investment adviser".');
+    G('ATTORNEY', 'the public wording has not been reviewed by an attorney — especially the loss limits, the compounding arithmetic, and "financial publisher, not a registered investment adviser".');
   if (!(X.published || {}).on)
     G('PUBLISH', `the rules must be published before the first trade on ${ch.startDate}. This page is that publication; it goes live only on the operator's go-ahead.`);
   if (!(X.charterAmendment || {}).done)

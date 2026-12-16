@@ -49,7 +49,8 @@ export async function charts(root) {
   const rates = C.refRatesPct || [100, 50];
   const refAt = (r, d) => C.startUsd * Math.pow(1 + r / 100, d / 365);
   const topUsd = refAt(Math.max(...rates), C.days);
-  const yMin = Math.min(P.floorUsd * 0.8, ...lows.map(v => v * 0.8)), yMax = Math.max(topUsd, ...lows) * 1.13;
+  const L = P.lossLimitsUsd;
+  const yMin = Math.min(C.startUsd * 0.5, ...lows.map(v => v * 0.8)), yMax = Math.max(topUsd, ...lows) * 1.13;
   const ly = v => (1 - (Math.log(v) - Math.log(yMin)) / (Math.log(yMax) - Math.log(yMin))) * 100;   // % from top
   const lx = d => Math.max(0, Math.min(C.days, d)) / C.days * 100;
   const P10 = v => +(v * 10).toFixed(1);                                 // % → viewBox units (0..1000)
@@ -58,7 +59,6 @@ export async function charts(root) {
   const grid = [1, 2, 4, 8].map(m => ({ m, v: C.startUsd * m }));
   /* The window is up to three years. Year marks sit on the anniversaries of the start. */
   const years = [0, 365, 731, C.days];
-  const fy = ly(P.floorUsd);
 
   let eqPath = '', endDot = '', endTag = '';
   if (live) {
@@ -78,7 +78,7 @@ export async function charts(root) {
   };
   const readout = !live
     ? `The clock starts on ${dayLong(C.startDate)}. On day <span class="num--rule">0</span> the account and both reference lines are the same point: <span class="num--rule">${usd(C.startUsd)}</span>.`
-    : `As of ${day(R.asOf)}, day <span class="mono">${R.day}</span>: equity <span class="mono">${usd(R.balanceUsd)}</span>, or <span class="mono">${f2(mult(R.balanceUsd))}&times;</span> the start &mdash; <strong>${rel(R.balanceUsd, R.ref[rates[0]])} the ${rates[0]}% line</strong> and ${rel(R.balanceUsd, R.ref[rates[1]])} the ${rates[1]}% line, <span class="mono">${usd(R.toFloorUsd)}</span> above the floor.`;
+    : `As of ${day(R.asOf)}, day <span class="mono">${R.day}</span>: equity <span class="mono">${usd(R.balanceUsd)}</span>, or <span class="mono">${f2(mult(R.balanceUsd))}&times;</span> the start &mdash; <strong>${rel(R.balanceUsd, R.ref[rates[0]])} the ${rates[0]}% line</strong> and ${rel(R.balanceUsd, R.ref[rates[1]])} the ${rates[1]}% line.`;
 
   const scoreboard = `<figure class="xc" role="group" aria-labelledby="xc-cap">
   <div class="xc__frame">
@@ -86,13 +86,11 @@ export async function charts(root) {
       <svg class="xc__svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
 ${years.slice(1, -1).map(q => `        <line class="xc__vgrid" x1="${P10(lx(q))}" x2="${P10(lx(q))}" y1="0" y2="1000"/>`).join('\n')}
 ${grid.map(g => `        <line class="xc__grid" x1="0" x2="1000" y1="${P10(ly(g.v))}" y2="${P10(ly(g.v))}"/>`).join('\n')}
-        <line class="xc__floor" x1="0" x2="1000" y1="${P10(fy)}" y2="${P10(fy)}"/>
 ${rates.map((r, i) => `        <path class="xc__pace${i ? ' xc__pace--slow' : ''}" d="M0,${P10(ly(C.startUsd))} L1000,${P10(ly(refAt(r, C.days)))}"/>`).join('\n')}
         ${eqPath}
       </svg>
 ${grid.map(g => `      <span class="xc__y num--rule" style="--y:${pc(ly(g.v))}">${multLabel(g.m)}</span>`).join('\n')}
 ${grid.filter(g => g.m > 1).map(g => `      <span class="xc__band num--rule" style="--y:${pc(ly(g.v))}">${usd(g.v)}</span>`).join('\n')}
-      <span class="xc__band xc__band--floor num--rule" style="--y:${pc(fy)}">Floor &middot; ${usd(P.floorUsd)}</span>
 ${rates.map((r, i) => `      <span class="xc__tag xc__tag--pace${i ? ' xc__tag--below' : ''}" style="--x:${pc(lx(tagX[i]))};--y:${pc(ly(refAt(r, tagX[i])))}"><span class="num--rule">${r}%</span> a year, compounded</span>`).join('\n')}
       <span class="xc__dot" style="--x:0%;--y:${pc(ly(C.startUsd))}" aria-hidden="true"></span>
       ${endDot}
@@ -105,8 +103,7 @@ ${years.map((q, i) => `      <span class="xc__xl num--rule" style="--x:${pc(lx(q
   <figcaption class="xc__cap" id="xc-cap">
     <span class="xc__key"><span class="xc__sws" aria-hidden="true"><span class="xc__sw xc__sw--pace"></span><span class="xc__sw xc__sw--slow"></span></span><span>Reference lines &mdash; what the <span class="num--rule">${usd(C.startUsd)}</span> start would become at a constant <span class="num--rule">${rates[0]}%</span> and <span class="num--rule">${rates[1]}%</span> a year, compounded. They are arithmetic for comparison, not a forecast or a target.</span></span>
     <span class="xc__key"><span class="xc__sw xc__sw--eq" aria-hidden="true"></span><span>Account equity &mdash; ${live ? 'steps on each closed trade.' : 'drawn here from the first closed trade.'}</span></span>
-    <span class="xc__key"><span class="xc__sw xc__sw--floor" aria-hidden="true"></span><span>Floor &mdash; equity closing at or below <span class="num--rule">${usd(P.floorUsd)}</span> ends the experiment.</span></span>
-    <span class="xc__scale">Log scale: every doubling is the same height. Dollar figures are multiples of the <span class="num--rule">${usd(C.startUsd)}</span> start.</span>
+    <span class="xc__scale">Log scale: every doubling is the same height. Dollar figures are multiples of the <span class="num--rule">${usd(C.startUsd)}</span> start. The chart shows the first three years; the experiment has no end date.</span>
   </figcaption>
   <p class="xc__read">${readout}</p>
 </figure>`;
@@ -115,42 +112,25 @@ ${years.map((q, i) => `      <span class="xc__xl num--rule" style="--x:${pc(lx(q
   const bal = live ? R.balanceUsd : C.startUsd;
   const cls = live ? 'mono' : 'num--rule';
   const dayN = live ? R.day : 0;
-  const contracts = live ? R.contracts : Math.max(1, Math.floor(C.startUsd / P.contractPerUsd));
   const tiles = `<dl class="xt">
   <div class="xt__i"><dt class="xt__k">Equity</dt><dd class="xt__v ${cls}">${usd(bal)}</dd><dd class="xt__s">started at <span class="num--rule">${usd(C.startUsd)}</span></dd></div>
   <div class="xt__i"><dt class="xt__k">Multiple</dt><dd class="xt__v ${cls}">${f2(mult(bal))}&times;</dd><dd class="xt__s">of the starting capital</dd></div>
-  <div class="xt__i"><dt class="xt__k">Contracts in play</dt><dd class="xt__v ${cls}">${contracts}</dd><dd class="xt__s">one per <span class="num--rule">${usd(P.contractPerUsd)}</span> of equity</dd></div>
-  <div class="xt__i"><dt class="xt__k">Day</dt><dd class="xt__v ${cls}">${dayN.toLocaleString('en-US')}</dd><dd class="xt__s">of <span class="num--rule">${C.days.toLocaleString('en-US')}</span> at most</dd></div>
+  <div class="xt__i"><dt class="xt__k">Max loss / day</dt><dd class="xt__v num--rule">${usd(L.day)}</dd><dd class="xt__s"><span class="num--rule">${usd(L.week)}</span> a week &middot; <span class="num--rule">${usd(L.month)}</span> a month</dd></div>
+  <div class="xt__i"><dt class="xt__k">Day</dt><dd class="xt__v ${cls}">${dayN.toLocaleString('en-US')}</dd><dd class="xt__s">no end date</dd></div>
 </dl>`;
 
-  const status = !live ? 'Pre-launch' : R.floorBreached ? 'Stopped at the floor' : R.ended ? 'Ended' : 'Live';
+  const status = !live ? 'Pre-launch' : R.breached ? 'Ended on a rule breach' : 'Live';
   const rail = `<dl class="xr">
   <div class="xr__i"><dt>Status</dt><dd>${status}</dd></div>
-  <div class="xr__i"><dt>Day</dt><dd><span class="${cls}">${dayN.toLocaleString('en-US')}</span> of <span class="num--rule">${C.days.toLocaleString('en-US')}</span></dd></div>
+  <div class="xr__i"><dt>Day</dt><dd><span class="${cls}">${dayN.toLocaleString('en-US')}</span></dd></div>
   <div class="xr__i"><dt>Equity</dt><dd><span class="${cls}">${usd(bal)}</span></dd></div>
   <div class="xr__i"><dt>Multiple</dt><dd><span class="${cls}">${f2(mult(bal))}&times;</span></dd></div>
-  <div class="xr__i"><dt>Contracts</dt><dd><span class="${cls}">${contracts}</span></dd></div>
+  <div class="xr__i"><dt>Max loss / day</dt><dd><span class="num--rule">${usd(L.day)}</span></dd></div>
   <div class="xr__i"><dt>Trades</dt><dd><span class="${cls}">${live ? R.trades : 0}</span></dd></div>
 </dl>`;
   const railStamp = live
     ? `As of ${day(R.asOf)}. A dated snapshot, rebuilt by hand &mdash; not a live feed.`
     : `The first trade is on ${dayLong(C.startDate)}. These are the opening values.`;
-
-  /* ===================== X5 · contracts by equity ===================== */
-  const steps = Array.from({ length: 8 }, (_, i) => ({ n: i + 1, at: (i + 1) * P.contractPerUsd }));
-  const marks = [steps[0], steps[Math.floor(steps.length / 3)], steps[Math.floor(steps.length * 2 / 3)], steps[steps.length - 1]];
-  const strip = `<figure class="xk" role="group" aria-labelledby="xk-cap">
-  <ol class="xk__bars" role="list">
-${steps.map(s => `    <li class="xk__c" style="--h:${pc(s.n / steps.length * 100)}"><span class="xk__bar" aria-hidden="true"></span><span class="xk__n num--rule">${s.n}<span class="sr-only"> contract${s.n > 1 ? 's' : ''} from ${usd(s.at)} of equity</span></span></li>`).join('\n')}
-  </ol>
-  <div class="xk__ax" aria-hidden="true">
-${marks.map(s => `    <span class="xk__al num--rule" style="--x:${pc((s.n - 0.5) / steps.length * 100)}">${usd(s.at)}</span>`).join('\n')}
-  </div>
-  <figcaption class="xs xk__cap" id="xk-cap">Contracts per trade, by account equity. The rule is arithmetic, not a projection: the account only reaches a step if the trades take it there.</figcaption>
-</figure>`;
-
-  /* How many maximum-size losses in a row take the starting capital to the floor. */
-  const lossesToFloor = Math.ceil(Math.log(P.floorUsd / C.startUsd) / Math.log(1 - P.riskPerTradePct / 100));
 
   /* ===================== X3b · the arithmetic of compounding ===================== */
   /* Operator, 2026-12-16: show how a smaller account at a higher rate overtakes a larger
@@ -260,15 +240,14 @@ ${ladder.map(l => `  <div class="xq__step"><dt><span class="num--rule">${l.r}%</
 
   const OL = H.overLimit;
   const blocks = {
-    scoreboard, tiles, rail, strip, payoff, ledger, spark,
+    scoreboard, tiles, rail, payoff, ledger, spark,
     'rail-stamp': railStamp,
     reconcile: reconcile.map(s => `<p class="xs xd__note">${s}</p>`).join('\n        '),
     'ci-sentence': `Read that demo average with its error bars: on <span class="mono">${H.rSample}</span> alerts with a logged risk it sits somewhere between <span class="mono">${signedR(H.avgRCi95[0])}</span> and <span class="mono">${signedR(H.avgRCi95[1])}</span> at <span class="num--ext">95%</span> confidence.`,
-    'fit-sentence': `These demo alerts were not sized under the experiment&rsquo;s rules. <span class="mono">${OL.count}</span> of the <span class="mono">${OL.of}</span> with a logged risk put more than <span class="num--rule">${usd(OL.limitUsd)}</span> at risk &mdash; above the <span class="num--rule">${P.riskPerTradePct}%</span> limit on a <span class="num--rule">${usd(C.startUsd)}</span> account. The live account cannot take those trades at that size.`,
     'compound-chart': compoundChart,
     'compound-table': compoundTable,
     'compound-ladder': compoundLadder,
-    'floor-sentence': `From <span class="num--rule">${usd(C.startUsd)}</span>, ${word(lossesToFloor)} maximum-size losses in a row reach the floor.`,
+    'limits-sentence': `By rule, a losing stretch is capped at <span class="num--rule">${usd(L.day)}</span> in a day, <span class="num--rule">${usd(L.week)}</span> in a week and <span class="num--rule">${usd(L.month)}</span> in a month &mdash; ${Math.round(L.month / C.startUsd * 100)}% of the <span class="num--rule">${usd(C.startUsd)}</span> start in the worst month. A run of losing months can still take most of the account.`,
     witness: X.witness.countersigned
       ? `<strong>${X.witness.name}</strong>, the independent witness, has approved these rules. The call on a breach is his, not the operator&rsquo;s, and any amendment needs his countersignature before it takes effect.`
       : `<strong>${X.witness.name}</strong> is the independent witness. <strong>His countersignature of this charter is still pending</strong>, and it is stated here because a rulebook that hides its own gaps is not one.`,
@@ -286,21 +265,20 @@ ${ladder.map(l => `  <div class="xq__step"><dt><span class="num--rule">${l.r}%</
     'discord.channelName': X.discord.channelName,
     'discord.server': X.discord.server,
     'start.date': dayLong(C.startDate),
-    'end.date': dayLong(C.endDate),
     'start.usd': usd(C.startUsd),
     'cmp.aStart': usd0(CA.start), 'cmp.aRate': String(CA.rate), 'cmp.aYears': String(aM),
     'cmp.bStart': usd0(CB.start), 'cmp.bRate': String(CB.rate), 'cmp.bYears': String(bM),
     'cmp.cross': String(cross), 'cmp.startUsd': usd0(C.startUsd),
-    'floor.pct': String(Math.round((1 - P.floorUsd / C.startUsd) * 100)),
     'charter.date': dayLong(X.charter.dated),
-    'rule.risk': String(P.riskPerTradePct),
-    'rule.riskUsd': usd(C.startUsd * P.riskPerTradePct / 100),
-    'rule.open': String(P.openRiskPct),
-    'rule.per': usd(P.contractPerUsd),
-    'rule.second': usd(P.contractPerUsd * 2),
-    'rule.floor': usd(P.floorUsd),
-    'rule.floorDays': String(P.floorReportDays),
-    'rule.edge': String(P.edgeWindowTrades),
+    'cmp.startRaw': String(C.startUsd),
+    'cmp.pieA': (() => { const a = C.startUsd * 2 ** 10, b = 1e5 * 1.15 ** 10; return String(Math.round(a / (a + b) * 100)); })(),
+    'cmp.pieB': (() => { const a = C.startUsd * 2 ** 10, b = 1e5 * 1.15 ** 10; return String(100 - Math.round(a / (a + b) * 100)); })(),
+    'cmp.pieAVal': '$' + (C.startUsd * 2 ** 10 / 1e6).toFixed(2) + 'M',
+    'cmp.pieBVal': usd(Math.round(1e5 * 1.15 ** 10)),
+    'cmp.pieTot': '$' + ((C.startUsd * 2 ** 10 + 1e5 * 1.15 ** 10) / 1e6).toFixed(2) + 'M',
+    'rule.day': usd(L.day),
+    'rule.week': usd(L.week),
+    'rule.month': usd(L.month),
     'rule.posting': P.posting,
   };
   return { blocks, values };

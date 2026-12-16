@@ -23,6 +23,41 @@
       <!--#chart compound-ladder-->
     </div>
 
+    <div class="xp2" data-reveal id="compound-pie" data-a="{{cmp.startRaw}}" data-b="100000" data-brate="15">
+      <div class="xp2__head">
+        <p class="eyebrow">ONE PORTFOLIO, TWO SLEEVES</p>
+        <h3 class="h3 xp2__t">Where the money comes from</h3>
+        <p class="body xp2__lede">Put both in one portfolio: <span class="num--rule">{{cmp.aStart}}</span> compounding at a high rate, and <span class="num--rule">$100,000</span> at a market rate of <span class="num--rule">15%</span>. Move the year and watch the small sleeve&rsquo;s share of the total grow.</p>
+      </div>
+      <div class="xp2__body">
+        <figure class="xp2__fig" role="group" aria-labelledby="xp2-cap">
+          <svg class="xp2__svg" viewBox="0 0 42 42" role="img" aria-labelledby="xp2-alt">
+            <title id="xp2-alt">Share of the portfolio from each sleeve</title>
+            <circle class="xp2__b" cx="21" cy="21" r="15.915" fill="none" stroke-width="10"/>
+            <circle class="xp2__a" cx="21" cy="21" r="15.915" fill="none" stroke-width="10" stroke-dasharray="{{cmp.pieA}} {{cmp.pieB}}" stroke-dashoffset="25"/>
+          </svg>
+          <p class="xp2__mid"><span class="xp2__pct" data-out="pct">{{cmp.pieA}}%</span><span class="xs">from {{cmp.aStart}}</span></p>
+          <figcaption class="xs xp2__cap" id="xp2-cap">Share of the combined portfolio from each sleeve, at constant rates with nothing added or withdrawn. Arithmetic, not a forecast and not a projection of Ascent.</figcaption>
+        </figure>
+        <div class="xp2__ctl">
+          <fieldset class="xp2__rates">
+            <legend class="xs">Rate on the {{cmp.aStart}} sleeve</legend>
+            <label><input type="radio" name="xp2-rate" value="50"> <span>50%</span></label>
+            <label><input type="radio" name="xp2-rate" value="75"> <span>75%</span></label>
+            <label><input type="radio" name="xp2-rate" value="100" checked> <span>100%</span></label>
+          </fieldset>
+          <label class="xp2__yr"><span class="xs">Year <strong data-out="year">10</strong></span>
+            <input type="range" min="1" max="20" step="1" value="10" aria-label="Year">
+          </label>
+          <dl class="xp2__legend">
+            <div><dt><span class="xp2__sw xp2__sw--a" aria-hidden="true"></span>{{cmp.aStart}} at <span data-out="rate">100</span>%</dt><dd data-out="aVal">{{cmp.pieAVal}}</dd><dd class="xs" data-out="aPct">{{cmp.pieA}}% of the total</dd></div>
+            <div><dt><span class="xp2__sw xp2__sw--b" aria-hidden="true"></span>$100,000 at 15%</dt><dd data-out="bVal">{{cmp.pieBVal}}</dd><dd class="xs" data-out="bPct">{{cmp.pieB}}% of the total</dd></div>
+          </dl>
+          <p class="xs xp2__note" data-out="note">Total <span data-out="tot">{{cmp.pieTot}}</span>.</p>
+        </div>
+      </div>
+    </div>
+
     <p class="note xq__hyp" data-reveal><strong>Read this as arithmetic, not a forecast.</strong> These are constant rates, applied every year without a losing year, before commissions, fees and taxes. They are not a projection of Ascent or of any account, and Ascent has no live record yet. A rate like <span class="num--rule">100%</span> a year is extremely rare and has seldom been sustained; chasing it means taking large risks, and most attempts lose money. Losses compound too: after a <span class="num--rule">50%</span> loss, it takes a <span class="num--rule">100%</span> gain to get back to the start.</p>
 
     <p class="caveat xq__punch" data-reveal>That is why Ascent exists: to find out, in public, how fast an account can compound without breaking its own rules.</p>

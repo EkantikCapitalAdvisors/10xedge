@@ -126,9 +126,8 @@
       "startUsd": 5000,
       "days": 1096,
       "startDate": "2027-01-01",
-      "endDate": "2029-12-31",
       "verified": true,
-      "_source": "Operator 2026-12-16: rebranded 'compounding as fast as possible'; the 10x target is dropped and the start is $5,000 of the founder's own money. The experiment ends at the floor, on a rule breach, or on 2029-12-31, whichever comes first. days = 365 + 366 + 365 (2028 is a leap year). refRatesPct are the constant compounding rates drawn on the scoreboard as arithmetic reference lines, not targets.",
+      "_source": "Operator 2026-12-16: 'compounding as fast as possible'; start $5,000 of the founder's own money; no end date (the experiment demonstrates compounding and runs while the rules hold). days = the three-year span the scoreboard draws, a view window only. refRatesPct are arithmetic reference lines, not targets.",
       "refRatesPct": [
         100,
         50
@@ -144,24 +143,17 @@
     },
     "protocol": {
       "instruments": "SPX options expiring the same day (0DTE) and single-stock options 7-10 days from expiry",
-      "riskPerTradePct": 10,
-      "openRiskPct": 10,
-      "contractPerUsd": 5000,
-      "floorUsd": 2500,
-      "floorReportDays": 7,
-      "edgeWindowTrades": 30,
       "posting": "real time",
       "verified": true,
       "verifiedBy": "Hiren Desai (operator)",
       "verifiedOn": "2026-12-16",
-      "_source": "Charter rules; amended by the operator 2026-12-16: start $5,000, floor $2,500 (half the start), one contract per $5,000 of equity. Unchanged: 10% per trade, 10% total open, edge check over the last 30 trades, trades posted in real time.",
-      "sizingBelowStart": {
-        "reading": "one contract until equity reaches twice the starting capital, then one more for each further $5,000",
-        "verified": true,
-        "verifiedOn": "2026-12-16",
-        "_source": "Operator 2026-12-16: one contract per $5,000 of equity; one contract until $10,000."
-      },
-      "countersigned": true
+      "_source": "Operator 2026-12-16: the rules are limited to three loss limits — $500 a day, $1,000 a week, $2,000 a month, each the net loss counted from that day's, week's or month's opening balance. No floor, no end date, no per-trade, open-risk or sizing rule. Trades posted in real time.",
+      "countersigned": true,
+      "lossLimitsUsd": {
+        "day": 500,
+        "week": 1000,
+        "month": 2000
+      }
     },
     "costs": {
       "basis": "gross",
@@ -599,7 +591,7 @@
       "done": false,
       "on": "2026-12-16",
       "document": "_docs/ASCENT-CHARTER.md",
-      "_gate": "The rules were amended on 2026-12-16 (start $5,000, floor $2,500, one contract per $5,000, no 10x target). _docs/ASCENT-CHARTER.md still describes the 26 November rules and must be re-issued, and the witness must countersign the amendment before the first trade on 1 January 2027."
+      "_gate": "The rules were amended on 2026-12-16 (start $5,000; no 10x target, no floor, no end date; the only risk rules are loss limits of $500 a day, $1,000 a week and $2,000 a month). _docs/ASCENT-CHARTER.md still describes the 26 November rules and must be re-issued, and the witness must countersign the amendment before the first trade on 1 January 2027."
     },
     "journalCleanup": {
       "done": true,

@@ -2,30 +2,35 @@
   <div class="wrap">
 
     <header class="sec-head">
-      <p class="eyebrow" data-reveal>KILL CRITERIA</p>
-      <h2 class="sec-title" id="kill-title" data-reveal style="--d:80ms">Three things end it early.</h2>
-      <p class="lede" data-reveal style="--d:160ms">The experiment stops if any one of these happens. Each is published in advance, and none of them asks for an opinion.</p>
+      <p class="eyebrow" data-reveal>WHAT STOPS IT</p>
+      <h2 class="sec-title" id="kill-title" data-reveal style="--d:80ms">Three limits pause it. One thing ends it.</h2>
+      <p class="lede" data-reveal style="--d:160ms">Each is published in advance, and none of them asks for an opinion.</p>
     </header>
 
     <ol class="x6__kc" role="list" data-reveal>
       <li>
         <span class="x6__n num--rule">1</span>
-        <h3 class="h3 x6__t">Floor</h3>
-        <p class="body x6__r">Account equity closes at or below <span class="num--rule">{{rule.floor}}</span>. Trading stops. A final report follows within <span class="num--rule">{{rule.floorDays}}</span> days.</p>
+        <h3 class="h3 x6__t">Daily limit</h3>
+        <p class="body x6__r">The day&rsquo;s net loss reaches <span class="num--rule">{{rule.day}}</span>. No more trades that day.</p>
       </li>
       <li>
         <span class="x6__n num--rule">2</span>
-        <h3 class="h3 x6__t">Rule breach</h3>
-        <p class="body x6__r">Any trade outside the rules above. The experiment ends and is reported as a breach, not a result.</p>
+        <h3 class="h3 x6__t">Weekly limit</h3>
+        <p class="body x6__r">The week&rsquo;s net loss reaches <span class="num--rule">{{rule.week}}</span>. No more trades that week.</p>
       </li>
       <li>
         <span class="x6__n num--rule">3</span>
-        <h3 class="h3 x6__t">Edge check</h3>
-        <p class="body x6__r">Expectancy over the last <span class="num--rule">{{rule.edge}}</span> trades turns negative. Trading pauses until the witness reviews it.</p>
+        <h3 class="h3 x6__t">Monthly limit</h3>
+        <p class="body x6__r">The month&rsquo;s net loss reaches <span class="num--rule">{{rule.month}}</span>. No more trades that month, and a written review is posted before trading resumes.</p>
+      </li>
+      <li>
+        <span class="x6__n num--rule">4</span>
+        <h3 class="h3 x6__t">Rule breach</h3>
+        <p class="body x6__r">Any trade outside the rules above. The experiment ends and is reported as a breach, not a result.</p>
       </li>
     </ol>
 
-    <p class="x6__else" data-reveal>Otherwise it runs until {{end.date}}.</p>
+    <p class="x6__else" data-reveal>Otherwise it keeps running. There is no end date.</p>
 
     <hr class="rule x6__seam">
 
@@ -37,7 +42,7 @@
       <p class="body x6__b"><!--#chart witness--></p>
     </div>
 
-    <p class="caveat x6__punch" data-reveal>None of the three needs anyone&rsquo;s permission to fire. If the design does not work, this page is where you will see it.</p>
+    <p class="caveat x6__punch" data-reveal>None of the four needs anyone&rsquo;s permission to fire. If the design does not work, this page is where you will see it.</p>
 
   </div>
 </section>

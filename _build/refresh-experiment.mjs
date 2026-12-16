@@ -118,7 +118,7 @@ const series = rows.map((r, i) => {
 
 /* The experiment caps risk per trade as a share of the account. These alerts were
    logged before that rule existed: count how many would not have fitted it at the start. */
-const limitUsd = X.challenge.startUsd * X.protocol.riskPerTradePct / 100;
+const limitUsd = X.protocol.lossLimitsUsd.day;
 const withRisk = rows.filter(r => num(r.risk_dollars) > 0);
 const overLimit = withRisk.filter(r => num(r.risk_dollars) > limitUsd).length;
 
@@ -148,12 +148,11 @@ const history = {
 const ch = X.challenge, pr = X.protocol;
 const todayArg = (process.argv.find(a => a.startsWith('--today=')) || '').slice(8);
 const today = todayArg ? parseDate(todayArg) : new Date(new Date().toDateString());
-const contractsAt = bal => Math.max(1, Math.floor(bal / pr.contractPerUsd));
 const start = ch.startDate ? parseDate(ch.startDate) : null;
 let run = {
-  started: false, startDate: start ? iso(start) : null, endDate: ch.endDate || null, fills: [],
-  balanceUsd: ch.startUsd, multiple: 1, contracts: contractsAt(ch.startUsd),
-  toFloorUsd: ch.startUsd - pr.floorUsd, day: 0, trades: 0, asOf: null,
+  started: false, startDate: start ? iso(start) : null, fills: [],
+  balanceUsd: ch.startUsd, multiple: 1,
+  day: 0, trades: 0, asOf: null,
 };
 if (start && today >= start) {
   const inRun = rows.filter(r => { const d = dateOf(r); return d && d >= start; });
@@ -163,14 +162,12 @@ if (start && today >= start) {
     const d = dateOf(r);
     return { id: r.trade_num, date: iso(d), day: Math.round((d - start) / 864e5), pl: num(r.dollar_pl), bal };
   });
-  const day = Math.min(ch.days, Math.round((today - start) / 864e5));
+  const day = Math.round((today - start) / 864e5);
   const s = stats(inRun);
   run = {
-    started: true, ended: day >= ch.days, startDate: iso(start), endDate: ch.endDate || null,
+    started: true, startDate: iso(start),
     fills, balanceUsd: bal,
     multiple: +(bal / ch.startUsd).toFixed(2),
-    contracts: contractsAt(bal), toFloorUsd: bal - pr.floorUsd,
-    floorBreached: fills.some(f => f.bal <= pr.floorUsd),
     day, asOf: iso(today), trades: s.trades, wins: s.wins, losses: s.losses, netUsd: s.netUsd,
     /* Reference lines: what a constant compounding rate would have made of the start
        by this day. Arithmetic for comparison, not a target. */
@@ -186,9 +183,9 @@ console.log(`  unique      : ${unique.wins}W / ${unique.losses}L · ${unique.win
 console.log(`  as dashboard: ${asDashboard.trades} fills · ${asDashboard.winRatePct}% · net $${asDashboard.netUsd} · PF ${asDashboard.profitFactor}`);
 console.log(`  dated ${history.firstDated} → ${history.lastDated} · gross check: ${grossMatches}/${priced.length} priced rows equal (exit − entry) × 100`);
 console.log(`  defects     : duplicated ${duplicated.join(', ') || 'none'} · undated ${undated.join(', ') || 'none'} · no risk ${riskless.join(', ') || 'none'} · import-dated ${importDated.join(', ') || 'none'}`);
-console.log(`  rule fit    : ${overLimit} of ${withRisk.length} alerts with a logged risk exceed $${limitUsd} (${pr.riskPerTradePct}% of $${ch.startUsd})`);
+console.log(`  rule fit    : ${overLimit} of ${withRisk.length} alerts with a logged risk exceed $${limitUsd} (the daily loss limit)`);
 console.log(run.started
-  ? `Experiment run — from ${run.startDate}, as of ${run.asOf}: ${run.trades} fills · equity $${run.balanceUsd} · ${run.multiple}× · ${run.contracts} contract(s) · day ${run.day} of ${ch.days} · at constant rates ${Object.entries(run.ref).map(([r, v]) => `${r}% $${v}`).join(', ')}`
+  ? `Experiment run — from ${run.startDate}, as of ${run.asOf}: ${run.trades} fills · equity $${run.balanceUsd} · ${run.multiple}× · day ${run.day} · at constant rates ${Object.entries(run.ref).map(([r, v]) => `${r}% $${v}`).join(', ')}`
   : `Experiment run — starts ${run.startDate || '(no date set)'}: the page renders its pre-launch state`);
 console.log(bar);
 
