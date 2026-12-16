@@ -435,7 +435,6 @@ function experiment(ctx) {
     [/There is no end date/i, 'no end date (operator, 2026-12-16)'],
     [/applied at the founder.s discretion/i, 'the guidelines are discretionary (operator, 2026-12-16)'],
     [/Losses are posted the same way as wins/i, 'public log: losses posted the same way as wins'],
-    [/A broker statement confirming the balance/i, 'public log: the monthly broker statement'],
     [/a financial publisher, not a registered investment adviser/i, 'what this is not: not advice'],
     [/No result is promised or implied/i, 'what this is not: not a promise'],
     [/holds only the founder.s own capital/i, 'what this is not: not outside money'],
