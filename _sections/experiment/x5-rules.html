@@ -24,7 +24,7 @@
           </tr>
           <tr>
             <th scope="row">End</th>
-            <td data-k="Value">When the account reaches <span class="num--rule">{{multiple}}&times;</span>, or {{end.date}} at the latest</td>
+            <td data-k="Value">At the floor, on a rule breach, or on {{end.date}}, whichever comes first</td>
           </tr>
           <tr>
             <th scope="row">Instruments</th>
@@ -53,7 +53,7 @@
     <div class="x5__size" data-reveal>
       <p class="eyebrow x5__k">HOW SIZE STEPS UP</p>
       <!--#chart strip-->
-      <p class="note x5__sum">Position size steps up by one contract for every <span class="num--rule">{{rule.per}}</span> of account equity, and steps back down the same way. The account trades one contract until equity reaches <span class="num--rule">{{rule.second}}</span>. Because size follows equity, the target is a multiple, not a dollar figure: the same rules run at any account size from the minimum.</p>
+      <p class="note x5__sum">Position size steps up by one contract for every <span class="num--rule">{{rule.per}}</span> of account equity, and steps back down the same way. The account trades one contract until equity reaches <span class="num--rule">{{rule.second}}</span>. Because size follows equity, gains are reinvested automatically &mdash; that is the compounding &mdash; and the same rules run at any account size from the minimum.</p>
     </div>
 
     <p class="note x5__draft" data-reveal><strong>Published before the first trade.</strong> These rules appear here before the first trade on {{start.date}}, and they hold for the whole window, however long it runs.</p>

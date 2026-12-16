@@ -1,0 +1,49 @@
+/* ---------- X3b · THE ARITHMETIC OF COMPOUNDING --------------------------
+   Two hypothetical constant-rate accounts and a years-to-$1M ladder. Tokens
+   only; the higher-rate line is ink, the larger-base line is muted.
+   ------------------------------------------------------------------------ */
+.xq__facts { margin: clamp(var(--s-6), 4vw, var(--s-8)) 0 0; display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--line); }
+.xq__fact { padding: var(--s-5) var(--s-5) var(--s-5) 0; border-bottom: 1px solid var(--line); }
+.xq__fact dt { font-family: var(--font-display, Georgia, serif); font-size: var(--t-fig-lg); letter-spacing: -.03em; color: var(--ink); line-height: 1.05; }
+.xq__fact dd { margin: var(--s-2) 0 0; color: var(--ink-2); max-width: 30ch; }
+
+.xq__grid { margin-top: clamp(var(--s-7), 5vw, var(--s-9)); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-8); }
+.xq { margin: 0; }
+.xq__plot { position: relative; height: clamp(17rem, 30vw, 22rem); margin-right: 1rem; }
+.xq__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.xq__a { fill: none; stroke: var(--ink); stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.xq__b { fill: none; stroke: var(--ink-4); stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-dasharray: 6 5; }
+.xq__m { stroke: var(--gold-deep); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 2 4; }
+.xq__x { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.xq__lbl { position: absolute; left: 0; top: var(--y); transform: translateY(-130%); font-size: var(--t-xs); color: var(--gold-deep); }
+.xq__dot { position: absolute; left: var(--x); top: var(--y); width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--bg); }
+.xq__dot--b { background: var(--ink-3); }
+.xq__tag { position: absolute; left: var(--x); top: var(--y); font-size: var(--t-xs); line-height: 1.3; color: var(--ink); background: var(--bg); padding: 2px 6px; border-radius: 4px; max-width: 12rem; white-space: normal; }
+.xq__tag--a { transform: translate(10px, -50%); }
+.xq__tag--b { transform: translate(-100%, 12px); color: var(--ink-2); text-align: right; }
+.xq__tag--x { transform: translate(8px, -100%); color: var(--ink-2); }
+@media (max-width: 40em) { .xq__tag { max-width: 8.5rem; } }
+.xq__ax { position: relative; height: 1.5rem; margin: var(--s-2) 1rem 0 0; font-size: var(--t-xs); color: var(--ink-3); }
+.xq__ax span { position: absolute; left: var(--x); transform: translateX(-50%); white-space: nowrap; }
+.xq__ax span:first-child { transform: none; }
+.xq__cap { margin-top: var(--s-3); max-width: 60ch; color: var(--ink-3); }
+.xq__tbl td, .xq__tbl th { font-variant-numeric: tabular-nums; }
+.xq__tbl td.xq__lead { color: var(--ink); font-weight: 600; }
+.xq__tbl tr.xq__row--x th, .xq__tbl tr.xq__row--x td { background: var(--bg-raise); }
+.xq__tbl tbody th { width: auto; }
+
+.xq__more { margin-top: clamp(var(--s-7), 5vw, var(--s-9)); }
+.xq__ladder { margin: var(--s-4) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-lg, 14px); overflow: hidden; }
+.xq__step { background: var(--bg-raise); padding: var(--s-5); }
+.xq__step dt { font-size: var(--t-sm); color: var(--ink-2); }
+.xq__step dd { margin: var(--s-2) 0 0; font-family: var(--font-display, Georgia, serif); font-size: var(--t-fig-md); color: var(--ink); }
+.xq__hyp { margin-top: clamp(var(--s-7), 5vw, var(--s-9)); max-width: 68ch; }
+.xq__punch { margin-top: var(--s-7); max-width: 26em; }
+
+@media (min-width: 48em) {
+  .xq__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .xq__ladder { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 64em) {
+  .xq__grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--s-9); align-items: start; }
+}

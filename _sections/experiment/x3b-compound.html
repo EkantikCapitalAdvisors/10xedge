@@ -1,0 +1,31 @@
+<section class="band x3b" id="compounding" aria-labelledby="compound-title">
+  <div class="wrap">
+
+    <header class="sec-head">
+      <p class="eyebrow" data-reveal>THE ARITHMETIC OF COMPOUNDING</p>
+      <h2 class="sec-title" id="compound-title" data-reveal style="--d:80ms">Rate beats size.</h2>
+      <p class="lede" data-reveal style="--d:160ms">Compounding multiplies, so over time the rate matters more than the starting amount. Take two hypothetical accounts, each compounding at a constant rate with nothing added or withdrawn: <span class="num--rule">{{cmp.aStart}}</span> at <span class="num--rule">{{cmp.aRate}}%</span> a year, and <span class="num--rule">{{cmp.bStart}}</span> &mdash; twenty times larger &mdash; at <span class="num--rule">{{cmp.bRate}}%</span> a year.</p>
+    </header>
+
+    <dl class="xq__facts" data-reveal>
+      <div class="xq__fact"><dt>Year <span class="num--rule">{{cmp.cross}}</span></dt><dd>The smaller account overtakes the larger one.</dd></div>
+      <div class="xq__fact"><dt><span class="num--rule">{{cmp.aYears}}</span> years</dt><dd>for <span class="num--rule">{{cmp.aStart}}</span> at <span class="num--rule">{{cmp.aRate}}%</span> to pass $1 million.</dd></div>
+      <div class="xq__fact"><dt><span class="num--rule">{{cmp.bYears}}</span> years</dt><dd>for <span class="num--rule">{{cmp.bStart}}</span> at <span class="num--rule">{{cmp.bRate}}%</span> to pass $1 million.</dd></div>
+    </dl>
+
+    <div class="xq__grid">
+      <div data-reveal><!--#chart compound-chart--></div>
+      <div class="xtbl-wrap" data-reveal style="--d:80ms"><!--#chart compound-table--></div>
+    </div>
+
+    <div class="xq__more" data-reveal>
+      <p class="eyebrow">FROM {{cmp.startUsd}}, YEARS TO PASS $1 MILLION AT A CONSTANT RATE</p>
+      <!--#chart compound-ladder-->
+    </div>
+
+    <p class="note xq__hyp" data-reveal><strong>Read this as arithmetic, not a forecast.</strong> These are constant rates, applied every year without a losing year, before commissions, fees and taxes. They are not a projection of Ascent or of any account, and Ascent has no live record yet. A rate like <span class="num--rule">100%</span> a year is extremely rare and has seldom been sustained; chasing it means taking large risks, and most attempts lose money. Losses compound too: after a <span class="num--rule">50%</span> loss, it takes a <span class="num--rule">100%</span> gain to get back to the start.</p>
+
+    <p class="caveat xq__punch" data-reveal>That is why Ascent exists: to find out, in public, how fast an account can compound without breaking its own rules.</p>
+
+  </div>
+</section>

@@ -426,17 +426,17 @@ function experiment(ctx) {
     [/founder.s own money/i, "the declaration: the founder's own money"],
     [/published before the first trade/i, 'rules published before the first trade'],
     [/The result is published in full, whatever it is/i, 'the declaration: the result is published in full'],
-    [/is the design ceiling, not the expectation/i, 'honest odds: the design ceiling, not the expectation'],
-    [/We consider reaching it unlikely/i, 'honest odds: "we consider reaching it unlikely"'],
+    /* Operator, 2026-12-16: the 10x target is dropped; the aim is a high compounding rate. */
+    [/A high rate is the aim, not the expectation/i, 'honest odds: the aim, not the expectation'],
+    [/We consider a high rate unlikely/i, 'honest odds: "we consider a high rate unlikely"'],
     [/The only failed experiment is one where a rule is broken/i, 'honest odds: the only failed experiment'],
     [/No additions, no withdrawals/i, 'rule: no additions, no withdrawals'],
     [/1 January 2027/, 'rule: the start date'],
     [/31 December 2029/, 'rule: the three-year hard stop'],
     [/as fast as possible/i, '"as fast as possible" (operator, 2026-11-26)'],
     [/one to three years/i, 'the time caveat: one to three years'],
-    [/One contract per \$3,000 of account equity/i, 'rule: position sizing'],
+    [new RegExp(`One contract per \\$${(X.protocol || {}).contractPerUsd?.toLocaleString('en-US')} of account equity`, 'i'), 'rule: position sizing'],
     [/Any amendment is published and countersigned before it takes effect/i, 'rule: rule changes'],
-    [/the target is a multiple, not a dollar figure/i, 'the target is a multiple, not a dollar figure'],
     [/reported as a breach, not a result/i, 'kill criterion: rule breach'],
     [/Losses are posted the same way as wins/i, 'public log: losses posted the same way as wins'],
     [/A broker statement confirming the balance/i, 'public log: the monthly broker statement'],
@@ -478,13 +478,17 @@ function experiment(ctx) {
   /* The odds are stated where the odds are discussed, and above the fold — not only in
      the small print. */
   for (const id of ['top', 'odds'])
-    if (!/consider reaching it unlikely/i.test(section(id)))
-      F('MISSING-REQUIRED', `"we consider reaching it unlikely" is missing from #${id}`);
+    if (!/consider (it|a high rate) unlikely/i.test(section(id)))
+      F('MISSING-REQUIRED', `the odds ("we consider a high rate unlikely") are missing from #${id}`);
 
   /* "10x as fast as possible" never appears without its time caveat beside it: the
      hero states both, and says where it stops. */
   const top = section('top');
-  if (!/10× as fast as possible/i.test(top)) F('MISSING-REQUIRED', 'the hero does not say "10× as fast as possible"');
+  if (!/compounding<\/em> as fast as possible|compounding as fast as possible/i.test(top)) F('MISSING-REQUIRED', 'the hero does not say "compounding as fast as possible"');
+  /* The arithmetic section states, inside itself, what it is. */
+  if (!/not a forecast/i.test(section('compounding')) || !/not a projection of Ascent/i.test(section('compounding')))
+    F('HYPOTHETICAL', 'the compounding comparison is not labelled as arithmetic, not a forecast or a projection of Ascent');
+  if (/10×|10&times;/.test(stripped)) F('SCOPE', 'a 10× target is on the page — dropped by the operator on 2026-12-16');
   if (!/one to three years/i.test(top)) F('MISSING-REQUIRED', 'the hero states "as fast as possible" without the one-to-three-years caveat');
   if (!/may not happen at all/i.test(top)) F('MISSING-REQUIRED', 'the hero does not say it may not happen at all');
   if (!/31 December 2029/.test(top)) F('MISSING-REQUIRED', 'the hero does not say where the experiment stops (31 December 2029)');
